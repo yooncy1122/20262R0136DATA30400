@@ -1,0 +1,25 @@
+{
+  "exp_id": "E04_field_weight",
+  "split": "holdout",
+  "R@1": 0.2045,
+  "R@10": 0.5023,
+  "R@50": 0.7398,
+  "R@100": 0.8216,
+  "R@200": 0.8897,
+  "MRR": 0.3029,
+  "rank_p50": 10.0,
+  "rank_p90": 220.0,
+  "n": 1995,
+  "config": {
+    "tok": {
+      "stop": true,
+      "stem": true,
+      "join_units": false
+    },
+    "k1": 2.0,
+    "b": 0.9,
+    "w_title": 3,
+    "w_store": 2,
+    "qtf": "raw"
+  }
+}

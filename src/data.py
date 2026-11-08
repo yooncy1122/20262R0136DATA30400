@@ -63,8 +63,49 @@ def clean_text(s: str) -> str:
     return NOISE_RE.sub(" ", s).lower()
 
 
-def tokenize(s: str, stopwords=STOPWORDS):
-    return [w for w in TOKEN_RE.findall(clean_text(s)) if len(w) > 1 and w not in stopwords]
+UNIT_MAP = {"inches": "inch", "inch": "inch", "in": "inch", '"': "inch", "''": "inch",
+            "ounces": "oz", "ounce": "oz", "oz": "oz", "quarts": "qt", "quart": "qt", "qt": "qt",
+            "cm": "cm", "mm": "mm", "feet": "ft", "foot": "ft", "ft": "ft",
+            "pounds": "lb", "pound": "lb", "lbs": "lb", "lb": "lb",
+            "pieces": "pc", "piece": "pc", "pcs": "pc", "pc": "pc", "pack": "pack",
+            "ml": "ml", "gallons": "gal", "gallon": "gal", "cups": "cup", "cup": "cup",
+            "watts": "w", "watt": "w"}
+UNIT_JOIN_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(inches|inch|ounces|ounce|quarts|quart|pounds|pound|pieces|piece|gallons|gallon|watts|watt|cups|cup|feet|foot|lbs|pcs|oz|qt|cm|mm|ft|lb|pc|pack|ml|in\b|\"|'')")
+DIM_RE = re.compile(r"(\d+(?:\.\d+)?)\s*[x\u00d7]\s*(\d+(?:\.\d+)?)")
+
+
+def _join_units(s: str) -> str:
+    """'12 inch' -> '12inch', '70 x 72' -> '70x72' (숫자+단위를 한 토큰으로)."""
+    s = DIM_RE.sub(lambda m: f"{m.group(1)}x{m.group(2)}", s)
+    return UNIT_JOIN_RE.sub(lambda m: f"{m.group(1)}{UNIT_MAP[m.group(2)]} ", s)
+
+
+def _stem(w: str) -> str:
+    """가벼운 복수형 제거: cups->cup, boxes->box, berries->berry."""
+    if len(w) > 4 and w.endswith("ies"):
+        return w[:-3] + "y"
+    if len(w) > 4 and w.endswith(("ches", "shes", "xes", "sses", "zes")):
+        return w[:-2]
+    if len(w) > 3 and w.endswith("s") and not w.endswith(("ss", "us", "is")):
+        return w[:-1]
+    return w
+
+
+def tokenize(s: str, stopwords=STOPWORDS, stem: bool = False, join_units: bool = False):
+    s = clean_text(s)
+    if join_units:
+        s = _join_units(s)
+    toks = [w for w in TOKEN_RE.findall(s) if len(w) > 1]
+    if stem:
+        toks = [_stem(w) for w in toks]
+        if stopwords:
+            stopwords = stopwords | {_stem(w) for w in stopwords}
+    return [w for w in toks if w not in stopwords] if stopwords else toks
+
+
+def make_tokenizer(stop: bool = True, stem: bool = False, join_units: bool = False):
+    sw = STOPWORDS if stop else frozenset()
+    return lambda s: tokenize(s, stopwords=sw, stem=stem, join_units=join_units)
 
 
 def query_text(instance) -> str:

@@ -1,0 +1,78 @@
+{
+  "exp_id": "E05_query_tf",
+  "desc": "query 단어 빈도 처리",
+  "chosen": {
+    "qtf": "raw"
+  },
+  "config": {
+    "tok": {
+      "stop": true,
+      "stem": true,
+      "join_units": false
+    },
+    "k1": 2.0,
+    "b": 0.9,
+    "w_title": 3,
+    "w_store": 2,
+    "qtf": "raw"
+  },
+  "tuning_table": [
+    {
+      "change": {
+        "qtf": "raw"
+      },
+      "R@10": 0.4885,
+      "R@100": 0.8216,
+      "R@200": 0.8912,
+      "MRR": 0.3071
+    },
+    {
+      "change": {
+        "qtf": "log"
+      },
+      "R@10": 0.4899,
+      "R@100": 0.8246,
+      "R@200": 0.8873,
+      "MRR": 0.3079
+    },
+    {
+      "change": {
+        "qtf": "binary"
+      },
+      "R@10": 0.4313,
+      "R@100": 0.7698,
+      "R@200": 0.8393,
+      "MRR": 0.2627
+    }
+  ],
+  "holdout": {
+    "exp_id": "E05_query_tf",
+    "split": "holdout",
+    "R@1": 0.2045,
+    "R@10": 0.5023,
+    "R@50": 0.7398,
+    "R@100": 0.8216,
+    "R@200": 0.8897,
+    "MRR": 0.3029,
+    "rank_p50": 10.0,
+    "rank_p90": 220.0,
+    "n": 1995,
+    "config": {
+      "tok": {
+        "stop": true,
+        "stem": true,
+        "join_units": false
+      },
+      "k1": 2.0,
+      "b": 0.9,
+      "w_title": 3,
+      "w_store": 2,
+      "qtf": "raw"
+    }
+  },
+  "vs_prev": {
+    "base": "E04_field_weight",
+    "win": 0,
+    "loss": 0
+  }
+}

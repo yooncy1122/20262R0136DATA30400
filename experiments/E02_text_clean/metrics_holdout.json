@@ -1,0 +1,25 @@
+{
+  "exp_id": "E02_text_clean",
+  "split": "holdout",
+  "R@1": 0.1649,
+  "R@10": 0.4356,
+  "R@50": 0.6757,
+  "R@100": 0.7764,
+  "R@200": 0.8486,
+  "MRR": 0.2521,
+  "rank_p50": 16.0,
+  "rank_p90": 365.60000000000014,
+  "n": 1995,
+  "config": {
+    "tok": {
+      "stop": true,
+      "stem": true,
+      "join_units": false
+    },
+    "k1": 1.2,
+    "b": 0.75,
+    "w_title": 1,
+    "w_store": 1,
+    "qtf": "raw"
+  }
+}

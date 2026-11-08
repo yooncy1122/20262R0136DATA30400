@@ -1,0 +1,120 @@
+{
+  "exp_id": "E02_text_clean",
+  "desc": "텍스트 정제",
+  "chosen": {
+    "tok": {
+      "stop": true,
+      "stem": true,
+      "join_units": false
+    }
+  },
+  "config": {
+    "tok": {
+      "stop": true,
+      "stem": true,
+      "join_units": false
+    },
+    "k1": 1.2,
+    "b": 0.75,
+    "w_title": 1,
+    "w_store": 1,
+    "qtf": "raw"
+  },
+  "tuning_table": [
+    {
+      "change": {
+        "tok": {
+          "stop": true,
+          "stem": false,
+          "join_units": false
+        }
+      },
+      "R@10": 0.4184,
+      "R@100": 0.7621,
+      "R@200": 0.8442,
+      "MRR": 0.2464
+    },
+    {
+      "change": {
+        "tok": {
+          "stop": false,
+          "stem": false,
+          "join_units": false
+        }
+      },
+      "R@10": 0.2728,
+      "R@100": 0.5914,
+      "R@200": 0.6819,
+      "MRR": 0.1543
+    },
+    {
+      "change": {
+        "tok": {
+          "stop": true,
+          "stem": true,
+          "join_units": false
+        }
+      },
+      "R@10": 0.4253,
+      "R@100": 0.772,
+      "R@200": 0.8582,
+      "MRR": 0.2565
+    },
+    {
+      "change": {
+        "tok": {
+          "stop": true,
+          "stem": false,
+          "join_units": true
+        }
+      },
+      "R@10": 0.4176,
+      "R@100": 0.7624,
+      "R@200": 0.8437,
+      "MRR": 0.2473
+    },
+    {
+      "change": {
+        "tok": {
+          "stop": true,
+          "stem": true,
+          "join_units": true
+        }
+      },
+      "R@10": 0.4242,
+      "R@100": 0.7739,
+      "R@200": 0.8598,
+      "MRR": 0.2567
+    }
+  ],
+  "holdout": {
+    "exp_id": "E02_text_clean",
+    "split": "holdout",
+    "R@1": 0.1649,
+    "R@10": 0.4356,
+    "R@50": 0.6757,
+    "R@100": 0.7764,
+    "R@200": 0.8486,
+    "MRR": 0.2521,
+    "rank_p50": 16.0,
+    "rank_p90": 365.60000000000014,
+    "n": 1995,
+    "config": {
+      "tok": {
+        "stop": true,
+        "stem": true,
+        "join_units": false
+      },
+      "k1": 1.2,
+      "b": 0.75,
+      "w_title": 1,
+      "w_store": 1,
+      "qtf": "raw"
+    }
+  },
+  "vs_prev": {
+    "base": "E01_bm25",
+    "win": 92,
+    "loss": 68
+  }
+}

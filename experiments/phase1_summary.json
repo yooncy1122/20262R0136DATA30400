@@ -1,0 +1,78 @@
+{
+  "final_config": {
+    "tok": {
+      "stop": true,
+      "stem": true,
+      "join_units": false
+    },
+    "k1": 4.0,
+    "b": 1.0,
+    "w_title": 3,
+    "w_store": 2,
+    "qtf": "raw"
+  },
+  "stages": [
+    {
+      "exp_id": "E02_text_clean",
+      "chosen": {
+        "tok": {
+          "stop": true,
+          "stem": true,
+          "join_units": false
+        }
+      },
+      "tune_R@10": 0.4253,
+      "hold_R@10": 0.4356,
+      "hold_R@200": 0.8486,
+      "win": 92,
+      "loss": 68
+    },
+    {
+      "exp_id": "E03_k1_b",
+      "chosen": {
+        "k1": 2.0,
+        "b": 0.9
+      },
+      "tune_R@10": 0.4689,
+      "hold_R@10": 0.4692,
+      "hold_R@200": 0.8812,
+      "win": 112,
+      "loss": 45
+    },
+    {
+      "exp_id": "E04_field_weight",
+      "chosen": {
+        "w_title": 3,
+        "w_store": 2
+      },
+      "tune_R@10": 0.4885,
+      "hold_R@10": 0.5023,
+      "hold_R@200": 0.8897,
+      "win": 103,
+      "loss": 37
+    },
+    {
+      "exp_id": "E05_query_tf",
+      "chosen": {
+        "qtf": "raw"
+      },
+      "tune_R@10": 0.4885,
+      "hold_R@10": 0.5023,
+      "hold_R@200": 0.8897,
+      "win": 0,
+      "loss": 0
+    },
+    {
+      "exp_id": "E06_k1_b_ext",
+      "chosen": {
+        "k1": 4.0,
+        "b": 1.0
+      },
+      "tune_R@10": 0.5155,
+      "hold_R@10": 0.5213,
+      "hold_R@200": 0.9103,
+      "win": 110,
+      "loss": 72
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "exp_id": "E06_k1_b_ext",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.2165,
+    "R@10": 0.5213,
+    "R@50": 0.7639,
+    "R@100": 0.8456,
+    "R@200": 0.9103,
+    "MRR": 0.3155,
+    "rank_p50": 9.0,
+    "rank_p90": 176.0,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 1040,
+      "share": 0.5213
+    },
+    "near miss (11~50위)": {
+      "n": 484,
+      "share": 0.2426
+    },
+    "mid miss (51~200위)": {
+      "n": 292,
+      "share": 0.1464
+    },
+    "far miss (200위 밖)": {
+      "n": 179,
+      "share": 0.0897
+    }
+  },
+  "paired": {
+    "base": "E01_bm25",
+    "win": 288,
+    "loss": 93,
+    "net": 195
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.463,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.286,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 0.5,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 0.833,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.312,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.733,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.547,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.5,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.551,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.5,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.625,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.429,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.764,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.466,
+        "n": 500
+      },
+      "Q2": {
+        "R@10": 0.486,
+        "n": 500
+      },
+      "Q3": {
+        "R@10": 0.542,
+        "n": 496
+      },
+      "Q4 김": {
+        "R@10": 0.591,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.479,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.715,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.509,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.56,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.519,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.582,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.52,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.523,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 955,
+    "top1 같은 store 비율": 0.028,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.164,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.697,
+    "실패 query의 리뷰-정답 overlap 평균": 0.132,
+    "성공 query의 리뷰-정답 overlap 평균": 0.151
+  },
+  "tags": {
+    "변형 상품": 0,
+    "경쟁 상품 우세": 317,
+    "메타데이터 부족": 55,
+    "lexical 신호 약함": 183,
+    "단서 희석": 201,
+    "기타": 199
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR01921",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I40739",
+      "gold_title": "HOTCAN Wood Pink Paper Towel Holder for Countertop, Cute Paper Towel Holder with Beer Bottle Opener, Pink Kitc",
+      "gold_store": "HOTCAN",
+      "top1_id": "I40739",
+      "top1_title": "HOTCAN Wood Pink Paper Towel Holder for Countertop, Cute Paper Towel Holder with Beer Bottle Opener, Pink Kitc",
+      "top1_store": "HOTCAN",
+      "ov_gold": 0.226,
+      "ov_top1": 0.226
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15530",
+      "rank": 9,
+      "tag": null,
+      "gold_id": "I31208",
+      "gold_title": "John's Bar and Grill Friends Drink for Free, 5.75 x 15.5 Inch Aluminum Sign, Personalized Barbecue Bar Accesso",
+      "gold_store": "My Beer Cozy",
+      "top1_id": "I20521",
+      "top1_title": "Personalized Bar and Grill Sign Pub Decor Man Cave Signs Vintage Wall Art Decorations Tin Plaque Dads Fathers ",
+      "top1_store": "Chico Creek Signs",
+      "ov_gold": 0.172,
+      "ov_top1": 0.312
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08997",
+      "rank": 37,
+      "tag": "단서 희석",
+      "gold_id": "I33766",
+      "gold_title": "Totally Bamboo Tree of Life Salt Box",
+      "gold_store": "Totally Bamboo",
+      "top1_id": "I38961",
+      "top1_title": "HTB Bamboo Salt Cellar with Mini Spoon, Kitchen Salt Box with Swivel Magnetic Closure Lid, Round Salt Containe",
+      "top1_store": "HTB",
+      "ov_gold": 0.134,
+      "ov_top1": 0.134
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08968",
+      "rank": 23,
+      "tag": "기타",
+      "gold_id": "I00694",
+      "gold_title": "Buruis Standing Paper Towel Holder, 13 X 6 Inch Modern Decorative Countertop Rolls Holder for Kitchen, Toilet,",
+      "gold_store": "Buruis",
+      "top1_id": "I44334",
+      "top1_title": "Stainless Steel Paper Towel Holder - Standing Paper Towel Dispenser with Adjustable Spring Arm & Weighted Base",
+      "top1_store": "Sagler",
+      "ov_gold": 0.273,
+      "ov_top1": 0.255
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR13871",
+      "rank": 242,
+      "tag": "lexical 신호 약함",
+      "gold_id": "I40110",
+      "gold_title": "Pacific Giftware GiftImpact Amy Brown Fantasy Art Afternoon Tea Time Collection- I Need Coffee Mug Faery Tea C",
+      "gold_store": "Pacific Giftware",
+      "top1_id": "I31342",
+      "top1_title": "Wild Wings Sculpted",
+      "top1_store": "Wild Wings",
+      "ov_gold": 0.078,
+      "ov_top1": 0.065
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR01249",
+      "rank": 730,
+      "tag": "메타데이터 부족",
+      "gold_id": "I33429",
+      "gold_title": "JAWO Purple Floral Shower Curtain, Retro Themed Purplr Flowers on Vintage Rustic Wood Bathroom Accessories Set",
+      "gold_store": "JAWO",
+      "top1_id": "I43021",
+      "top1_title": "RosieLily Colorful Shower Curtain Floral Shower Curtain for Bathroom Flower Shower Curtains Pretty Shower Curt",
+      "top1_store": "RosieLily",
+      "ov_gold": 0.056,
+      "ov_top1": 0.13
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR01926",
+      "rank": 2,
+      "tag": null,
+      "gold_id": "I26188",
+      "gold_title": "DriftAway Tree Branch Linen Blend Abstract Ink Printing Lined Thermal Insulated Window Curtain Valance Rod Poc",
+      "gold_store": "DriftAway",
+      "top1_id": "I47934",
+      "top1_title": "Cackleberry Home Navy Blue and White Ticking Stripe Valance Curtain Woven Cotton Lined 54 Inches W x 17 Inches",
+      "top1_store": "Cackleberry Home",
+      "ov_gold": 0.218,
+      "ov_top1": 0.167
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR10450",
+      "rank": 5,
+      "tag": null,
+      "gold_id": "I31984",
+      "gold_title": "Bamboo Sushi Rolling Mat",
+      "gold_store": "BS",
+      "top1_id": "I39843",
+      "top1_title": "JapanBargain 3677, Sushi Making Kit Sushi Mat Bamboo Sushi Rolling Mat Sushi Roller with Rice Paddle Scoop Set",
+      "top1_store": "JapanBargain",
+      "ov_gold": 0.11,
+      "ov_top1": 0.164
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR13205",
+      "rank": 13,
+      "tag": "단서 희석",
+      "gold_id": "I04741",
+      "gold_title": "DDF iohEF Fillet Knife 7 Inch Boning Knife High Carbon Stainless Steel Professional Fish Knife with Anti-slip ",
+      "gold_store": "DDF iohEF",
+      "top1_id": "I25416",
+      "top1_title": "BOLEXINO 12 Inch Carving Slicing Knife, Ultra Sharp Premium Ham Slicer knife, Great for Slicing Roasts, Meats,",
+      "top1_store": "BOLEXINO",
+      "ov_gold": 0.192,
+      "ov_top1": 0.202
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR13742",
+      "rank": 39,
+      "tag": "기타",
+      "gold_id": "I37394",
+      "gold_title": "Vremi Silicone Ice Cube Trays with Plastic Lids - BPA Free Ice Tray Set of 2 with 42 Small Square Cubes - Cove",
+      "gold_store": "Vremi",
+      "top1_id": "I08341",
+      "top1_title": "Ice Cube Trays 4 Packs, No-Spill Silicone Ice Cube Tray with Lid 14-Ice Cube Molds, Easy-Release, Flexible, Od",
+      "top1_store": "Cloksnooz",
+      "ov_gold": 0.207,
+      "ov_top1": 0.135
+    }
+  ]
+}
