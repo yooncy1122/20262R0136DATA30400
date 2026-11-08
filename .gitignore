@@ -1,0 +1,14 @@
+# 데이터와 대용량 산출물
+data/
+*.zip
+final_project.pdf
+submissions/
+experiments/**/run_*.npz
+experiments/**/*_per_query.csv
+# 리뷰 원문이 포함된 로컬 전용 파일
+experiments/**/cases_local.md
+# 기타
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store

@@ -1,0 +1,185 @@
+{
+  "id_structure": {
+    "train instances": 20000,
+    "train unique item_id": 20000,
+    "max instances per train item": 1,
+    "catalog items NOT in train": 30000,
+    "test instances": 19858,
+    "catalog - train items - test instances": 10142
+  },
+  "corr_query_order_item_id": 0.01294514562305505,
+  "catalog_field_stats": {
+    "empty_rate": {
+      "title": 0.0,
+      "store": 0.001,
+      "features": 0.025,
+      "description": 0.397
+    },
+    "words_median": {
+      "title": 19.0,
+      "store": 1.0,
+      "features": 115.0,
+      "description": 29.0
+    },
+    "words_p90": {
+      "title": 30.0,
+      "store": 2.0,
+      "features": 250.0,
+      "description": 196.0
+    },
+    "words_p99": {
+      "title": 35.0,
+      "store": 4.0,
+      "features": 366.0,
+      "description": 336.0
+    },
+    "words_max": {
+      "title": 92,
+      "store": 11,
+      "features": 726,
+      "description": 3255
+    }
+  },
+  "n_unique_stores": 23438,
+  "confusable_groups": {
+    "items in a (store, title-prefix) group of size >= 2": 2098,
+    "share of catalog": 0.042,
+    "largest group size": 61
+  },
+  "review_length": {
+    "test": {
+      "review words (median)": 51.0,
+      "review words (p90)": 168.0,
+      "review words (p99)": 453.0,
+      "concat-5 words (median)": 297.0,
+      "concat-5 words (p90)": 763.0,
+      "% concat > 256 words": 59.0,
+      "% concat > 384 words": 35.6,
+      "% concat > 512 words": 22.3
+    },
+    "train": {
+      "review words (median)": 49.0,
+      "review words (p90)": 160.0,
+      "review words (p99)": 411.0,
+      "concat-5 words (median)": 290.0,
+      "concat-5 words (p90)": 714.0,
+      "% concat > 256 words": 57.5,
+      "% concat > 384 words": 34.2,
+      "% concat > 512 words": 20.7
+    }
+  },
+  "train_test_shift": {
+    "test": {
+      "rating mean": 4.0,
+      "% rating==5": 58.88,
+      "% rating<=2": 18.94,
+      "% verified": 88.97,
+      "helpful_vote mean": 7.44,
+      "% helpful_vote>0": 69.62,
+      "median year": 2020.0,
+      "# suspicious timestamps": 38.0
+    },
+    "train": {
+      "rating mean": 4.03,
+      "% rating==5": 59.84,
+      "% rating<=2": 18.22,
+      "% verified": 89.08,
+      "helpful_vote mean": 6.74,
+      "% helpful_vote>0": 67.46,
+      "median year": 2020.0,
+      "# suspicious timestamps": 27.0
+    }
+  },
+  "train_leaf_counts": {
+    "n_leaf": 500,
+    "min": 20,
+    "median": 20.0,
+    "max": 190
+  },
+  "lexical_overlap": {
+    "mean token overlap with GOLD metadata": 0.14167220758230564,
+    "mean token overlap with RANDOM metadata": 0.055487334862726584,
+    "median # shared tokens (gold)": 14.0,
+    "% instances with store name in reviews": 18.366666666666667,
+    "% instances with number+unit in reviews": 25.266666666666666,
+    "% of those whose number+unit is in gold meta": 27.70448548812665,
+    "mean overlap: most informative review": 0.333994181874419,
+    "mean overlap: least informative review": 0.07915324681338724
+  },
+  "bm25_probe_fields": {
+    "R@1": {
+      "title": 0.127,
+      "title+store": 0.128,
+      "title+store+features": 0.151,
+      "all fields": 0.168
+    },
+    "R@10": {
+      "title": 0.34,
+      "title+store": 0.351,
+      "title+store+features": 0.385,
+      "all fields": 0.407
+    },
+    "R@100": {
+      "title": 0.674,
+      "title+store": 0.674,
+      "title+store+features": 0.705,
+      "all fields": 0.725
+    },
+    "R@200": {
+      "title": 0.772,
+      "title+store": 0.772,
+      "title+store+features": 0.785,
+      "all fields": 0.817
+    },
+    "R@1000": {
+      "title": 0.927,
+      "title+store": 0.929,
+      "title+store+features": 0.918,
+      "all fields": 0.937
+    },
+    "MRR": {
+      "title": 0.1981,
+      "title+store": 0.2011,
+      "title+store+features": 0.2259,
+      "all fields": 0.2479
+    }
+  },
+  "bm25_probe_aggregation": {
+    "R@1": {
+      "concat (5 reviews -> 1 query)": 0.168,
+      "per-review sum of max-normalized scores": 0.155,
+      "per-review max score": 0.131,
+      "per-review RRF (k=60)": 0.128
+    },
+    "R@10": {
+      "concat (5 reviews -> 1 query)": 0.407,
+      "per-review sum of max-normalized scores": 0.364,
+      "per-review max score": 0.34,
+      "per-review RRF (k=60)": 0.348
+    },
+    "R@100": {
+      "concat (5 reviews -> 1 query)": 0.725,
+      "per-review sum of max-normalized scores": 0.707,
+      "per-review max score": 0.656,
+      "per-review RRF (k=60)": 0.71
+    },
+    "R@200": {
+      "concat (5 reviews -> 1 query)": 0.817,
+      "per-review sum of max-normalized scores": 0.795,
+      "per-review max score": 0.755,
+      "per-review RRF (k=60)": 0.799
+    },
+    "R@1000": {
+      "concat (5 reviews -> 1 query)": 0.937,
+      "per-review sum of max-normalized scores": 0.928,
+      "per-review max score": 0.913,
+      "per-review RRF (k=60)": 0.93
+    },
+    "MRR": {
+      "concat (5 reviews -> 1 query)": 0.2479,
+      "per-review sum of max-normalized scores": 0.2278,
+      "per-review max score": 0.2003,
+      "per-review RRF (k=60)": 0.2031
+    }
+  }
+}
