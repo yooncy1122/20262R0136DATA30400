@@ -1,0 +1,17 @@
+{
+  "exp_id": "E10_dense_bert_mean",
+  "split": "holdout",
+  "R@1": 0.0015,
+  "R@10": 0.0175,
+  "R@50": 0.0516,
+  "R@100": 0.0867,
+  "R@200": 0.1273,
+  "MRR": 0.0079,
+  "rank_p50": 4053.0,
+  "rank_p90": 30845.2,
+  "n": 1995,
+  "model": "bert-base-uncased",
+  "max_len": 256,
+  "query": "mean",
+  "provenance": "BookCorpus + English Wikipedia MLM/NSP 사전학습만 (Devlin et al., 2019). retrieval 학습 없음 -> mean pooling"
+}

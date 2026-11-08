@@ -1,0 +1,311 @@
+{
+  "exp_id": "E10_dense_contriever_mean",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.1439,
+    "R@10": 0.41,
+    "R@50": 0.6812,
+    "R@100": 0.7734,
+    "R@200": 0.8622,
+    "MRR": 0.2343,
+    "rank_p50": 17.0,
+    "rank_p90": 317.0,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 818,
+      "share": 0.41
+    },
+    "near miss (11~50위)": {
+      "n": 541,
+      "share": 0.2712
+    },
+    "mid miss (51~200위)": {
+      "n": 361,
+      "share": 0.181
+    },
+    "far miss (200위 밖)": {
+      "n": 275,
+      "share": 0.1378
+    }
+  },
+  "paired": {
+    "base": "E06_k1_b_ext",
+    "win": 177,
+    "loss": 399,
+    "net": -222
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.276,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.25,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 0.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 0.667,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.247,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.533,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.473,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.5,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.445,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.0,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.5,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.245,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.455,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.336,
+        "n": 500
+      },
+      "Q2": {
+        "R@10": 0.414,
+        "n": 500
+      },
+      "Q3": {
+        "R@10": 0.411,
+        "n": 496
+      },
+      "Q4 김": {
+        "R@10": 0.479,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.384,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.529,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.399,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.444,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.411,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.392,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.402,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.422,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 1177,
+    "top1 같은 store 비율": 0.021,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.159,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.639,
+    "실패 query의 리뷰-정답 overlap 평균": 0.13,
+    "성공 query의 리뷰-정답 overlap 평균": 0.159
+  },
+  "tags": {
+    "변형 상품": 0,
+    "경쟁 상품 우세": 327,
+    "메타데이터 부족": 98,
+    "lexical 신호 약함": 218,
+    "단서 희석": 241,
+    "기타": 293
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR02091",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I08809",
+      "gold_title": "3D Decorative Refrigerator Magnets,Fun and Cute Fridge Magnets with Anime Stickers for Decoration,Class Teachi",
+      "gold_store": "Belleschos",
+      "top1_id": "I08809",
+      "top1_title": "3D Decorative Refrigerator Magnets,Fun and Cute Fridge Magnets with Anime Stickers for Decoration,Class Teachi",
+      "top1_store": "Belleschos",
+      "ov_gold": 0.124,
+      "ov_top1": 0.124
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15847",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I04493",
+      "gold_title": "ENGYAS 5 Pcs Faux Books for Decoration,Designer Luxury Modern Fake Decorative Books for Home Bookshelf Decor,S",
+      "gold_store": "ENGYAS",
+      "top1_id": "I04493",
+      "top1_title": "ENGYAS 5 Pcs Faux Books for Decoration,Designer Luxury Modern Fake Decorative Books for Home Bookshelf Decor,S",
+      "top1_store": "ENGYAS",
+      "ov_gold": 0.109,
+      "ov_top1": 0.109
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08997",
+      "rank": 26,
+      "tag": "단서 희석",
+      "gold_id": "I33766",
+      "gold_title": "Totally Bamboo Tree of Life Salt Box",
+      "gold_store": "Totally Bamboo",
+      "top1_id": "I29193",
+      "top1_title": "Salt Cellar/Bamboo Storage Box With Magnetic Swivel Lid-/Stylish Salt Holder and Countertop Organizer/ Three T",
+      "top1_store": "Meraki Inspired",
+      "ov_gold": 0.134,
+      "ov_top1": 0.251
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08970",
+      "rank": 15,
+      "tag": "단서 희석",
+      "gold_id": "I49318",
+      "gold_title": "The Crafters Workshop Cookie Stencils for Decorating or Airbrush, Food Safe Reusable Templates for Cakes, Cupc",
+      "gold_store": "The Crafters Workshop",
+      "top1_id": "I31633",
+      "top1_title": "Eid Mubarak Cookie Stencil Set by Designer Stencils",
+      "top1_store": "Designer Stencils",
+      "ov_gold": 0.136,
+      "ov_top1": 0.119
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR14091",
+      "rank": 760,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I48103",
+      "gold_title": "Flash Furniture Taft 2 Pk. Contemporary Yellow Vinyl Adjustable Height Barstool with Arms and Chrome Base",
+      "gold_store": "Flash Furniture",
+      "top1_id": "I48450",
+      "top1_title": "SUPERJARE Single Bar Stool, Swivel Barstool Chair with Back, Modern Pub Kitchen Counter Height, Retro Brown, F",
+      "top1_store": "SUPERJARE",
+      "ov_gold": 0.105,
+      "ov_top1": 0.15
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR02266",
+      "rank": 230,
+      "tag": "단서 희석",
+      "gold_id": "I08600",
+      "gold_title": "Kipokalor Beer Bottle Cap Black Catcher - Stainless Steel (Black Catcher)",
+      "gold_store": "SeaStar",
+      "top1_id": "I43177",
+      "top1_title": "2-Pack Beer Bottle Opener | Push Down and Pop Off Bottle Opener | Automatic Beer Top Popper | Magnetic Cap Cat",
+      "top1_store": "BARSUPPLY",
+      "ov_gold": 0.114,
+      "ov_top1": 0.2
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR02838",
+      "rank": 9,
+      "tag": null,
+      "gold_id": "I00346",
+      "gold_title": "60 PCS Individual Cupcake Container, Stackable, Deep Dome, BPA-Free, Clear Plastic Cupcake Containers for Cupc",
+      "gold_store": "DAIKOYE",
+      "top1_id": "I31667",
+      "top1_title": "Premium Clear Cupcake Container Boxes - 4\" High Dome with 6 Slot/Compartment - Durable Cup Cake Carrier Holder",
+      "top1_store": "OccasionWise",
+      "ov_gold": 0.191,
+      "ov_top1": 0.14
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR10328",
+      "rank": 6,
+      "tag": null,
+      "gold_id": "I05773",
+      "gold_title": "Orange Sleeper Futon Sofa Bed Couch, Convertible Orange Futon Recliner (Sofa to Bed Feature), Modern Plush Tuf",
+      "gold_store": "Casa AndreaMilano",
+      "top1_id": "I25500",
+      "top1_title": "Naomi Home Futon Sofa Bed, Faux Leather Futon Couch with Armrest and 2 Cupholders, Pull Out Sofa Bed Couch Con",
+      "top1_store": "Naomi Home",
+      "ov_gold": 0.144,
+      "ov_top1": 0.162
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14407",
+      "rank": 86,
+      "tag": "메타데이터 부족",
+      "gold_id": "I39107",
+      "gold_title": "Scented 18 Ounce Glass Jar Container Candle - Honeydew Melon",
+      "gold_store": "SRG",
+      "top1_id": "I41561",
+      "top1_title": "Yankee Candle Fragrance Spheres™, Macintosh",
+      "top1_store": "Yankee Candle",
+      "ov_gold": 0.094,
+      "ov_top1": 0.125
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14991",
+      "rank": 31,
+      "tag": "기타",
+      "gold_id": "I42159",
+      "gold_title": "Peugeot Chateauneuf U'Select 9.5 Inch Pepper Mill, Black Matte",
+      "gold_store": "Peugeot",
+      "top1_id": "I15687",
+      "top1_title": "Premium Oak Wooden Salt Mill or Pepper Mill with Strong Adjustable Ceramic Rotor Salt Grinder or Pepper Grinde",
+      "top1_store": "MadeMarle",
+      "ov_gold": 0.213,
+      "ov_top1": 0.086
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "exp_id": "E10_dense_msmarco_minilm_mean",
+  "split": "holdout",
+  "R@1": 0.0792,
+  "R@10": 0.2436,
+  "R@50": 0.4617,
+  "R@100": 0.5629,
+  "R@200": 0.6536,
+  "MRR": 0.1349,
+  "rank_p50": 61.0,
+  "rank_p90": 2401.0000000000123,
+  "n": 1995,
+  "model": "sentence-transformers/msmarco-MiniLM-L6-cos-v5",
+  "max_len": 256,
+  "query": "mean",
+  "provenance": "model card: MS MARCO Passages (query, answer) 50만 쌍으로 학습. Amazon 데이터 언급 없음"
+}

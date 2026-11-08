@@ -1,0 +1,311 @@
+{
+  "exp_id": "E10_dense_bert_mean",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.0015,
+    "R@10": 0.0175,
+    "R@50": 0.0516,
+    "R@100": 0.0867,
+    "R@200": 0.1273,
+    "MRR": 0.0079,
+    "rank_p50": 4053.0,
+    "rank_p90": 30845.2,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 35,
+      "share": 0.0175
+    },
+    "near miss (11~50위)": {
+      "n": 68,
+      "share": 0.0341
+    },
+    "mid miss (51~200위)": {
+      "n": 151,
+      "share": 0.0757
+    },
+    "far miss (200위 밖)": {
+      "n": 1741,
+      "share": 0.8727
+    }
+  },
+  "paired": {
+    "base": "E06_k1_b_ext",
+    "win": 5,
+    "loss": 1010,
+    "net": -1005
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.022,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.0,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 0.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 0.0,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.009,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.033,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.013,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.0,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.02,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.0,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.0,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.041,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.0,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.014,
+        "n": 500
+      },
+      "Q2": {
+        "R@10": 0.022,
+        "n": 500
+      },
+      "Q3": {
+        "R@10": 0.016,
+        "n": 496
+      },
+      "Q4 김": {
+        "R@10": 0.018,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.018,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.017,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.019,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.014,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.018,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.013,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.019,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.016,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 1960,
+    "top1 같은 store 비율": 0.0,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.038,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.275,
+    "실패 query의 리뷰-정답 overlap 평균": 0.141,
+    "성공 query의 리뷰-정답 overlap 평균": 0.18
+  },
+  "tags": {
+    "변형 상품": 0,
+    "경쟁 상품 우세": 184,
+    "메타데이터 부족": 121,
+    "lexical 신호 약함": 275,
+    "단서 희석": 435,
+    "기타": 945
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR03273",
+      "rank": 4,
+      "tag": null,
+      "gold_id": "I43641",
+      "gold_title": "Brewer’s Best 7.9 Gallon Fermenting Bucket, White",
+      "gold_store": "Vintner's Best",
+      "top1_id": "I46526",
+      "top1_title": "ez can crusher multi postion can recycler smasher 12 oz only",
+      "top1_store": "Green Culture",
+      "ov_gold": 0.278,
+      "ov_top1": 0.111
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15646",
+      "rank": 5,
+      "tag": null,
+      "gold_id": "I39270",
+      "gold_title": "JIMEI Calibrated Coffee Tamper,53mm Flat Base",
+      "gold_store": "JIMEI",
+      "top1_id": "I46526",
+      "top1_title": "ez can crusher multi postion can recycler smasher 12 oz only",
+      "top1_store": "Green Culture",
+      "ov_gold": 0.106,
+      "ov_top1": 0.053
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR07948",
+      "rank": 47,
+      "tag": "기타",
+      "gold_id": "I26999",
+      "gold_title": "Deconovo Table Cloth Pad 1.5mm Thick 42 x 78 Inches Plastic Table Cover Protector Waterproof Vinyl Clear Recta",
+      "gold_store": "Deconovo",
+      "top1_id": "I46526",
+      "top1_title": "ez can crusher multi postion can recycler smasher 12 oz only",
+      "top1_store": "Green Culture",
+      "ov_gold": 0.215,
+      "ov_top1": 0.089
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR19965",
+      "rank": 43,
+      "tag": "단서 희석",
+      "gold_id": "I38113",
+      "gold_title": "Matte Gold Silverware Set, Bysta 20-piece Stainless Steel Flatware Set Cutlery Set Service For 4, Satin Finish",
+      "gold_store": "Bysta",
+      "top1_id": "I40753",
+      "top1_title": "PALM TREE Paper Towel Holder / StandNEW!",
+      "top1_store": "KMC/KK-PalmTree",
+      "ov_gold": 0.227,
+      "ov_top1": 0.124
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR14052",
+      "rank": 19340,
+      "tag": "기타",
+      "gold_id": "I48446",
+      "gold_title": "Yihui Arts Metal Wall Art - Silver Sea Waves 3D Sculpture, 5 Piece Hand Crafted Aluminum Coastal Artwork for L",
+      "gold_store": "Yihui Arts",
+      "top1_id": "I40753",
+      "top1_title": "PALM TREE Paper Towel Holder / StandNEW!",
+      "top1_store": "KMC/KK-PalmTree",
+      "ov_gold": 0.105,
+      "ov_top1": 0.086
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR02043",
+      "rank": 8224,
+      "tag": "기타",
+      "gold_id": "I18823",
+      "gold_title": "BestOffice Office Racing Desk PU Leather Rolling Task Adjustable Computer Lumbar Support Headrest Armrest Swiv",
+      "gold_store": "BestOffice",
+      "top1_id": "I46526",
+      "top1_title": "ez can crusher multi postion can recycler smasher 12 oz only",
+      "top1_store": "Green Culture",
+      "ov_gold": 0.145,
+      "ov_top1": 0.084
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR12937",
+      "rank": 2,
+      "tag": null,
+      "gold_id": "I37732",
+      "gold_title": "Jane - Semi-Sheer Window Scarf (54 x 216) - Elegant Home Decor Window Treatments - Add to Window Curtains for ",
+      "gold_store": "LinenZone",
+      "top1_id": "I29381",
+      "top1_title": "Flower Shower Curtains for Bathroom, Classy Fabric Floral Shower Curtain, with 12 Hooks 72\"x72\" (Pink & White)",
+      "top1_store": "VeloVia",
+      "ov_gold": 0.195,
+      "ov_top1": 0.11
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR15646",
+      "rank": 5,
+      "tag": null,
+      "gold_id": "I39270",
+      "gold_title": "JIMEI Calibrated Coffee Tamper,53mm Flat Base",
+      "gold_store": "JIMEI",
+      "top1_id": "I46526",
+      "top1_title": "ez can crusher multi postion can recycler smasher 12 oz only",
+      "top1_store": "Green Culture",
+      "ov_gold": 0.106,
+      "ov_top1": 0.053
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14733",
+      "rank": 4245,
+      "tag": "기타",
+      "gold_id": "I12481",
+      "gold_title": "VEVOR Commercial Chopper w/ 4 Replacement Blades Commercial Vegetable Chopper Stainless Steel French Fry Cutte",
+      "gold_store": "VEVOR",
+      "top1_id": "I02647",
+      "top1_title": "Cafelat Tubbi Knock Box - Small - Black",
+      "top1_store": "Cafelat",
+      "ov_gold": 0.107,
+      "ov_top1": 0.068
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR15218",
+      "rank": 145,
+      "tag": "기타",
+      "gold_id": "I10250",
+      "gold_title": "Ironwood Gourmet Carolina Chopping Board, Acacia Wood Brown 18-Inches",
+      "gold_store": "Ironwood Gourmet",
+      "top1_id": "I43341",
+      "top1_title": "Neoflam Electric Mandoline Vegetable Slicer",
+      "top1_store": "Neoflam",
+      "ov_gold": 0.14,
+      "ov_top1": 0.042
+    }
+  ]
+}

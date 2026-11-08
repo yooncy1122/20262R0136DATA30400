@@ -1,0 +1,311 @@
+{
+  "exp_id": "E10_dense_msmarco_minilm_concat",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.0967,
+    "R@10": 0.2787,
+    "R@50": 0.4917,
+    "R@100": 0.595,
+    "R@200": 0.6867,
+    "MRR": 0.1586,
+    "rank_p50": 54.0,
+    "rank_p90": 2409.200000000003,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 556,
+      "share": 0.2787
+    },
+    "near miss (11~50위)": {
+      "n": 425,
+      "share": 0.213
+    },
+    "mid miss (51~200위)": {
+      "n": 389,
+      "share": 0.195
+    },
+    "far miss (200위 밖)": {
+      "n": 625,
+      "share": 0.3133
+    }
+  },
+  "paired": {
+    "base": "E06_k1_b_ext",
+    "win": 103,
+    "loss": 587,
+    "net": -484
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.224,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.214,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 0.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 0.5,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.116,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.4,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.309,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.0,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.301,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.0,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.5,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.184,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.455,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.252,
+        "n": 500
+      },
+      "Q2": {
+        "R@10": 0.304,
+        "n": 500
+      },
+      "Q3": {
+        "R@10": 0.292,
+        "n": 496
+      },
+      "Q4 김": {
+        "R@10": 0.267,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.247,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.424,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.284,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.262,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.279,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.266,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.273,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.287,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 1439,
+    "top1 같은 store 비율": 0.021,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.128,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.491,
+    "실패 query의 리뷰-정답 overlap 평균": 0.136,
+    "성공 query의 리뷰-정답 overlap 평균": 0.158
+  },
+  "tags": {
+    "변형 상품": 3,
+    "경쟁 상품 우세": 298,
+    "메타데이터 부족": 91,
+    "lexical 신호 약함": 243,
+    "단서 희석": 306,
+    "기타": 498
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR01715",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I45279",
+      "gold_title": "Japanese Decor Sakura sake set calico cat 3-Piece",
+      "gold_store": "Japanese Decor Sakura",
+      "top1_id": "I45279",
+      "top1_title": "Japanese Decor Sakura sake set calico cat 3-Piece",
+      "top1_store": "Japanese Decor Sakura",
+      "ov_gold": 0.212,
+      "ov_top1": 0.212
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15547",
+      "rank": 6,
+      "tag": null,
+      "gold_id": "I32513",
+      "gold_title": "Easy Eggwich Microwave Eggs 'n Muffin Breakfast Pan- Set Of 2",
+      "gold_store": "NYC Home Design",
+      "top1_id": "I39968",
+      "top1_title": "HOME-X Microwave Egg Skillet with Lid and Handle",
+      "top1_store": "Home-X",
+      "ov_gold": 0.257,
+      "ov_top1": 0.414
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08978",
+      "rank": 37,
+      "tag": "단서 희석",
+      "gold_id": "I43372",
+      "gold_title": "Engstler Quartz Cuckoo Clock 5-Leaves, Bird EN 522/23 Q",
+      "gold_store": "Engstler",
+      "top1_id": "I21838",
+      "top1_title": "Home-X Battery-Operated Small Cuckoo Clock, Vintage Kitchen or Bathroom Wall Décor",
+      "top1_store": "Home-X",
+      "ov_gold": 0.104,
+      "ov_top1": 0.221
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08840",
+      "rank": 35,
+      "tag": "lexical 신호 약함",
+      "gold_id": "I45437",
+      "gold_title": "iDesign Formbu Bamboo Adjustable Length Shower Curtain Tension Rod - 50-87\"",
+      "gold_store": "iDesign",
+      "top1_id": "I17481",
+      "top1_title": "Shower Curtain Rod, 28-41 Inches Adjustable Tension Shower Rod, Premium Metal, Never Slips, Never Rusts, No Dr",
+      "top1_store": "SESIIduo",
+      "ov_gold": 0.077,
+      "ov_top1": 0.144
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR13613",
+      "rank": 1407,
+      "tag": "기타",
+      "gold_id": "I35205",
+      "gold_title": "Porthos Home Lilian Office Chairs in Mid Century Modern Design with Arm Rests, Leather Upholstery, Height Adju",
+      "gold_store": "Porthos Home",
+      "top1_id": "I10150",
+      "top1_title": "YSSOA Office Ergonomic Mesh Computer Chair with Wheels & Arms, Black, Lumbar Support",
+      "top1_store": "YSSOA",
+      "ov_gold": 0.158,
+      "ov_top1": 0.129
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR02021",
+      "rank": 2386,
+      "tag": "기타",
+      "gold_id": "I11508",
+      "gold_title": "WSBArt Shower Caddy Tension Pole Corner Shower Caddy Rustproof Stainless Steel 4Tier Height Adjustable Shower ",
+      "gold_store": "WSBArt",
+      "top1_id": "I17540",
+      "top1_title": "Freestanding Towel Rack - Stainless Steel Holder Stand for Towels with Double Hanging Bar for Bathroom Organiz",
+      "top1_store": "Lavish Home",
+      "ov_gold": 0.179,
+      "ov_top1": 0.16
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR02091",
+      "rank": 9,
+      "tag": null,
+      "gold_id": "I08809",
+      "gold_title": "3D Decorative Refrigerator Magnets,Fun and Cute Fridge Magnets with Anime Stickers for Decoration,Class Teachi",
+      "gold_store": "Belleschos",
+      "top1_id": "I32284",
+      "top1_title": "Food Fridge Magnets Food Magnets for Fridge,Fun Refrigerator Magnets Decorative,Cute Magnets Fridge Large Resi",
+      "top1_store": "Favensen",
+      "ov_gold": 0.124,
+      "ov_top1": 0.196
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR12390",
+      "rank": 2,
+      "tag": null,
+      "gold_id": "I26637",
+      "gold_title": "Olde Midway Commercial Quality Cotton Candy Machine and Electric Candy Floss Maker - SPIN 2000",
+      "gold_store": "OLDE MIDWAY",
+      "top1_id": "I24189",
+      "top1_title": "Cotton Candy Machine with Sugar Scoop, Cotton Candy Maker for Kids, Birthday Party, Gifts",
+      "top1_store": "FUNTELL",
+      "ov_gold": 0.196,
+      "ov_top1": 0.103
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14780",
+      "rank": 147,
+      "tag": "기타",
+      "gold_id": "I36965",
+      "gold_title": "KINLINK 11x14 Picture Frames White, Photo Frames with Plexiglass for Picture 8x10 with Mat or 11x14 without Ma",
+      "gold_store": "KINLINK",
+      "top1_id": "I33309",
+      "top1_title": "4x4 Black Picture Frames Square Classic Natural Wood 2 Pack for Wall Mounting and Tabletop Display",
+      "top1_store": "WUTL",
+      "ov_gold": 0.271,
+      "ov_top1": 0.2
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR15408",
+      "rank": 42,
+      "tag": "기타",
+      "gold_id": "I15846",
+      "gold_title": "612 Vermont Ultra-Bright LED Window Candles with Timer, Remote Control, Twinkle/Steady LED Light, Battery Oper",
+      "gold_store": "612 Vermont",
+      "top1_id": "I10707",
+      "top1_title": "Christmas Show Lights Battery Operated LED Window Candle",
+      "top1_store": "Show Lights",
+      "ov_gold": 0.165,
+      "ov_top1": 0.051
+    }
+  ]
+}

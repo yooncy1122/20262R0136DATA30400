@@ -1,0 +1,311 @@
+{
+  "exp_id": "E10_dense_contriever_concat",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.1674,
+    "R@10": 0.4256,
+    "R@50": 0.6637,
+    "R@100": 0.7619,
+    "R@200": 0.8381,
+    "MRR": 0.2536,
+    "rank_p50": 18.0,
+    "rank_p90": 398.60000000000014,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 849,
+      "share": 0.4256
+    },
+    "near miss (11~50위)": {
+      "n": 475,
+      "share": 0.2381
+    },
+    "mid miss (51~200위)": {
+      "n": 348,
+      "share": 0.1744
+    },
+    "far miss (200위 밖)": {
+      "n": 323,
+      "share": 0.1619
+    }
+  },
+  "paired": {
+    "base": "E06_k1_b_ext",
+    "win": 206,
+    "loss": 397,
+    "net": -191
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.358,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.179,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 0.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 0.833,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.237,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.533,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.53,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.5,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.442,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.0,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.625,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.306,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.545,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.418,
+        "n": 500
+      },
+      "Q2": {
+        "R@10": 0.45,
+        "n": 500
+      },
+      "Q3": {
+        "R@10": 0.399,
+        "n": 496
+      },
+      "Q4 김": {
+        "R@10": 0.435,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.4,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.54,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.426,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.425,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.426,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.418,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.425,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.427,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 1146,
+    "top1 같은 store 비율": 0.031,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.155,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.632,
+    "실패 query의 리뷰-정답 overlap 평균": 0.129,
+    "성공 query의 리뷰-정답 overlap 평균": 0.159
+  },
+  "tags": {
+    "변형 상품": 4,
+    "경쟁 상품 우세": 318,
+    "메타데이터 부족": 94,
+    "lexical 신호 약함": 214,
+    "단서 희석": 226,
+    "기타": 290
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR01921",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I40739",
+      "gold_title": "HOTCAN Wood Pink Paper Towel Holder for Countertop, Cute Paper Towel Holder with Beer Bottle Opener, Pink Kitc",
+      "gold_store": "HOTCAN",
+      "top1_id": "I40739",
+      "top1_title": "HOTCAN Wood Pink Paper Towel Holder for Countertop, Cute Paper Towel Holder with Beer Bottle Opener, Pink Kitc",
+      "top1_store": "HOTCAN",
+      "ov_gold": 0.226,
+      "ov_top1": 0.226
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15705",
+      "rank": 2,
+      "tag": null,
+      "gold_id": "I08980",
+      "gold_title": "Thymes Pine Needle Candle - 3.75 Oz - Frasier Fir",
+      "gold_store": "Thymes",
+      "top1_id": "I47340",
+      "top1_title": "Thymes - Frasier Fir Reed Diffuser - Pine Needle Design - 7.75 Ounces",
+      "top1_store": "Thymes",
+      "ov_gold": 0.099,
+      "ov_top1": 0.11
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08388",
+      "rank": 13,
+      "tag": "lexical 신호 약함",
+      "gold_id": "I27983",
+      "gold_title": "Side Brush Motor Module for iRobot Roomba 800 900 860 870 880 890 960 980 Vacuum (Blue(1pack))",
+      "gold_store": "COLOR TREE",
+      "top1_id": "I34115",
+      "top1_title": "Amyehouse Replacement Parts 1 Set Extractor Roller 6 Side Brushes 6 Hepa Filters Compatible with iRobot Roomba",
+      "top1_store": "Amyehouse",
+      "ov_gold": 0.07,
+      "ov_top1": 0.125
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08338",
+      "rank": 34,
+      "tag": "단서 희석",
+      "gold_id": "I30492",
+      "gold_title": "Envirosax Sunkissed Reusable Bags, set of 5",
+      "gold_store": "Envirosax",
+      "top1_id": "I42999",
+      "top1_title": "BAVALY 6 Reusable Grocery Bags within a Compact Carry Bag Strong Ripstop Washable Extra Large Tote with Handle",
+      "top1_store": "BAVALY",
+      "ov_gold": 0.12,
+      "ov_top1": 0.174
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR14738",
+      "rank": 252,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I32024",
+      "gold_title": "MIZZEO Kids Wearable Blanket Hoodie Flannel, Oversized Microfiber Wearable Blanket for Kids, One Size Fits All",
+      "gold_store": "MIZZEO",
+      "top1_id": "I21798",
+      "top1_title": "Sleep On It Pajamas Wearable Blanket Hoodie For Kids Oversized Hooded Blanket Sweatshirt for Girls Plush Sherp",
+      "top1_store": "Sleep On It",
+      "ov_gold": 0.136,
+      "ov_top1": 0.141
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR02296",
+      "rank": 351,
+      "tag": "기타",
+      "gold_id": "I09660",
+      "gold_title": "Adorox (4 Piece Set Square Glass Jars Hinge Lid Rubber Gasket Clear Canisters Food Kitchen Storage (88.72 ml)",
+      "gold_store": "Adorox",
+      "top1_id": "I35404",
+      "top1_title": "Milkweed Farms Premium Anti Rust Stainless Steel Mason Jar Soap Dispenser Lid with Waterproof Labels",
+      "top1_store": "Milkweed Farms",
+      "ov_gold": 0.121,
+      "ov_top1": 0.121
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR02507",
+      "rank": 3,
+      "tag": null,
+      "gold_id": "I45407",
+      "gold_title": "Licensed Practical Nurse (LPN) Laser Etched Wine Taster Glass",
+      "gold_store": "Etched Laser Art",
+      "top1_id": "I07484",
+      "top1_title": "NHL Chicago Blackhawks Artisan Wine Glass, 33-ounce",
+      "top1_store": "Boelter Brands",
+      "ov_gold": 0.088,
+      "ov_top1": 0.069
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR10730",
+      "rank": 7,
+      "tag": null,
+      "gold_id": "I39978",
+      "gold_title": "ZWILLING J.A. Henckels Professional &quotS&quot Flat Tine Carving Fork, 7-inch, Black/Stainless Steel",
+      "gold_store": "ZWILLING",
+      "top1_id": "I49256",
+      "top1_title": "Zwilling J.A. Henckels Twin Four Star II 7-Piece Knife Set with Block",
+      "top1_store": "ZWILLING",
+      "ov_gold": 0.183,
+      "ov_top1": 0.176
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14762",
+      "rank": 52,
+      "tag": "기타",
+      "gold_id": "I00158",
+      "gold_title": "Zulay Kitchen 4 Cup Pancake Batter Dispenser With Squeeze Handle - Pancake Dispenser For Batter With Measuring",
+      "gold_store": "Zulay Kitchen",
+      "top1_id": "I31609",
+      "top1_title": "Pancake Batter Dispenser with Squeeze Handle & Measuring Label, 900mL Pancake Dispenser For Batter With Measur",
+      "top1_store": "UGpine",
+      "ov_gold": 0.293,
+      "ov_top1": 0.227
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR15392",
+      "rank": 16,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I10585",
+      "gold_title": "Mozaic Full Size 8-Inch Cotton Twill Gel Dual Memory Foam Futon Mattress, Khaki",
+      "gold_store": "Mozaic",
+      "top1_id": "I21939",
+      "top1_title": "WAVV Futon Mattress Japanese Floor Mattress Thicken Tatami Foldable Sleeping Roll up Mattress with CertiPUR-US",
+      "top1_store": "WAVV",
+      "ov_gold": 0.106,
+      "ov_top1": 0.128
+    }
+  ]
+}

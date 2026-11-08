@@ -1,0 +1,17 @@
+{
+  "exp_id": "E10_dense_contriever_concat",
+  "split": "holdout",
+  "R@1": 0.1674,
+  "R@10": 0.4256,
+  "R@50": 0.6637,
+  "R@100": 0.7619,
+  "R@200": 0.8381,
+  "MRR": 0.2536,
+  "rank_p50": 18.0,
+  "rank_p90": 398.60000000000014,
+  "n": 1995,
+  "model": "facebook/contriever-msmarco",
+  "max_len": 256,
+  "query": "concat",
+  "provenance": "Wikipedia + CCNet 비지도 contrastive 사전학습 후 MS MARCO fine-tuning (Izacard et al., 2021)"
+}

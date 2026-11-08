@@ -1,0 +1,311 @@
+{
+  "exp_id": "E10_dense_msmarco_minilm_mean",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.0792,
+    "R@10": 0.2436,
+    "R@50": 0.4617,
+    "R@100": 0.5629,
+    "R@200": 0.6536,
+    "MRR": 0.1349,
+    "rank_p50": 61.0,
+    "rank_p90": 2401.0000000000123,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 486,
+      "share": 0.2436
+    },
+    "near miss (11~50위)": {
+      "n": 435,
+      "share": 0.218
+    },
+    "mid miss (51~200위)": {
+      "n": 383,
+      "share": 0.192
+    },
+    "far miss (200위 밖)": {
+      "n": 691,
+      "share": 0.3464
+    }
+  },
+  "paired": {
+    "base": "E06_k1_b_ext",
+    "win": 95,
+    "loss": 649,
+    "net": -554
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.149,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.179,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 0.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 0.167,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.144,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.4,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.225,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.0,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.276,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.0,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.5,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.082,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.382,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.16,
+        "n": 500
+      },
+      "Q2": {
+        "R@10": 0.254,
+        "n": 500
+      },
+      "Q3": {
+        "R@10": 0.254,
+        "n": 496
+      },
+      "Q4 김": {
+        "R@10": 0.307,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.212,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.385,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.234,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.274,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.243,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.266,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.242,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.246,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 1509,
+    "top1 같은 store 비율": 0.015,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.124,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.455,
+    "실패 query의 리뷰-정답 overlap 평균": 0.139,
+    "성공 query의 리뷰-정답 overlap 평균": 0.15
+  },
+  "tags": {
+    "변형 상품": 1,
+    "경쟁 상품 우세": 285,
+    "메타데이터 부족": 88,
+    "lexical 신호 약함": 235,
+    "단서 희석": 334,
+    "기타": 566
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR02042",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I09314",
+      "gold_title": "Creative Co-Op Yellow Stoneware Lemon Shaped (2 Pieces) Salt & Pepper Shakers",
+      "gold_store": "Creative Co-Op",
+      "top1_id": "I09314",
+      "top1_title": "Creative Co-Op Yellow Stoneware Lemon Shaped (2 Pieces) Salt & Pepper Shakers",
+      "top1_store": "Creative Co-Op",
+      "ov_gold": 0.134,
+      "ov_top1": 0.134
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15814",
+      "rank": 8,
+      "tag": null,
+      "gold_id": "I24988",
+      "gold_title": "[2 Pack] Longzon Watermelon Windmill Cutter Slicer - Stainless Steel Windmill Watermelon Knife Tongs, Fruit Ki",
+      "gold_store": "longzon",
+      "top1_id": "I40286",
+      "top1_title": "Asaph Home Stainless Steel Watermelon Slicer Watermelon Cutter Fruit Knife Vegetable Tools Kitchen Gadgets Sma",
+      "top1_store": "Asaph Home",
+      "ov_gold": 0.146,
+      "ov_top1": 0.146
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08659",
+      "rank": 23,
+      "tag": "기타",
+      "gold_id": "I01685",
+      "gold_title": "Plastic Table cloth, Multi size Table Protector Pad - PVC Vinyl Top Protector for rectangle desk, wood table c",
+      "gold_store": "HKN Retails",
+      "top1_id": "I44452",
+      "top1_title": "Clear Plexiglass Acrylic Sheet 47x23.6 - Desk Protector Table Cover, Plastic Mat Pad (1/8\") …",
+      "top1_store": "Melca",
+      "ov_gold": 0.153,
+      "ov_top1": 0.136
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08639",
+      "rank": 15,
+      "tag": "단서 희석",
+      "gold_id": "I32000",
+      "gold_title": "Set of 6 Hand craft Mother of pearl caviar spoon (6 QTY, 3 Inches)",
+      "gold_store": "B&M Handicraft",
+      "top1_id": "I41894",
+      "top1_title": "Yarlung 16 Pack Mini Coffee Spoons, 4.5 Inch Demitasse Vintage Spoon for Espresso, Tea, Dessert, Condiments, G",
+      "top1_store": "yarlung",
+      "ov_gold": 0.111,
+      "ov_top1": 0.095
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR13664",
+      "rank": 1986,
+      "tag": "기타",
+      "gold_id": "I17558",
+      "gold_title": "Kingrol 12 Pack 1 Ounce Shot Glasses, Heavy Base Measuring Glass, Wine Glass Espresso Shot Glass with Measurem",
+      "gold_store": "Kingrol",
+      "top1_id": "I40413",
+      "top1_title": "CJHFAMILY Set of 10 Stainless Steel Measuring Spoons",
+      "top1_store": "CJHFAMILY",
+      "ov_gold": 0.123,
+      "ov_top1": 0.123
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR02021",
+      "rank": 544,
+      "tag": "기타",
+      "gold_id": "I11508",
+      "gold_title": "WSBArt Shower Caddy Tension Pole Corner Shower Caddy Rustproof Stainless Steel 4Tier Height Adjustable Shower ",
+      "gold_store": "WSBArt",
+      "top1_id": "I28845",
+      "top1_title": "AmazerBath 2 Pack Plastic Soap Dish Bar Soap Holder Shower, Bathroom, Kitchen - Khaki",
+      "top1_store": "AmazerBath",
+      "ov_gold": 0.179,
+      "ov_top1": 0.075
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR02068",
+      "rank": 7,
+      "tag": null,
+      "gold_id": "I38796",
+      "gold_title": "Cookie Press Kit - Plastic Cookie Gun Set with 12 Discs and 6 Icing Tips - by SveBake - 30% OFF on Mother's Da",
+      "gold_store": "SveBake",
+      "top1_id": "I38885",
+      "top1_title": "Cookie Press Gun Kit-Includes 20 Cookie dies and 4 Stainless Steel nozzle for DIY Biscuit Maker and Decoration",
+      "top1_store": "MQQ",
+      "ov_gold": 0.112,
+      "ov_top1": 0.149
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR10761",
+      "rank": 9,
+      "tag": null,
+      "gold_id": "I31042",
+      "gold_title": "7Felicity Professional Halloween Pumpkin Carving Kit, Anti-Slip Rubber Handle, 9 Piece Stainless Steel Pumpkin",
+      "gold_store": "7Felicity",
+      "top1_id": "I31882",
+      "top1_title": "Pumpkin Carving Kit, Halloween Pumpkin Carving Tools, 6PCS Carving Tools Carving Knife for Halloween Decoratio",
+      "top1_store": "HangerSpace",
+      "ov_gold": 0.151,
+      "ov_top1": 0.14
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14414",
+      "rank": 53,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I31587",
+      "gold_title": "Soyworx 8 Ounce Soy Jar Candle with Lid Honeysuckle & Jasmine Fragrance",
+      "gold_store": "Soyworx",
+      "top1_id": "I46334",
+      "top1_title": "Honeysuckle Jasmine | Spring and Summer Floral Fragrance | Hand Poured in The USA by Just Makes Scents",
+      "top1_store": "Just Makes Scents",
+      "ov_gold": 0.081,
+      "ov_top1": 0.129
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14991",
+      "rank": 15,
+      "tag": "기타",
+      "gold_id": "I42159",
+      "gold_title": "Peugeot Chateauneuf U'Select 9.5 Inch Pepper Mill, Black Matte",
+      "gold_store": "Peugeot",
+      "top1_id": "I09042",
+      "top1_title": "Dual Salt & Pepper Mill | Brushed Stainless Steel | Two Ceramic Grinders, One Mill | Simple Efficient Operatio",
+      "top1_store": "Culinary Pro Collection",
+      "ov_gold": 0.213,
+      "ov_top1": 0.101
+    }
+  ]
+}

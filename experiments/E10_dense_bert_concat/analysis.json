@@ -1,0 +1,311 @@
+{
+  "exp_id": "E10_dense_bert_concat",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.0015,
+    "R@10": 0.015,
+    "R@50": 0.0622,
+    "R@100": 0.0897,
+    "R@200": 0.1313,
+    "MRR": 0.0077,
+    "rank_p50": 4608.0,
+    "rank_p90": 35786.40000000004,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 30,
+      "share": 0.015
+    },
+    "near miss (11~50위)": {
+      "n": 94,
+      "share": 0.0471
+    },
+    "mid miss (51~200위)": {
+      "n": 138,
+      "share": 0.0692
+    },
+    "far miss (200위 밖)": {
+      "n": 1733,
+      "share": 0.8687
+    }
+  },
+  "paired": {
+    "base": "E06_k1_b_ext",
+    "win": 7,
+    "loss": 1017,
+    "net": -1010
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.022,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.0,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 0.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 0.0,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.005,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.0,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.013,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.0,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.019,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.0,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.0,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.0,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.0,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.014,
+        "n": 500
+      },
+      "Q2": {
+        "R@10": 0.024,
+        "n": 500
+      },
+      "Q3": {
+        "R@10": 0.012,
+        "n": 496
+      },
+      "Q4 김": {
+        "R@10": 0.01,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.017,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.008,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.017,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.01,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.015,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.013,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.01,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.022,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 1965,
+    "top1 같은 store 비율": 0.001,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.041,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.345,
+    "실패 query의 리뷰-정답 overlap 평균": 0.141,
+    "성공 query의 리뷰-정답 overlap 평균": 0.198
+  },
+  "tags": {
+    "변형 상품": 0,
+    "경쟁 상품 우세": 263,
+    "메타데이터 부족": 122,
+    "lexical 신호 약함": 275,
+    "단서 희석": 443,
+    "기타": 862
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR00701",
+      "rank": 3,
+      "tag": null,
+      "gold_id": "I15660",
+      "gold_title": "LUXURISM Adjustable Book Stand – Big lip for Big Books - 8 Height Positions – Durable Wooden Stand– Minimalist",
+      "gold_store": "LUXURISM LIFESTYLE",
+      "top1_id": "I49173",
+      "top1_title": "Honygebia Black Acrylic Book Stands - Cross Frame Acrylic Book Holder, Open Bookstand for Display and Reading,",
+      "top1_store": "Honygebia",
+      "ov_gold": 0.341,
+      "ov_top1": 0.198
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15814",
+      "rank": 7,
+      "tag": null,
+      "gold_id": "I24988",
+      "gold_title": "[2 Pack] Longzon Watermelon Windmill Cutter Slicer - Stainless Steel Windmill Watermelon Knife Tongs, Fruit Ki",
+      "gold_store": "longzon",
+      "top1_id": "I25550",
+      "top1_title": "4 Pack Watermelon Cutter Slicer Set, Stainless Steel Fruit Carving Cutter Knife, Melon Baller Scoop, Fruit Cor",
+      "top1_store": "NIDEZON",
+      "ov_gold": 0.146,
+      "ov_top1": 0.292
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR09476",
+      "rank": 28,
+      "tag": "기타",
+      "gold_id": "I28540",
+      "gold_title": "Hiware 24 Pieces Rainbow Silverware Set with Steak Knives for 4, Stainless Steel Flatware Cutlery Set For Home",
+      "gold_store": "HIWARE",
+      "top1_id": "I24650",
+      "top1_title": "200 Pcs Disposable Pastry Bag Cake Decorating Icing Piping Bag",
+      "top1_store": "YHMALL",
+      "ov_gold": 0.214,
+      "ov_top1": 0.1
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR19965",
+      "rank": 15,
+      "tag": "단서 희석",
+      "gold_id": "I38113",
+      "gold_title": "Matte Gold Silverware Set, Bysta 20-piece Stainless Steel Flatware Set Cutlery Set Service For 4, Satin Finish",
+      "gold_store": "Bysta",
+      "top1_id": "I33629",
+      "top1_title": "JRHCGH 13\" Round Red Charger Plates Set Of 6, Plastic Reef Chargers for Dinner Plates, Wedding Supplies For Al",
+      "top1_store": "JRHCGH",
+      "ov_gold": 0.227,
+      "ov_top1": 0.196
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR14029",
+      "rank": 2443,
+      "tag": "lexical 신호 약함",
+      "gold_id": "I18913",
+      "gold_title": "Wusthof Classic Six Piece Steak Set, One Size, Black, Stainless Steel",
+      "gold_store": "Wüsthof",
+      "top1_id": "I43341",
+      "top1_title": "Neoflam Electric Mandoline Vegetable Slicer",
+      "top1_store": "Neoflam",
+      "ov_gold": 0.079,
+      "ov_top1": 0.056
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR02043",
+      "rank": 7816,
+      "tag": "기타",
+      "gold_id": "I18823",
+      "gold_title": "BestOffice Office Racing Desk PU Leather Rolling Task Adjustable Computer Lumbar Support Headrest Armrest Swiv",
+      "gold_store": "BestOffice",
+      "top1_id": "I46526",
+      "top1_title": "ez can crusher multi postion can recycler smasher 12 oz only",
+      "top1_store": "Green Culture",
+      "ov_gold": 0.145,
+      "ov_top1": 0.084
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR00549",
+      "rank": 6,
+      "tag": null,
+      "gold_id": "I00977",
+      "gold_title": "DanziX 2 Pack Portable Mesh Shower Caddy, Quick Dry Shower Tote Bag Hanging Toiletry Bath Organizer with 8 Sto",
+      "gold_store": "DanziX",
+      "top1_id": "I47191",
+      "top1_title": "Neoprene Lunch Bag – Tiffin Bag – Eco Friendly Insulated Bento Bag With Zipper And Strap For Boys Girls Kids T",
+      "top1_store": "BKLYN BENTO PEACE & LOVE FROM BROOKLYN, N.Y.",
+      "ov_gold": 0.157,
+      "ov_top1": 0.146
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR10761",
+      "rank": 8,
+      "tag": null,
+      "gold_id": "I31042",
+      "gold_title": "7Felicity Professional Halloween Pumpkin Carving Kit, Anti-Slip Rubber Handle, 9 Piece Stainless Steel Pumpkin",
+      "gold_store": "7Felicity",
+      "top1_id": "I28866",
+      "top1_title": "OWUDE Professional Pumpkin Carving Kit, 11 Pieces Heavy Duty Stainless Steel Carving Tools for Halloween with ",
+      "top1_store": "OWUDE",
+      "ov_gold": 0.151,
+      "ov_top1": 0.227
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14664",
+      "rank": 112,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I16184",
+      "gold_title": "Paten Color Changing Cups,Tumblers with Lids and Straws, Cold Drink Tumblers, 24oz Summer Coffee Tumblers with",
+      "gold_store": "paten",
+      "top1_id": "I35529",
+      "top1_title": "Color Changing Cups with Straws Lids - 24 oz Reusable Plastic Tumblers Bulk Straw Cups - Travel Tumbler Party ",
+      "top1_store": "ChainPlus",
+      "ov_gold": 0.242,
+      "ov_top1": 0.318
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR15214",
+      "rank": 6265,
+      "tag": "기타",
+      "gold_id": "I11878",
+      "gold_title": "WoodWick Medium Rectangle Candle",
+      "gold_store": "WoodWick",
+      "top1_id": "I02647",
+      "top1_title": "Cafelat Tubbi Knock Box - Small - Black",
+      "top1_store": "Cafelat",
+      "ov_gold": 0.155,
+      "ov_top1": 0.036
+    }
+  ]
+}
