@@ -1,0 +1,277 @@
+{
+  "exp_id": "E01_bm25",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.1619,
+    "R@10": 0.4236,
+    "R@50": 0.6692,
+    "R@100": 0.7704,
+    "R@200": 0.8411,
+    "MRR": 0.2475,
+    "rank_p50": 18.0,
+    "rank_p90": 382.60000000000014,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 845,
+      "share": 0.4236
+    },
+    "near miss (11~50위)": {
+      "n": 490,
+      "share": 0.2456
+    },
+    "mid miss (51~200위)": {
+      "n": 343,
+      "share": 0.1719
+    },
+    "far miss (200위 밖)": {
+      "n": 317,
+      "share": 0.1589
+    }
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.343,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.25,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 0.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 0.833,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.247,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.7,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.426,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.5,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.454,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.25,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.5,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.347,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.636,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.38,
+        "n": 500
+      },
+      "Q2": {
+        "R@10": 0.42,
+        "n": 500
+      },
+      "Q3": {
+        "R@10": 0.399,
+        "n": 496
+      },
+      "Q4 김": {
+        "R@10": 0.495,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.401,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.524,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.417,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.444,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.419,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.544,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.437,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.405,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 1150,
+    "top1 같은 store 비율": 0.028,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.157,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.937,
+    "실패 query의 리뷰-정답 overlap 평균": 0.121,
+    "성공 query의 리뷰-정답 overlap 평균": 0.17
+  },
+  "tags": {
+    "변형 상품": 5,
+    "경쟁 상품 우세": 542,
+    "메타데이터 부족": 95,
+    "lexical 신호 약함": 227,
+    "단서 희석": 234,
+    "기타": 47
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR02021",
+      "rank": 3,
+      "tag": null,
+      "gold_id": "I11508",
+      "gold_title": "WSBArt Shower Caddy Tension Pole Corner Shower Caddy Rustproof Stainless Steel 4Tier Height Adjustable Shower ",
+      "gold_store": "WSBArt",
+      "top1_id": "I25281",
+      "top1_title": "Corner Shower Caddy Tension Pole - Standing Shower Caddy Shelves Rustproof for Bathroom,Kitchen,Bathtub Storag",
+      "top1_store": "HOME RIGHT",
+      "ov_gold": 0.179,
+      "ov_top1": 0.142
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15218",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I10250",
+      "gold_title": "Ironwood Gourmet Carolina Chopping Board, Acacia Wood Brown 18-Inches",
+      "gold_store": "Ironwood Gourmet",
+      "top1_id": "I10250",
+      "top1_title": "Ironwood Gourmet Carolina Chopping Board, Acacia Wood Brown 18-Inches",
+      "top1_store": "Ironwood Gourmet",
+      "ov_gold": 0.14,
+      "ov_top1": 0.14
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR09072",
+      "rank": 24,
+      "tag": "lexical 신호 약함",
+      "gold_id": "I00457",
+      "gold_title": "Set of 1 Large Pizza Server, Steel Blade, Brown Plastic Handle, Reinforced",
+      "gold_store": "UPD. Int.",
+      "top1_id": "I17616",
+      "top1_title": "Plastic Pie spatula and Free Pizza cutter combo ,Cake Spatula, Serrated Cake Server, Pizza Pastry Slicer, Pizz",
+      "top1_store": "zhop4less",
+      "ov_gold": 0.048,
+      "ov_top1": 0.2
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08996",
+      "rank": 30,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I28127",
+      "gold_title": "ignited Air Fryer Toaster Oven 26.4 Quart Family Size Large Capacity Convection Oven For Bake Broil Pizza Roas",
+      "gold_store": "IGNITED",
+      "top1_id": "I25271",
+      "top1_title": "Touchscreen Air Fryer Toaster Oven,24.3QT Large Hot Air Fryer Oven for Family, Convection Oven Airfryer with R",
+      "top1_store": "kognita",
+      "ov_gold": 0.095,
+      "ov_top1": 0.158
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR14102",
+      "rank": 825,
+      "tag": "메타데이터 부족",
+      "gold_id": "I31743",
+      "gold_title": "International Concepts Unfinished Child's Table",
+      "gold_store": "International Concepts",
+      "top1_id": "I20795",
+      "top1_title": "labebe - Wood Table Set for Kids 1-5 Years, Activity Table Chair Set, Study Table and Chair for Children, Baby",
+      "top1_store": "labebe",
+      "ov_gold": 0.073,
+      "ov_top1": 0.293
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR02152",
+      "rank": 901,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I23184",
+      "gold_title": "Whitewash Farmhouse Accent Table with Sentiment Message - Family",
+      "gold_store": "The Lakeside Collection",
+      "top1_id": "I31809",
+      "top1_title": "Small Side Table for Small Spaces - Narrow Small End Tables Living Room - Slim End Table with Magazine Holder ",
+      "top1_store": "TOLONAG",
+      "ov_gold": 0.089,
+      "ov_top1": 0.422
+    },
+    {
+      "group": "mid miss",
+      "query_id": "TR02068",
+      "rank": 55,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I38796",
+      "gold_title": "Cookie Press Kit - Plastic Cookie Gun Set with 12 Discs and 6 Icing Tips - by SveBake - 30% OFF on Mother's Da",
+      "gold_store": "SveBake",
+      "top1_id": "I45106",
+      "top1_title": "artale Cookie Press Biscuit Maker Cookie Presses Cheese Dessert Spritz Cookies Press with Disks and Icing Tips",
+      "top1_store": "artale",
+      "ov_gold": 0.112,
+      "ov_top1": 0.158
+    },
+    {
+      "group": "mid miss",
+      "query_id": "TR10140",
+      "rank": 76,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I42343",
+      "gold_title": "HSHRISH Tactical Large Lunch Box, Insulated Lunch Bags for Men, Heavy Leakproof Soft Cooler Bag with Shoulder ",
+      "gold_store": "HSHRISH",
+      "top1_id": "I08137",
+      "top1_title": "opux Lunch Box Insulated Lunch Bag for Women | Dual Compartment Double Deck Large Lunch Cooler Bag Tote, Leakp",
+      "top1_store": "opux",
+      "ov_gold": 0.235,
+      "ov_top1": 0.346
+    }
+  ]
+}
