@@ -107,6 +107,9 @@ def analyze(exp_id: str, base_id: str = None, split: str = "holdout", n_each: in
                              "share": round(float(((df["rank"] >= lo) & (df["rank"] <= hi)).mean()), 4)}
                       for name, lo, hi in BUCKETS}
 
+    if base_id and not (EXP_DIR / base_id / f"run_{split}.npz").exists():
+        print(f"  [analyze] 기준 실험 {base_id}의 run 파일이 없어 paired 비교를 건너뜀")
+        base_id = None
     if base_id:
         b = load_run(base_id, split)
         bmap = dict(zip([str(x) for x in b["qids"]], b["gold_rank"].astype(int)))
