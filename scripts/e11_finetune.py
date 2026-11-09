@@ -1,0 +1,169 @@
+"""E11: contrastive fine-tuning (InfoNCE + in-batch negatives) of a bi-encoder.
+
+학습: holdout을 뺀 train 쌍 (리뷰 5개 concat ↔ 정답 상품 메타데이터)
+검증: epoch마다 holdout으로 catalog 50,000개 전체 검색 → R@10이 가장 좋은 epoch 저장
+사용법:
+  python scripts/e11_finetune.py --exp_id E11a_ft_contriever                 # 학습 + holdout 평가
+  python scripts/e11_finetune.py --exp_id E11a_ft_contriever --submit_only   # 저장된 best로 test 제출 파일
+"""
+import argparse
+import json
+import math
+import os
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import torch
+from transformers import AutoTokenizer, get_linear_schedule_with_warmup
+
+from src.analyze import analyze
+from src.biencoder import BiEncoder, encode, info_nce, pick_device
+from src.config import EXP_DIR, PROJECT_DIR, SEED, set_seed
+from src.data import load_all, load_splits
+from src.dense import doc_texts, norm_space, search
+from src.evaluate import recall_table, save_run
+from src.submission import submission_path, validate_submission, write_submission
+
+
+def args():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--exp_id", required=True)
+    ap.add_argument("--model", default="facebook/contriever-msmarco")
+    ap.add_argument("--epochs", type=int, default=3)
+    ap.add_argument("--batch_size", type=int, default=64)
+    ap.add_argument("--lr", type=float, default=2e-5)
+    ap.add_argument("--warmup", type=float, default=0.1)
+    ap.add_argument("--tau", type=float, default=0.05)
+    ap.add_argument("--symmetric", action="store_true", help="상품→리뷰 방향 loss도 더함")
+    ap.add_argument("--q_len", type=int, default=256)
+    ap.add_argument("--d_len", type=int, default=256)
+    ap.add_argument("--no_shuffle_reviews", action="store_true")
+    ap.add_argument("--grad_ckpt", action="store_true", help="큰 배치용 gradient checkpointing")
+    ap.add_argument("--eval_bs", type=int, default=256)
+    ap.add_argument("--ckpt_dir", default=os.environ.get("CKPT_DIR", str(PROJECT_DIR / "checkpoints")))
+    ap.add_argument("--submit_only", action="store_true")
+    # 코드 점검용 (작은 데이터로 빠르게 끝까지 돌려보기)
+    ap.add_argument("--debug_n_train", type=int, default=0)
+    ap.add_argument("--debug_n_docs", type=int, default=0)
+    return ap.parse_args()
+
+
+def query_text(inst, rng=None):
+    revs = [norm_space(r["text"]) for r in inst["reviews"]]
+    if rng is not None:
+        revs = [revs[i] for i in rng.permutation(len(revs))]
+    return " ".join(revs)
+
+
+def evaluate_holdout(model, tok, D_texts, hold, g_hold, a, device, amp):
+    D = encode(model, tok, D_texts, a.d_len, a.eval_bs, device, amp)
+    Q = encode(model, tok, [query_text(t) for t in hold], a.q_len, a.eval_bs, device, amp)
+    run = search(Q, D, g_hold)
+    return run, D
+
+
+def main():
+    a = args()
+    set_seed(SEED)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
+    device = pick_device()
+    amp = torch.bfloat16 if device == "cuda" and torch.cuda.is_bf16_supported() else None
+    print(f"device={device} amp={amp}", flush=True)
+
+    catalog, train, test, _ = load_all()
+    cat_ids = [c["item_id"] for c in catalog]
+    id2row = {c: i for i, c in enumerate(cat_ids)}
+    D_texts = doc_texts(catalog)
+    sp = load_splits().set_index("query_id")
+    hold = [t for t in train if sp.at[t["query_id"], "holdout"]]
+    tr = [t for t in train if not sp.at[t["query_id"], "holdout"]]
+    if a.debug_n_docs:      # 점검용: 정답 상품이 포함되도록 catalog 일부만 사용
+        keep = sorted({id2row[t["item_id"]] for t in tr[:a.debug_n_train or 64] + hold[:64]}
+                      | set(range(a.debug_n_docs)))
+        catalog = [catalog[i] for i in keep]; D_texts = [D_texts[i] for i in keep]
+        cat_ids = [c["item_id"] for c in catalog]; id2row = {c: i for i, c in enumerate(cat_ids)}
+        hold = hold[:64]
+    if a.debug_n_train:
+        tr = tr[:a.debug_n_train]
+    g_hold = [id2row[t["item_id"]] for t in hold]
+    print(f"train pairs {len(tr):,} | holdout {len(hold):,} | catalog {len(catalog):,}", flush=True)
+
+    ckpt = Path(a.ckpt_dir) / a.exp_id
+    ckpt.mkdir(parents=True, exist_ok=True)
+    tok = AutoTokenizer.from_pretrained(a.model)
+    out_dir = EXP_DIR / a.exp_id
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    if not a.submit_only:
+        model = BiEncoder(a.model, grad_ckpt=a.grad_ckpt).to(device)
+        opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.01)
+        steps_per_epoch = len(tr) // a.batch_size           # 마지막 작은 배치는 버림 (negative 수 일정)
+        total = steps_per_epoch * a.epochs
+        sched = get_linear_schedule_with_warmup(opt, int(total * a.warmup), total)
+        rng = np.random.default_rng(SEED)
+        doc_of = [D_texts[id2row[t["item_id"]]] for t in tr]
+        history, best = [], {"R@10": -1}
+
+        for ep in range(1, a.epochs + 1):
+            model.train()
+            perm = rng.permutation(len(tr))
+            t0, losses = time.time(), []
+            for s in range(steps_per_epoch):
+                idx = perm[s * a.batch_size:(s + 1) * a.batch_size]
+                qs = [query_text(tr[i], None if a.no_shuffle_reviews else rng) for i in idx]
+                ds = [doc_of[i] for i in idx]
+                qt = tok(qs, max_length=a.q_len, truncation=True, padding=True, return_tensors="pt").to(device)
+                dt = tok(ds, max_length=a.d_len, truncation=True, padding=True, return_tensors="pt").to(device)
+                with torch.autocast(device_type="cuda", dtype=amp, enabled=amp is not None):
+                    q = model(qt["input_ids"], qt["attention_mask"])
+                    d = model(dt["input_ids"], dt["attention_mask"])
+                    loss = info_nce(q, d, a.tau, a.symmetric)
+                opt.zero_grad(set_to_none=True)
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                opt.step(); sched.step()
+                losses.append(loss.item())
+                if (s + 1) % 50 == 0 or s + 1 == steps_per_epoch:
+                    print(f"  ep{ep} step {s + 1}/{steps_per_epoch} loss {np.mean(losses[-50:]):.4f} "
+                          f"({time.time() - t0:.0f}s)", flush=True)
+            run, _ = evaluate_holdout(model, tok, D_texts, hold, g_hold, a, device, amp)
+            m = recall_table(run["gold_rank"])
+            history.append({"epoch": ep, "train_loss": float(np.mean(losses)), **m,
+                            "epoch_sec": round(time.time() - t0)})
+            print(f"[ep{ep}] loss {np.mean(losses):.4f} | holdout R@10 {m['R@10']:.4f} "
+                  f"R@200 {m['R@200']:.4f} ({time.time() - t0:.0f}s)", flush=True)
+            torch.save(model.state_dict(), ckpt / "last.pt")
+            if m["R@10"] > best["R@10"]:
+                best = {"epoch": ep, **m}
+                torch.save(model.state_dict(), ckpt / "best.pt")
+                save_run(a.exp_id, "holdout", [t["query_id"] for t in hold], run,
+                         extra={"best_epoch": ep, "config": vars(a)})
+            with open(out_dir / "history.json", "w", encoding="utf-8") as f:
+                json.dump({"config": vars(a), "history": history, "best": best}, f, ensure_ascii=False, indent=2)
+        print("best:", best, flush=True)
+        if not (a.debug_n_train or a.debug_n_docs):
+            analyze(a.exp_id, base_id="E06_k1_b_ext", split="holdout")
+        return
+
+    # --submit_only: best checkpoint로 test 예측
+    model = BiEncoder(a.model).to(device)
+    model.load_state_dict(torch.load(ckpt / "best.pt", map_location=device))
+    D = encode(model, tok, D_texts, a.d_len, a.eval_bs, device, amp)
+    Qt = encode(model, tok, [query_text(t) for t in test], a.q_len, a.eval_bs, device, amp)
+    run_t = search(Qt, D)
+    save_run(a.exp_id, "test", [t["query_id"] for t in test], run_t)
+    np.save(Path(a.ckpt_dir) / a.exp_id / "catalog_emb.npy", D.astype(np.float16))
+    sub = submission_path(a.exp_id)
+    write_submission(sub, [t["query_id"] for t in test], run_t["top_idx"], cat_ids)
+    n = validate_submission(sub, [t["query_id"] for t in test], set(cat_ids))
+    print(f"submission OK: {n:,} rows -> {sub}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

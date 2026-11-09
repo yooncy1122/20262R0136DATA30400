@@ -83,7 +83,7 @@ def analyze(exp_id: str, base_id: str = None, split: str = "holdout", n_each: in
         })
     df = pd.DataFrame(rows)
     df["hit10"] = df["rank"] <= 10
-    df["len_q"] = pd.qcut(df["concat_nw"], 4, labels=["Q1 짧음", "Q2", "Q3", "Q4 김"])
+    df["len_q"] = pd.qcut(df["concat_nw"].rank(method="first"), 4, labels=["Q1 짧음", "Q2", "Q3", "Q4 김"])
 
     # 자동 태그 (실패 query만, 우선순위 순)
     def tag(r):

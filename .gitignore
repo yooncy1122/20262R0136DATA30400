@@ -15,3 +15,7 @@ __pycache__/
 
 # 파이프라인 점검용 dummy 실행 결과
 experiments/*dummy*
+
+# 모델 checkpoint (용량 큼, Google Drive 등에 따로 보관)
+checkpoints/
+logs/
