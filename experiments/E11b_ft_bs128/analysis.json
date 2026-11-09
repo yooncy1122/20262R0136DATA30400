@@ -1,0 +1,311 @@
+{
+  "exp_id": "E11b_ft_bs128",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.2797,
+    "R@10": 0.601,
+    "R@50": 0.8321,
+    "R@100": 0.9123,
+    "R@200": 0.9609,
+    "MRR": 0.3864,
+    "rank_p50": 6.0,
+    "rank_p90": 89.0,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 1199,
+      "share": 0.601
+    },
+    "near miss (11~50위)": {
+      "n": 461,
+      "share": 0.2311
+    },
+    "mid miss (51~200위)": {
+      "n": 257,
+      "share": 0.1288
+    },
+    "far miss (200위 밖)": {
+      "n": 78,
+      "share": 0.0391
+    }
+  },
+  "paired": {
+    "base": "E06_k1_b_ext",
+    "win": 361,
+    "loss": 202,
+    "net": 159
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.522,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.607,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 1.0,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.4,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.567,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.671,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.5,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.621,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.5,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.75,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.551,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.764,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.617,
+        "n": 499
+      },
+      "Q2": {
+        "R@10": 0.629,
+        "n": 499
+      },
+      "Q3": {
+        "R@10": 0.59,
+        "n": 498
+      },
+      "Q4 김": {
+        "R@10": 0.567,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.577,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.709,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.604,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.591,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.601,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.608,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.621,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.572,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 796,
+    "top1 같은 store 비율": 0.029,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.168,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.472,
+    "실패 query의 리뷰-정답 overlap 평균": 0.134,
+    "성공 query의 리뷰-정답 overlap 평균": 0.147
+  },
+  "tags": {
+    "변형 상품": 1,
+    "경쟁 상품 우세": 173,
+    "메타데이터 부족": 43,
+    "lexical 신호 약함": 140,
+    "단서 희석": 174,
+    "기타": 265
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR01875",
+      "rank": 5,
+      "tag": null,
+      "gold_id": "I12295",
+      "gold_title": "Liberty Tabletop Celtic 45pc Flatware Set Service for 8 Silverware MADE IN USA",
+      "gold_store": "Liberty Tabletop",
+      "top1_id": "I08243",
+      "top1_title": "Liberty Tabletop Celtic 20pc Flatware Set Service for 4 Silverware MADE IN USA",
+      "top1_store": "Liberty Tabletop",
+      "ov_gold": 0.123,
+      "ov_top1": 0.11
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15797",
+      "rank": 10,
+      "tag": null,
+      "gold_id": "I04963",
+      "gold_title": "MINI-FACTORY 20-Piece PREMIUM Stainless Steel Fork For Fruit/Appetizer/Dessert Cocktail Forks",
+      "gold_store": "MINI-FACTORY",
+      "top1_id": "I37381",
+      "top1_title": "Bamboo Forks 3.5 Inches Disposable Mini Food Picks Double Prong Fruit Cocktail Forks Blunt-end Forks for Appet",
+      "top1_store": "Dongming",
+      "ov_gold": 0.128,
+      "ov_top1": 0.213
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08412",
+      "rank": 41,
+      "tag": "기타",
+      "gold_id": "I19425",
+      "gold_title": "Tangkula Recessed Electric Fireplace, 26 Inch Fireplace with Adjustable Flame Brightness, LED Screen & Remote ",
+      "gold_store": "Tangkula",
+      "top1_id": "I37111",
+      "top1_title": "Electric Fireplace, 60 inch Recessed Wall Mounted Fire Place Heater with Remote Control Timer LED Adjustable F",
+      "top1_store": "Cloud Mountain",
+      "ov_gold": 0.144,
+      "ov_top1": 0.097
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08390",
+      "rank": 23,
+      "tag": "기타",
+      "gold_id": "I15463",
+      "gold_title": "Holymood Index Cutting Board Set with Holder, Color Coded Chopping Boards for Kitchen, Dishwasher Safe, 14 x 9",
+      "gold_store": "HOLYMOOD",
+      "top1_id": "I46440",
+      "top1_title": "Epicurean Prep Series Nonslip Cutting Boards, Set of 2, Natural, 13\" X 8.5\" and 9.5\" X 6.5\"",
+      "top1_store": "Epicurean",
+      "ov_gold": 0.226,
+      "ov_top1": 0.151
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR13205",
+      "rank": 768,
+      "tag": "단서 희석",
+      "gold_id": "I04741",
+      "gold_title": "DDF iohEF Fillet Knife 7 Inch Boning Knife High Carbon Stainless Steel Professional Fish Knife with Anti-slip ",
+      "gold_store": "DDF iohEF",
+      "top1_id": "I32234",
+      "top1_title": "ZWILLING J.A. Henckels Five-Star 3\" Vegetable Knife",
+      "top1_store": "ZWILLING",
+      "ov_gold": 0.192,
+      "ov_top1": 0.051
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR02225",
+      "rank": 342,
+      "tag": "단서 희석",
+      "gold_id": "I10083",
+      "gold_title": "LIGHTINHOME Abstract Cat Shower Curtain 60Wx72H Inches Boho Mid Century Modern Leaves Botanical Paw Print Mini",
+      "gold_store": "LIGHTINHOME",
+      "top1_id": "I15916",
+      "top1_title": "Ambesonne World Map Shower Curtain, Anthique Old World Map in Retro Colors Vintage Nostalgic Design Art Print,",
+      "top1_store": "Ambesonne",
+      "ov_gold": 0.091,
+      "ov_top1": 0.114
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR01864",
+      "rank": 5,
+      "tag": null,
+      "gold_id": "I27589",
+      "gold_title": "Yopay 3 Pack Glass Containers Jars with Bamboo Lids, Airtight Sealed Clear Canisters Kitchen Food Storage Cont",
+      "gold_store": "Yopay",
+      "top1_id": "I19167",
+      "top1_title": "SAIOOL Glass Jars with Airtight Lid [Set of 4] ,Kitchen Canisters, Borosilicate Glass Storage Containers,Retro",
+      "top1_store": "SAIOOL",
+      "ov_gold": 0.16,
+      "ov_top1": 0.14
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR10431",
+      "rank": 2,
+      "tag": null,
+      "gold_id": "I33735",
+      "gold_title": "PJ Wood 24-Inch Round Seat Kitchen Counter Height Stool - Natural, Set of 2",
+      "gold_store": "PJ Wood",
+      "top1_id": "I14789",
+      "top1_title": "Winsome 24-Inch Square Leg Counter Stool, Black, Set of 2",
+      "top1_store": "Winsome",
+      "ov_gold": 0.221,
+      "ov_top1": 0.091
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14307",
+      "rank": 13,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I06033",
+      "gold_title": "Rite Lite Textured \"Tree of Life\" Hanukkah Menorah Aluminum finish - 10.75\" h Chanukah Menorah",
+      "gold_store": "Rite Lite",
+      "top1_id": "I41589",
+      "top1_title": "Rite Lite Classic Chanukah Menorah with Hammered Accents with Black & Silver - Hanukah Menorah (Blue & Silver)",
+      "top1_store": "Rite Lite",
+      "ov_gold": 0.102,
+      "ov_top1": 0.136
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14991",
+      "rank": 22,
+      "tag": "기타",
+      "gold_id": "I42159",
+      "gold_title": "Peugeot Chateauneuf U'Select 9.5 Inch Pepper Mill, Black Matte",
+      "gold_store": "Peugeot",
+      "top1_id": "I00187",
+      "top1_title": "Trudeau Professional Pepper Mill, 6\", Stainless Steel",
+      "top1_store": "Trudeau",
+      "ov_gold": 0.213,
+      "ov_top1": 0.019
+    }
+  ]
+}

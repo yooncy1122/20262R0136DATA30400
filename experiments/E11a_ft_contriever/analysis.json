@@ -1,0 +1,311 @@
+{
+  "exp_id": "E11a_ft_contriever",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.2777,
+    "R@10": 0.6015,
+    "R@50": 0.8366,
+    "R@100": 0.9128,
+    "R@200": 0.9659,
+    "MRR": 0.3841,
+    "rank_p50": 6.0,
+    "rank_p90": 89.0,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 1200,
+      "share": 0.6015
+    },
+    "near miss (11~50위)": {
+      "n": 469,
+      "share": 0.2351
+    },
+    "mid miss (51~200위)": {
+      "n": 258,
+      "share": 0.1293
+    },
+    "far miss (200위 밖)": {
+      "n": 68,
+      "share": 0.0341
+    }
+  },
+  "paired": {
+    "base": "E06_k1_b_ext",
+    "win": 351,
+    "loss": 191,
+    "net": 160
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.522,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.536,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 0.833,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.381,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.6,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.685,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.5,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.625,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.5,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.75,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.51,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.764,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.617,
+        "n": 499
+      },
+      "Q2": {
+        "R@10": 0.627,
+        "n": 499
+      },
+      "Q3": {
+        "R@10": 0.586,
+        "n": 498
+      },
+      "Q4 김": {
+        "R@10": 0.575,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.572,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.734,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.605,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.591,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.603,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.57,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.615,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.582,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 795,
+    "top1 같은 store 비율": 0.03,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.169,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.481,
+    "실패 query의 리뷰-정답 overlap 평균": 0.134,
+    "성공 query의 리뷰-정답 overlap 평균": 0.147
+  },
+  "tags": {
+    "변형 상품": 2,
+    "경쟁 상품 우세": 171,
+    "메타데이터 부족": 43,
+    "lexical 신호 약함": 138,
+    "단서 희석": 175,
+    "기타": 266
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR01808",
+      "rank": 4,
+      "tag": null,
+      "gold_id": "I24173",
+      "gold_title": "Milk White 9\" Glass Cake Stand - Made in the USA By Mosser Glass,9x8x11",
+      "gold_store": "Mosser Glass",
+      "top1_id": "I33805",
+      "top1_title": "Midwest - CBK Jeweled Black Square Cake Stands, Multisized",
+      "top1_store": "Midwest-CBK",
+      "ov_gold": 0.098,
+      "ov_top1": 0.146
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15705",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I08980",
+      "gold_title": "Thymes Pine Needle Candle - 3.75 Oz - Frasier Fir",
+      "gold_store": "Thymes",
+      "top1_id": "I08980",
+      "top1_title": "Thymes Pine Needle Candle - 3.75 Oz - Frasier Fir",
+      "top1_store": "Thymes",
+      "ov_gold": 0.099,
+      "ov_top1": 0.099
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08505",
+      "rank": 49,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I24301",
+      "gold_title": "Egg Per'Fect Egg Timer Pack of 2",
+      "gold_store": "Norpro",
+      "top1_id": "I32028",
+      "top1_title": "Lasubst Hard Boiled Egg Timer for Boiling Eggs Color Changing Egg Timers, Red",
+      "top1_store": "Lasubst",
+      "ov_gold": 0.09,
+      "ov_top1": 0.11
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08412",
+      "rank": 49,
+      "tag": "기타",
+      "gold_id": "I19425",
+      "gold_title": "Tangkula Recessed Electric Fireplace, 26 Inch Fireplace with Adjustable Flame Brightness, LED Screen & Remote ",
+      "gold_store": "Tangkula",
+      "top1_id": "I37111",
+      "top1_title": "Electric Fireplace, 60 inch Recessed Wall Mounted Fire Place Heater with Remote Control Timer LED Adjustable F",
+      "top1_store": "Cloud Mountain",
+      "ov_gold": 0.144,
+      "ov_top1": 0.097
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR13205",
+      "rank": 524,
+      "tag": "단서 희석",
+      "gold_id": "I04741",
+      "gold_title": "DDF iohEF Fillet Knife 7 Inch Boning Knife High Carbon Stainless Steel Professional Fish Knife with Anti-slip ",
+      "gold_store": "DDF iohEF",
+      "top1_id": "I32234",
+      "top1_title": "ZWILLING J.A. Henckels Five-Star 3\" Vegetable Knife",
+      "top1_store": "ZWILLING",
+      "ov_gold": 0.192,
+      "ov_top1": 0.051
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR02317",
+      "rank": 545,
+      "tag": "단서 희석",
+      "gold_id": "I34605",
+      "gold_title": "Park Designs Sturbridge Patch Lined Triple Point Valance - Wine",
+      "gold_store": "Park Designs",
+      "top1_id": "I30241",
+      "top1_title": "Lush Decor Julia Stripe Room Darkening Window Curtain Panel Pair, 108\" Long x 52\" Wide, Blue",
+      "top1_store": "Lush Decor",
+      "ov_gold": 0.143,
+      "ov_top1": 0.179
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR01755",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I11429",
+      "gold_title": "DNVEN Toilet Lid Decals Pink Bloom Peony Floral Flowers Bathroom Decals Toilet Seat Lid Cover Decor Stickers 1",
+      "gold_store": "DNVEN",
+      "top1_id": "I11429",
+      "top1_title": "DNVEN Toilet Lid Decals Pink Bloom Peony Floral Flowers Bathroom Decals Toilet Seat Lid Cover Decor Stickers 1",
+      "top1_store": "DNVEN",
+      "ov_gold": 0.295,
+      "ov_top1": 0.295
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR10328",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I05773",
+      "gold_title": "Orange Sleeper Futon Sofa Bed Couch, Convertible Orange Futon Recliner (Sofa to Bed Feature), Modern Plush Tuf",
+      "gold_store": "Casa AndreaMilano",
+      "top1_id": "I05773",
+      "top1_title": "Orange Sleeper Futon Sofa Bed Couch, Convertible Orange Futon Recliner (Sofa to Bed Feature), Modern Plush Tuf",
+      "top1_store": "Casa AndreaMilano",
+      "ov_gold": 0.144,
+      "ov_top1": 0.144
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14733",
+      "rank": 25,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I12481",
+      "gold_title": "VEVOR Commercial Chopper w/ 4 Replacement Blades Commercial Vegetable Chopper Stainless Steel French Fry Cutte",
+      "gold_store": "VEVOR",
+      "top1_id": "I18182",
+      "top1_title": "Vegetable Chopper, Onion Chopper, 12 in 1 Veggie Chopper, Vegetable Slicer Dicer, Cutter, Grater, Adjustable M",
+      "top1_store": "YUCHEL",
+      "ov_gold": 0.107,
+      "ov_top1": 0.141
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR15408",
+      "rank": 11,
+      "tag": "기타",
+      "gold_id": "I15846",
+      "gold_title": "612 Vermont Ultra-Bright LED Window Candles with Timer, Remote Control, Twinkle/Steady LED Light, Battery Oper",
+      "gold_store": "612 Vermont",
+      "top1_id": "I25979",
+      "top1_title": "Automatic Electric Timer Window Candle (1 Candle)",
+      "top1_store": "Electric Timer Candle",
+      "ov_gold": 0.165,
+      "ov_top1": 0.082
+    }
+  ]
+}

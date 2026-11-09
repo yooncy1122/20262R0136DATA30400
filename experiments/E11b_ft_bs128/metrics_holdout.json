@@ -1,0 +1,33 @@
+{
+  "exp_id": "E11b_ft_bs128",
+  "split": "holdout",
+  "R@1": 0.2797,
+  "R@10": 0.601,
+  "R@50": 0.8321,
+  "R@100": 0.9123,
+  "R@200": 0.9609,
+  "MRR": 0.3864,
+  "rank_p50": 6.0,
+  "rank_p90": 89.0,
+  "n": 1995,
+  "best_epoch": 3,
+  "config": {
+    "exp_id": "E11b_ft_bs128",
+    "model": "facebook/contriever-msmarco",
+    "epochs": 3,
+    "batch_size": 128,
+    "lr": 2e-05,
+    "warmup": 0.1,
+    "tau": 0.05,
+    "symmetric": false,
+    "q_len": 256,
+    "d_len": 256,
+    "no_shuffle_reviews": false,
+    "grad_ckpt": true,
+    "eval_bs": 256,
+    "ckpt_dir": "/home/ec2-user/SageMaker/checkpoints",
+    "submit_only": false,
+    "debug_n_train": 0,
+    "debug_n_docs": 0
+  }
+}
