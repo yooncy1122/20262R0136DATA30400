@@ -5,6 +5,7 @@
 사용법:
   python scripts/e11_finetune.py --exp_id E11a_ft_contriever                 # 학습 + holdout 평가
   python scripts/e11_finetune.py --exp_id E11a_ft_contriever --submit_only   # 저장된 best로 test 제출 파일
+  python scripts/e11_finetune.py --exp_id E12a_hn_bm25 --hard_neg bm25_e06 --grad_ckpt   # E12: hard negative 추가
 """
 import argparse
 import json
@@ -23,7 +24,7 @@ from transformers import AutoTokenizer, get_linear_schedule_with_warmup
 
 from src.analyze import analyze
 from src.biencoder import BiEncoder, encode, info_nce, pick_device
-from src.config import EXP_DIR, PROJECT_DIR, SEED, set_seed
+from src.config import DATA_ROOT, EXP_DIR, PROJECT_DIR, SEED, set_seed
 from src.data import load_all, load_splits
 from src.dense import doc_texts, norm_space, search
 from src.evaluate import recall_table, save_run
@@ -47,6 +48,12 @@ def args():
     ap.add_argument("--eval_bs", type=int, default=256)
     ap.add_argument("--ckpt_dir", default=os.environ.get("CKPT_DIR", str(PROJECT_DIR / "checkpoints")))
     ap.add_argument("--submit_only", action="store_true")
+    # E12: hard negative (scripts/mine_hard_negatives.py로 만든 data/cache/hardneg/<이름>.npz)
+    ap.add_argument("--hard_neg", default="", help="hard negative 파일 이름 (예: bm25_e06)")
+    ap.add_argument("--n_hard", type=int, default=1, help="query마다 추가할 hard negative 수")
+    ap.add_argument("--hn_lo", type=int, default=0, help="정답 제외 순위 window 시작 (0 = 1위 오답)")
+    ap.add_argument("--hn_hi", type=int, default=30, help="window 끝 (이 안에서 무작위로 고름)")
+    ap.add_argument("--init_ckpt", default="", help="이 checkpoint에서 이어서 학습 (기본: 원래 모델)")
     # 코드 점검용 (작은 데이터로 빠르게 끝까지 돌려보기)
     ap.add_argument("--debug_n_train", type=int, default=0)
     ap.add_argument("--debug_n_docs", type=int, default=0)
@@ -80,6 +87,7 @@ def main():
     cat_ids = [c["item_id"] for c in catalog]
     id2row = {c: i for i, c in enumerate(cat_ids)}
     D_texts = doc_texts(catalog)
+    D_full = D_texts                      # hard negative 문서는 항상 전체 catalog 기준 row로 찾는다
     sp = load_splits().set_index("query_id")
     hold = [t for t in train if sp.at[t["query_id"], "holdout"]]
     tr = [t for t in train if not sp.at[t["query_id"], "holdout"]]
@@ -92,6 +100,13 @@ def main():
     if a.debug_n_train:
         tr = tr[:a.debug_n_train]
     g_hold = [id2row[t["item_id"]] for t in hold]
+    neg_of = None
+    if a.hard_neg:
+        z = np.load(DATA_ROOT / "cache" / "hardneg" / f"{a.hard_neg}.npz")
+        row_of = {q: i for i, q in enumerate(z["qids"])}
+        neg_of = np.stack([z["neg_rows"][row_of[t["query_id"]]] for t in tr])
+        assert not set(t["query_id"] for t in hold) & set(row_of), "hard negative 파일에 holdout query가 있음"
+        print(f"hard negatives: {a.hard_neg} | {a.n_hard}/query from ranks [{a.hn_lo}, {a.hn_hi})", flush=True)
     print(f"train pairs {len(tr):,} | holdout {len(hold):,} | catalog {len(catalog):,}", flush=True)
 
     ckpt = Path(a.ckpt_dir) / a.exp_id
@@ -102,6 +117,9 @@ def main():
 
     if not a.submit_only:
         model = BiEncoder(a.model, grad_ckpt=a.grad_ckpt).to(device)
+        if a.init_ckpt:
+            model.load_state_dict(torch.load(a.init_ckpt, map_location=device))
+            print(f"init from {a.init_ckpt}", flush=True)
         opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.01)
         steps_per_epoch = len(tr) // a.batch_size           # 마지막 작은 배치는 버림 (negative 수 일정)
         total = steps_per_epoch * a.epochs
@@ -118,6 +136,9 @@ def main():
                 idx = perm[s * a.batch_size:(s + 1) * a.batch_size]
                 qs = [query_text(tr[i], None if a.no_shuffle_reviews else rng) for i in idx]
                 ds = [doc_of[i] for i in idx]
+                if neg_of is not None:   # 정답들 뒤에 hard negative를 붙인다 (모든 query에게 오답)
+                    for i in idx:
+                        ds += [D_full[r] for r in rng.choice(neg_of[i][a.hn_lo:a.hn_hi], a.n_hard, replace=False)]
                 qt = tok(qs, max_length=a.q_len, truncation=True, padding=True, return_tensors="pt").to(device)
                 dt = tok(ds, max_length=a.d_len, truncation=True, padding=True, return_tensors="pt").to(device)
                 with torch.autocast(device_type="cuda", dtype=amp, enabled=amp is not None):

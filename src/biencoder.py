@@ -33,12 +33,16 @@ class BiEncoder(nn.Module):
 
 
 def info_nce(q, d, tau: float, symmetric: bool = False):
-    """q, d: (B, H) 정규화 벡터. i번째 query의 정답은 i번째 doc, 나머지는 in-batch negative."""
+    """q: (B, H), d: (B + B*n_hard, H) 정규화 벡터.
+
+    i번째 query의 정답은 i번째 doc. 나머지 doc(다른 query의 정답 + hard negative)은 모두 오답.
+    """
+    B = len(q)
     logits = q @ d.T / tau
-    labels = torch.arange(len(q), device=q.device)
+    labels = torch.arange(B, device=q.device)
     loss = F.cross_entropy(logits, labels)
-    if symmetric:
-        loss = (loss + F.cross_entropy(logits.T, labels)) / 2
+    if symmetric:   # 상품 -> 리뷰 방향은 정답 상품 B개만 사용
+        loss = (loss + F.cross_entropy(logits[:, :B].T, labels)) / 2
     return loss
 
 
