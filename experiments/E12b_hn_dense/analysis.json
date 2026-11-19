@@ -1,0 +1,311 @@
+{
+  "exp_id": "E12b_hn_dense",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.3053,
+    "R@10": 0.6261,
+    "R@50": 0.8476,
+    "R@100": 0.9123,
+    "R@200": 0.9589,
+    "MRR": 0.4136,
+    "rank_p50": 5.0,
+    "rank_p90": 85.0,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 1249,
+      "share": 0.6261
+    },
+    "near miss (11~50위)": {
+      "n": 442,
+      "share": 0.2216
+    },
+    "mid miss (51~200위)": {
+      "n": 222,
+      "share": 0.1113
+    },
+    "far miss (200위 밖)": {
+      "n": 82,
+      "share": 0.0411
+    }
+  },
+  "paired": {
+    "base": "E06_k1_b_ext",
+    "win": 390,
+    "loss": 181,
+    "net": 209
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.515,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.643,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 1.0,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.423,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.7,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.721,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.5,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.643,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.75,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.625,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.571,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.745,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.637,
+        "n": 499
+      },
+      "Q2": {
+        "R@10": 0.635,
+        "n": 499
+      },
+      "Q3": {
+        "R@10": 0.62,
+        "n": 498
+      },
+      "Q4 김": {
+        "R@10": 0.611,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.589,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.795,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.626,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.626,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.627,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.595,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.652,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.589,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 746,
+    "top1 같은 store 비율": 0.031,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.165,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.41,
+    "실패 query의 리뷰-정답 overlap 평균": 0.138,
+    "성공 query의 리뷰-정답 overlap 평균": 0.144
+  },
+  "tags": {
+    "변형 상품": 2,
+    "경쟁 상품 우세": 144,
+    "메타데이터 부족": 33,
+    "lexical 신호 약함": 120,
+    "단서 희석": 165,
+    "기타": 282
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR01881",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I12588",
+      "gold_title": "MyGift® Farmhouse Style Metal Wire Spice Rack - Wall Mount or Kitchen Countertop 2-Tier Seasoning Jar Storage ",
+      "gold_store": "MyGift",
+      "top1_id": "I12588",
+      "top1_title": "MyGift® Farmhouse Style Metal Wire Spice Rack - Wall Mount or Kitchen Countertop 2-Tier Seasoning Jar Storage ",
+      "top1_store": "MyGift",
+      "ov_gold": 0.148,
+      "ov_top1": 0.148
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15799",
+      "rank": 2,
+      "tag": null,
+      "gold_id": "I00362",
+      "gold_title": "Nantucket Seafood Nautical Seafood Butter Warmer Cups, Set of 2, White",
+      "gold_store": "Fox Run",
+      "top1_id": "I37763",
+      "top1_title": "Maine Man Butter Warmer Set, Ceramic Ramekins with Chrome-Plated Steel Wire, Set of 2, 3-Ounce Capacity",
+      "top1_store": "Maine Man",
+      "ov_gold": 0.194,
+      "ov_top1": 0.122
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08155",
+      "rank": 16,
+      "tag": "단서 희석",
+      "gold_id": "I23045",
+      "gold_title": "Garlic Press Stainless Steel, Garlic Mincer Chopper & Peeler Set - Professional Detachable Garlic Crusher and ",
+      "gold_store": "SRUDOKIN",
+      "top1_id": "I35609",
+      "top1_title": "Mail Living Garlic Masher Garlic Press Mincer Stainless Steel Garlic Crusher & Peeler Kitchen",
+      "top1_store": "Mail Living",
+      "ov_gold": 0.184,
+      "ov_top1": 0.165
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08139",
+      "rank": 43,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I48473",
+      "gold_title": "48 Pieces Nordic Style Fridge Magnets Office Kitchen Whiteboard Refrigerator Magnets 3D Round Magnets Decor fo",
+      "gold_store": "Outus",
+      "top1_id": "I31091",
+      "top1_title": "DARUITE Fridge Magnet, 50pcs Refrigerator Magnets, Small Magnets for Whiteboard, Cute Decorative Magnets, Roun",
+      "top1_store": "DARUITE",
+      "ov_gold": 0.137,
+      "ov_top1": 0.255
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR14367",
+      "rank": 799,
+      "tag": "단서 희석",
+      "gold_id": "I33853",
+      "gold_title": "YOYNIIRE Anti-Slip Shower Stickers 24 PCS Bathtub Strips Adhesive Decals with Premium Scraper for Bath Tub Sho",
+      "gold_store": "YOYNIIRE",
+      "top1_id": "I10588",
+      "top1_title": "ILIKY Baby Children Shower Mat Mat for Kids with Suction Cups for Tub Natural PVC Cute Ducks",
+      "top1_store": "ILIKY",
+      "ov_gold": 0.128,
+      "ov_top1": 0.128
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR02317",
+      "rank": 206,
+      "tag": "단서 희석",
+      "gold_id": "I34605",
+      "gold_title": "Park Designs Sturbridge Patch Lined Triple Point Valance - Wine",
+      "gold_store": "Park Designs",
+      "top1_id": "I16151",
+      "top1_title": "Annlaite Farmhouse Stripes Textured Drapes for Living Room Stripe Pattern Window Kitchen/Café and Bathroom Tie",
+      "top1_store": "Annlaite",
+      "ov_gold": 0.143,
+      "ov_top1": 0.179
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR02068",
+      "rank": 4,
+      "tag": null,
+      "gold_id": "I38796",
+      "gold_title": "Cookie Press Kit - Plastic Cookie Gun Set with 12 Discs and 6 Icing Tips - by SveBake - 30% OFF on Mother's Da",
+      "gold_store": "SveBake",
+      "top1_id": "I42142",
+      "top1_title": "Wilton Max Cookie Press",
+      "top1_store": "Wilton",
+      "ov_gold": 0.112,
+      "ov_top1": 0.071
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR10811",
+      "rank": 5,
+      "tag": null,
+      "gold_id": "I32100",
+      "gold_title": "Thunder Group Stainless Steel Measuring Spoon Set",
+      "gold_store": "Thunder Group",
+      "top1_id": "I01490",
+      "top1_title": "PL8 Stainless Steel Magnetic Measuring Spoons PL8 5100",
+      "top1_store": "PL8",
+      "ov_gold": 0.086,
+      "ov_top1": 0.103
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14258",
+      "rank": 12,
+      "tag": "기타",
+      "gold_id": "I47294",
+      "gold_title": "Pot Lid Organizer,10+ Expandable Lid Organizer Pots and Pans,Adjustable Pot Lid Organizer for Cabinet,Rustproo",
+      "gold_store": "Azuibah",
+      "top1_id": "I39592",
+      "top1_title": "Housolution Pot and Pan Organizer Rack for Cabinet, Expandable Pot Lid Organizer with 14 Adjustable Dividers, ",
+      "top1_store": "Housolution",
+      "ov_gold": 0.24,
+      "ov_top1": 0.221
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14991",
+      "rank": 44,
+      "tag": "기타",
+      "gold_id": "I42159",
+      "gold_title": "Peugeot Chateauneuf U'Select 9.5 Inch Pepper Mill, Black Matte",
+      "gold_store": "Peugeot",
+      "top1_id": "I00187",
+      "top1_title": "Trudeau Professional Pepper Mill, 6\", Stainless Steel",
+      "top1_store": "Trudeau",
+      "ov_gold": 0.213,
+      "ov_top1": 0.019
+    }
+  ]
+}

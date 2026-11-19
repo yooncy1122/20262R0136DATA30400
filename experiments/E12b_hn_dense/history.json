@@ -1,0 +1,82 @@
+{
+  "config": {
+    "exp_id": "E12b_hn_dense",
+    "model": "facebook/contriever-msmarco",
+    "epochs": 3,
+    "batch_size": 64,
+    "lr": 2e-05,
+    "warmup": 0.1,
+    "tau": 0.05,
+    "symmetric": false,
+    "q_len": 256,
+    "d_len": 256,
+    "no_shuffle_reviews": false,
+    "grad_ckpt": true,
+    "eval_bs": 256,
+    "ckpt_dir": "/home/ec2-user/SageMaker/checkpoints",
+    "submit_only": false,
+    "hard_neg": "dense_e11a",
+    "n_hard": 1,
+    "hn_lo": 0,
+    "hn_hi": 30,
+    "init_ckpt": "",
+    "debug_n_train": 0,
+    "debug_n_docs": 0
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.9010682010565788,
+      "R@1": 0.2922,
+      "R@10": 0.594,
+      "R@50": 0.8256,
+      "R@100": 0.9063,
+      "R@200": 0.9504,
+      "MRR": 0.3961,
+      "rank_p50": 6.0,
+      "rank_p90": 94.60000000000014,
+      "n": 1995,
+      "epoch_sec": 539
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6601159491997173,
+      "R@1": 0.3013,
+      "R@10": 0.6165,
+      "R@50": 0.8461,
+      "R@100": 0.9128,
+      "R@200": 0.9574,
+      "MRR": 0.4097,
+      "rank_p50": 5.0,
+      "rank_p90": 85.0,
+      "n": 1995,
+      "epoch_sec": 539
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5759895580731252,
+      "R@1": 0.3053,
+      "R@10": 0.6261,
+      "R@50": 0.8476,
+      "R@100": 0.9123,
+      "R@200": 0.9589,
+      "MRR": 0.4136,
+      "rank_p50": 5.0,
+      "rank_p90": 85.0,
+      "n": 1995,
+      "epoch_sec": 540
+    }
+  ],
+  "best": {
+    "epoch": 3,
+    "R@1": 0.3053,
+    "R@10": 0.6261,
+    "R@50": 0.8476,
+    "R@100": 0.9123,
+    "R@200": 0.9589,
+    "MRR": 0.4136,
+    "rank_p50": 5.0,
+    "rank_p90": 85.0,
+    "n": 1995
+  }
+}

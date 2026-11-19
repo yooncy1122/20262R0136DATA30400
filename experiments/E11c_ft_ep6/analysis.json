@@ -1,0 +1,311 @@
+{
+  "exp_id": "E11c_ft_ep6",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.2867,
+    "R@10": 0.612,
+    "R@50": 0.8431,
+    "R@100": 0.9248,
+    "R@200": 0.9644,
+    "MRR": 0.396,
+    "rank_p50": 5.0,
+    "rank_p90": 79.60000000000014,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 1221,
+      "share": 0.612
+    },
+    "near miss (11~50위)": {
+      "n": 461,
+      "share": 0.2311
+    },
+    "mid miss (51~200위)": {
+      "n": 242,
+      "share": 0.1213
+    },
+    "far miss (200위 밖)": {
+      "n": 71,
+      "share": 0.0356
+    }
+  },
+  "paired": {
+    "base": "E06_k1_b_ext",
+    "win": 364,
+    "loss": 183,
+    "net": 181
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.53,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.571,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 1.0,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.391,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.633,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.681,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.5,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.639,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.75,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.75,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.51,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.745,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.631,
+        "n": 499
+      },
+      "Q2": {
+        "R@10": 0.633,
+        "n": 499
+      },
+      "Q3": {
+        "R@10": 0.604,
+        "n": 498
+      },
+      "Q4 김": {
+        "R@10": 0.579,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.585,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.734,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.619,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.591,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.612,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.608,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.627,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.59,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 774,
+    "top1 같은 store 비율": 0.031,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.169,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.47,
+    "실패 query의 리뷰-정답 overlap 평균": 0.135,
+    "성공 query의 리뷰-정답 overlap 평균": 0.146
+  },
+  "tags": {
+    "변형 상품": 2,
+    "경쟁 상품 우세": 169,
+    "메타데이터 부족": 35,
+    "lexical 신호 약함": 129,
+    "단서 희석": 173,
+    "기타": 266
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR01879",
+      "rank": 7,
+      "tag": null,
+      "gold_id": "I15101",
+      "gold_title": "Linon Betsy White Backless 25\" Counter Stools Set of 2",
+      "gold_store": "Linon",
+      "top1_id": "I13552",
+      "top1_title": "Set of 2 24\"H Parson Counter Height Stools Dark Brown Finish",
+      "top1_store": "acme",
+      "ov_gold": 0.061,
+      "ov_top1": 0.061
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15633",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I06916",
+      "gold_title": "Cute Cats Silicone Mold, Runloo Cats Cake decoration tool, chocolate mold, fondant mold Candy silicone mold",
+      "gold_store": "Dekostar",
+      "top1_id": "I06916",
+      "top1_title": "Cute Cats Silicone Mold, Runloo Cats Cake decoration tool, chocolate mold, fondant mold Candy silicone mold",
+      "top1_store": "Dekostar",
+      "ov_gold": 0.152,
+      "ov_top1": 0.152
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08938",
+      "rank": 14,
+      "tag": "기타",
+      "gold_id": "I35482",
+      "gold_title": "Crab Crackers and Tools, Lobster Crackers - 2 Crab Leg Crackers/Nutcracker and 4 Crab Leg Forks/Picks of Premi",
+      "gold_store": "Liund",
+      "top1_id": "I00125",
+      "top1_title": "Deluxe 20 Piece Crab Dinner Kit | Lobster Cracker | Oyster Utensils| Crab Crackers | Crab Mallets | Crab Forks",
+      "top1_store": "TANGDIAABBCC",
+      "ov_gold": 0.286,
+      "ov_top1": 0.071
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08713",
+      "rank": 18,
+      "tag": "기타",
+      "gold_id": "I49685",
+      "gold_title": "BUILT 17-Ounce Perfect Seal Double Wall Stainless Steel Water Bottle Rose Gold 5193230",
+      "gold_store": "BUILT",
+      "top1_id": "I26570",
+      "top1_title": "Water Bottle | 32oz | Vacuum Insulated Stainless Steel | Double Walled | Leak Proof. (Aqua)",
+      "top1_store": "Generic",
+      "ov_gold": 0.207,
+      "ov_top1": 0.134
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR13648",
+      "rank": 420,
+      "tag": "단서 희석",
+      "gold_id": "I47080",
+      "gold_title": "BELLEZE Mid-Century Modern Desk Chair, Contemporary Office Bentwood Style Wingback Seating, Minimalist Adjusta",
+      "gold_store": "BELLEZE",
+      "top1_id": "I44739",
+      "top1_title": "Rosevera Hardy Home Office Chair with Height Adjustability and Button Tufting, Standard, Gray",
+      "top1_store": "Rosevera",
+      "ov_gold": 0.103,
+      "ov_top1": 0.138
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR02225",
+      "rank": 220,
+      "tag": "단서 희석",
+      "gold_id": "I10083",
+      "gold_title": "LIGHTINHOME Abstract Cat Shower Curtain 60Wx72H Inches Boho Mid Century Modern Leaves Botanical Paw Print Mini",
+      "gold_store": "LIGHTINHOME",
+      "top1_id": "I15916",
+      "top1_title": "Ambesonne World Map Shower Curtain, Anthique Old World Map in Retro Colors Vintage Nostalgic Design Art Print,",
+      "top1_store": "Ambesonne",
+      "ov_gold": 0.091,
+      "ov_top1": 0.114
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR02001",
+      "rank": 3,
+      "tag": null,
+      "gold_id": "I21465",
+      "gold_title": "Delta Children MySize Kids Wood Table and Chair Set (2 Chairs Included) - Ideal for Arts & Crafts, Snack Time,",
+      "gold_store": "Delta Children",
+      "top1_id": "I11548",
+      "top1_title": "Delta Children Kids Table and Chair Set (4 Chairs Included) - Ideal for Arts & Crafts, Snack Time, Homeschooli",
+      "top1_store": "Delta Children",
+      "ov_gold": 0.119,
+      "ov_top1": 0.095
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR10331",
+      "rank": 4,
+      "tag": null,
+      "gold_id": "I38877",
+      "gold_title": "LUCOTIYA Gifts for Women, Birthday Gift Basket for Women Wine Tumbler Self Care Package Gifts for Women, Mom, ",
+      "gold_store": "LUCOTIYA",
+      "top1_id": "I48555",
+      "top1_title": "Birthday Gifts for Women Self Care, Relaxing Gifts Care Package for Women Who Have Everything, Thinking of You",
+      "top1_store": "Looca",
+      "ov_gold": 0.138,
+      "ov_top1": 0.23
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14975",
+      "rank": 84,
+      "tag": "기타",
+      "gold_id": "I16972",
+      "gold_title": "NEEDEED 20-Piece Silverware Set 18/10 Stainless Steel Flatware Set, Service for 4, Include Knife/Fork/Spoon, E",
+      "gold_store": "Needeed",
+      "top1_id": "I08071",
+      "top1_title": "Obstnny Stainless Steel Dessert Fork Set, 6.7-Inch, Set of 12",
+      "top1_store": "Obstnny",
+      "ov_gold": 0.184,
+      "ov_top1": 0.041
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR15732",
+      "rank": 89,
+      "tag": "메타데이터 부족",
+      "gold_id": "I49722",
+      "gold_title": "Good Luck - Box of Six 20 Gram Tubes - HEM Incense",
+      "gold_store": "HEM",
+      "top1_id": "I32084",
+      "top1_title": "Govinda Incense - 120 Incense Sticks, Premium Incense, Masala Coated (Aqua Fresh)",
+      "top1_store": "Govinda",
+      "ov_gold": 0.066,
+      "ov_top1": 0.066
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "exp_id": "E12a_hn_bm25",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.2792,
+    "R@10": 0.5915,
+    "R@50": 0.8266,
+    "R@100": 0.9018,
+    "R@200": 0.9559,
+    "MRR": 0.3838,
+    "rank_p50": 6.0,
+    "rank_p90": 98.20000000000027,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 1180,
+      "share": 0.5915
+    },
+    "near miss (11~50위)": {
+      "n": 469,
+      "share": 0.2351
+    },
+    "mid miss (51~200위)": {
+      "n": 258,
+      "share": 0.1293
+    },
+    "far miss (200위 밖)": {
+      "n": 88,
+      "share": 0.0441
+    }
+  },
+  "paired": {
+    "base": "E06_k1_b_ext",
+    "win": 376,
+    "loss": 236,
+    "net": 140
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.545,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.5,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 1.0,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.33,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.6,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.661,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.5,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.624,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.5,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.75,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.531,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.691,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.605,
+        "n": 499
+      },
+      "Q2": {
+        "R@10": 0.613,
+        "n": 499
+      },
+      "Q3": {
+        "R@10": 0.58,
+        "n": 498
+      },
+      "Q4 김": {
+        "R@10": 0.567,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.562,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.726,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.591,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.593,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.591,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.595,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.622,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.548,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 815,
+    "top1 같은 store 비율": 0.026,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.147,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.31,
+    "실패 query의 리뷰-정답 overlap 평균": 0.141,
+    "성공 query의 리뷰-정답 overlap 평균": 0.143
+  },
+  "tags": {
+    "변형 상품": 1,
+    "경쟁 상품 우세": 120,
+    "메타데이터 부족": 29,
+    "lexical 신호 약함": 130,
+    "단서 희석": 186,
+    "기타": 349
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR01892",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I05711",
+      "gold_title": "Fox Run Green Foil Disposable Bake Cups, 1.75 x 1.75 x 1.5 inches",
+      "gold_store": "Fox Run",
+      "top1_id": "I05711",
+      "top1_title": "Fox Run Green Foil Disposable Bake Cups, 1.75 x 1.75 x 1.5 inches",
+      "top1_store": "Fox Run",
+      "ov_gold": 0.116,
+      "ov_top1": 0.116
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15747",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I47316",
+      "gold_title": "Heavy Cheese Slicer Plane with Adjustable Roller",
+      "gold_store": "Symak",
+      "top1_id": "I47316",
+      "top1_title": "Heavy Cheese Slicer Plane with Adjustable Roller",
+      "top1_store": "Symak",
+      "ov_gold": 0.11,
+      "ov_top1": 0.11
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08614",
+      "rank": 31,
+      "tag": "메타데이터 부족",
+      "gold_id": "I28439",
+      "gold_title": "2 Compartment Microwavable Food Container Sectional Bento Box with Lid - Microwave Safe (10 Pack)",
+      "gold_store": "Phuchema",
+      "top1_id": "I00276",
+      "top1_title": "Anchor Hocking 4 Cup Food Storage Containers with Red Lids (3)",
+      "top1_store": "Anchor Hocking",
+      "ov_gold": 0.091,
+      "ov_top1": 0.068
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08596",
+      "rank": 25,
+      "tag": "lexical 신호 약함",
+      "gold_id": "I31950",
+      "gold_title": "GOAT STORY Mug, Real leather, 16 oz, Black",
+      "gold_store": "GOAT STORY",
+      "top1_id": "I08127",
+      "top1_title": "Coleman Stainless Steel/Polypropylene Travel Mug, 16-Ounce, Assorted Colors",
+      "top1_store": "Coleman",
+      "ov_gold": 0.049,
+      "ov_top1": 0.025
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR12691",
+      "rank": 329,
+      "tag": "단서 희석",
+      "gold_id": "I00538",
+      "gold_title": "MOSFiATA Knife Set Kitchen with Block (8in chef knife)",
+      "gold_store": "MOSFiATA",
+      "top1_id": "I34800",
+      "top1_title": "Ewei's HomeWares 8\" Non-Stick Sushi Chef's Knife With Sheath, Black, Advantage, Ergonomic Handle, High Carbon ",
+      "top1_store": "EWEI'S HomeWares",
+      "ov_gold": 0.205,
+      "ov_top1": 0.034
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR02317",
+      "rank": 506,
+      "tag": "단서 희석",
+      "gold_id": "I34605",
+      "gold_title": "Park Designs Sturbridge Patch Lined Triple Point Valance - Wine",
+      "gold_store": "Park Designs",
+      "top1_id": "I16151",
+      "top1_title": "Annlaite Farmhouse Stripes Textured Drapes for Living Room Stripe Pattern Window Kitchen/Café and Bathroom Tie",
+      "top1_store": "Annlaite",
+      "ov_gold": 0.143,
+      "ov_top1": 0.179
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR02001",
+      "rank": 2,
+      "tag": null,
+      "gold_id": "I21465",
+      "gold_title": "Delta Children MySize Kids Wood Table and Chair Set (2 Chairs Included) - Ideal for Arts & Crafts, Snack Time,",
+      "gold_store": "Delta Children",
+      "top1_id": "I11548",
+      "top1_title": "Delta Children Kids Table and Chair Set (4 Chairs Included) - Ideal for Arts & Crafts, Snack Time, Homeschooli",
+      "top1_store": "Delta Children",
+      "ov_gold": 0.119,
+      "ov_top1": 0.095
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR10243",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I24386",
+      "gold_title": "Barfly Japanese Style Jigger, 1 oz x 2 oz, Gun Metal Black",
+      "gold_store": "Barfly",
+      "top1_id": "I24386",
+      "top1_title": "Barfly Japanese Style Jigger, 1 oz x 2 oz, Gun Metal Black",
+      "top1_store": "Barfly",
+      "ov_gold": 0.147,
+      "ov_top1": 0.147
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14242",
+      "rank": 29,
+      "tag": "단서 희석",
+      "gold_id": "I11438",
+      "gold_title": "SteelFreak Heavy Duty Steel Fireplace Grate (Rectangular/Non-Tapered) - Made in The USA (27 Inch)",
+      "gold_store": "SteelFreak",
+      "top1_id": "I21490",
+      "top1_title": "Model TG-29 Fireplace Grate. 3/4\" Solid Steel Construction 29\" Wide.",
+      "top1_store": "Grate Wall of Fire",
+      "ov_gold": 0.142,
+      "ov_top1": 0.084
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14762",
+      "rank": 29,
+      "tag": "기타",
+      "gold_id": "I00158",
+      "gold_title": "Zulay Kitchen 4 Cup Pancake Batter Dispenser With Squeeze Handle - Pancake Dispenser For Batter With Measuring",
+      "gold_store": "Zulay Kitchen",
+      "top1_id": "I31609",
+      "top1_title": "Pancake Batter Dispenser with Squeeze Handle & Measuring Label, 900mL Pancake Dispenser For Batter With Measur",
+      "top1_store": "UGpine",
+      "ov_gold": 0.293,
+      "ov_top1": 0.227
+    }
+  ]
+}

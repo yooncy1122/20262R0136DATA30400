@@ -1,0 +1,311 @@
+{
+  "exp_id": "E13a_qlen512",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.2982,
+    "R@10": 0.6471,
+    "R@50": 0.8717,
+    "R@100": 0.9308,
+    "R@200": 0.9744,
+    "MRR": 0.4151,
+    "rank_p50": 4.0,
+    "rank_p90": 65.60000000000014,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 1291,
+      "share": 0.6471
+    },
+    "near miss (11~50위)": {
+      "n": 448,
+      "share": 0.2246
+    },
+    "mid miss (51~200위)": {
+      "n": 205,
+      "share": 0.1028
+    },
+    "far miss (200위 밖)": {
+      "n": 51,
+      "share": 0.0256
+    }
+  },
+  "paired": {
+    "base": "E06_k1_b_ext",
+    "win": 396,
+    "loss": 145,
+    "net": 251
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.493,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.571,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 1.0,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.54,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.633,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.705,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.0,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.671,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.5,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.75,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.49,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.782,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.615,
+        "n": 499
+      },
+      "Q2": {
+        "R@10": 0.643,
+        "n": 499
+      },
+      "Q3": {
+        "R@10": 0.671,
+        "n": 498
+      },
+      "Q4 김": {
+        "R@10": 0.659,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.612,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.806,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.649,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.642,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.648,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.633,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.668,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.617,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 704,
+    "top1 같은 store 비율": 0.027,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.176,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.523,
+    "실패 query의 리뷰-정답 overlap 평균": 0.135,
+    "성공 query의 리뷰-정답 overlap 평균": 0.145
+  },
+  "tags": {
+    "변형 상품": 1,
+    "경쟁 상품 우세": 175,
+    "메타데이터 부족": 34,
+    "lexical 신호 약함": 118,
+    "단서 희석": 158,
+    "기타": 218
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR01926",
+      "rank": 2,
+      "tag": null,
+      "gold_id": "I26188",
+      "gold_title": "DriftAway Tree Branch Linen Blend Abstract Ink Printing Lined Thermal Insulated Window Curtain Valance Rod Poc",
+      "gold_store": "DriftAway",
+      "top1_id": "I25950",
+      "top1_title": "Achim Home Furnishings Tattersall Tuck Valance with Buttons 58x14 - Grey",
+      "top1_store": "Achim Home Furnishings",
+      "ov_gold": 0.218,
+      "ov_top1": 0.103
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15754",
+      "rank": 3,
+      "tag": null,
+      "gold_id": "I01099",
+      "gold_title": "TOPDesign Bride to Be Tote Bag, Canvas Bride Shoulder Bag with Zipper, Bachelorette Engagament Bridal Shower W",
+      "gold_store": "TOPDesign",
+      "top1_id": "I32365",
+      "top1_title": "TOPDesign Initial Canvas Tote Bag, Personalized Present Bag, Suitable for Wedding, Birthday, Beach, Holiday, i",
+      "top1_store": "TOPDesign",
+      "ov_gold": 0.1,
+      "ov_top1": 0.09
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08682",
+      "rank": 49,
+      "tag": "기타",
+      "gold_id": "I40811",
+      "gold_title": "SogesPower Free Standing Shoe Racks 5-Tier Wooden Shoe Rack 29.5 inches Shoe Organizer with Flip Top Shoe Stor",
+      "gold_store": "SogesPower",
+      "top1_id": "I07551",
+      "top1_title": "Tagway Home Shoe Cabinet with Storage Drawer in White Finish",
+      "top1_store": "Tagway Home",
+      "ov_gold": 0.108,
+      "ov_top1": 0.066
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08606",
+      "rank": 34,
+      "tag": "단서 희석",
+      "gold_id": "I28318",
+      "gold_title": "Konsait 50Pack Cake Stencil Templates Decoration, Reusable Cake Cookies Baking Painting Journal Mold Tools, De",
+      "gold_store": "Konsait",
+      "top1_id": "I42226",
+      "top1_title": "16 Pieces Cookie Texture Stencils for Icing Cookie Decorating Stencils Holder Frame Small Sugar Cookie Stencil",
+      "top1_store": "Patelai",
+      "ov_gold": 0.191,
+      "ov_top1": 0.162
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR11500",
+      "rank": 341,
+      "tag": "단서 희석",
+      "gold_id": "I04956",
+      "gold_title": "AIR&TREE Kitchen Cupboard Organization Drawer Organizer, Pegboard Tray for Dish Rack, Kitchen Organizer Plate ",
+      "gold_store": "AIR&TREE",
+      "top1_id": "I19842",
+      "top1_title": "OXO Good Grips Large Peg Dish Rack",
+      "top1_store": "OXO",
+      "ov_gold": 0.147,
+      "ov_top1": 0.095
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR02225",
+      "rank": 293,
+      "tag": "단서 희석",
+      "gold_id": "I10083",
+      "gold_title": "LIGHTINHOME Abstract Cat Shower Curtain 60Wx72H Inches Boho Mid Century Modern Leaves Botanical Paw Print Mini",
+      "gold_store": "LIGHTINHOME",
+      "top1_id": "I15916",
+      "top1_title": "Ambesonne World Map Shower Curtain, Anthique Old World Map in Retro Colors Vintage Nostalgic Design Art Print,",
+      "top1_store": "Ambesonne",
+      "ov_gold": 0.091,
+      "ov_top1": 0.114
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR02266",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I08600",
+      "gold_title": "Kipokalor Beer Bottle Cap Black Catcher - Stainless Steel (Black Catcher)",
+      "gold_store": "SeaStar",
+      "top1_id": "I08600",
+      "top1_title": "Kipokalor Beer Bottle Cap Black Catcher - Stainless Steel (Black Catcher)",
+      "top1_store": "SeaStar",
+      "ov_gold": 0.114,
+      "ov_top1": 0.114
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR10628",
+      "rank": 6,
+      "tag": null,
+      "gold_id": "I16712",
+      "gold_title": "GOHD Valarie Fancy Window Valance. 54 x 18. Taffeta Fabric with Soft Satin Swag. Add Some Royal luxruy Accent ",
+      "gold_store": "GOHD GOLDEN OCEAN HOME DECOR",
+      "top1_id": "I21925",
+      "top1_title": "Central Park White Solid Waterfall Valance Window Curtain Linen Texture Rod Pocket with Tassel Accessories for",
+      "top1_store": "Central Park",
+      "ov_gold": 0.083,
+      "ov_top1": 0.146
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14242",
+      "rank": 28,
+      "tag": "단서 희석",
+      "gold_id": "I11438",
+      "gold_title": "SteelFreak Heavy Duty Steel Fireplace Grate (Rectangular/Non-Tapered) - Made in The USA (27 Inch)",
+      "gold_store": "SteelFreak",
+      "top1_id": "I40034",
+      "top1_title": "WBHome Heavy Duty Steel Fireplace Grate Wrought Iron Fireplace Log Grate 30 Inch Black",
+      "top1_store": "WBHome",
+      "ov_gold": 0.142,
+      "ov_top1": 0.103
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14918",
+      "rank": 15,
+      "tag": "기타",
+      "gold_id": "I49646",
+      "gold_title": "Webake Flour Sifter 3 Cup Stainless Steel Baking Sifter with Rotary Hand Crank",
+      "gold_store": "Webake",
+      "top1_id": "I48993",
+      "top1_title": "Flour Sifter, Operated Flour Sifter, Handheld Sieve Flour Strainer, Fine Kitchen Cooking, Sieve Tools for Cook",
+      "top1_store": "ZADE",
+      "ov_gold": 0.3,
+      "ov_top1": 0.233
+    }
+  ]
+}
