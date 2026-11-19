@@ -102,9 +102,13 @@ def main():
     g_hold = [id2row[t["item_id"]] for t in hold]
     neg_of = None
     if a.hard_neg:
+        # 주의: npz는 z["키"]를 쓸 때마다 파일 전체를 다시 읽는다. 배열은 한 번만 꺼내고,
+        # fancy indexing으로 복사본을 만든다 (행 view를 모으면 원본 배열이 행마다 메모리에 남음).
         z = np.load(DATA_ROOT / "cache" / "hardneg" / f"{a.hard_neg}.npz")
-        row_of = {q: i for i, q in enumerate(z["qids"])}
-        neg_of = np.stack([z["neg_rows"][row_of[t["query_id"]]] for t in tr])
+        qids_hn, neg_all = z["qids"], z["neg_rows"]
+        row_of = {q: i for i, q in enumerate(qids_hn)}
+        neg_of = neg_all[np.array([row_of[t["query_id"]] for t in tr])]
+        del neg_all
         assert not set(t["query_id"] for t in hold) & set(row_of), "hard negative 파일에 holdout query가 있음"
         print(f"hard negatives: {a.hard_neg} | {a.n_hard}/query from ranks [{a.hn_lo}, {a.hn_hi})", flush=True)
     print(f"train pairs {len(tr):,} | holdout {len(hold):,} | catalog {len(catalog):,}", flush=True)
