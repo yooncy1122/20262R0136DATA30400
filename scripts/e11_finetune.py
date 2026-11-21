@@ -6,6 +6,7 @@
   python scripts/e11_finetune.py --exp_id E11a_ft_contriever                 # 학습 + holdout 평가
   python scripts/e11_finetune.py --exp_id E11a_ft_contriever --submit_only   # 저장된 best로 test 제출 파일
   python scripts/e11_finetune.py --exp_id E12a_hn_bm25 --hard_neg bm25_e06 --grad_ckpt   # E12: hard negative 추가
+  --submit_only는 experiments/<exp_id>/history.json의 model/q_len/d_len을 자동으로 따른다.
 """
 import argparse
 import json
@@ -41,6 +42,8 @@ def args():
     ap.add_argument("--warmup", type=float, default=0.1)
     ap.add_argument("--tau", type=float, default=0.05)
     ap.add_argument("--symmetric", action="store_true", help="상품→리뷰 방향 loss도 더함")
+    ap.add_argument("--seed", type=int, default=SEED, help="seed 앙상블(E13d)용. 기본 42")
+    ap.add_argument("--copy_config_from", default="", help="이 실험의 학습 설정을 그대로 복사 (seed만 바꿀 때)")
     ap.add_argument("--q_len", type=int, default=256)
     ap.add_argument("--d_len", type=int, default=256)
     ap.add_argument("--no_shuffle_reviews", action="store_true")
@@ -57,7 +60,17 @@ def args():
     # 코드 점검용 (작은 데이터로 빠르게 끝까지 돌려보기)
     ap.add_argument("--debug_n_train", type=int, default=0)
     ap.add_argument("--debug_n_docs", type=int, default=0)
-    return ap.parse_args()
+    a = ap.parse_args()
+    if a.copy_config_from:
+        cfg = json.load(open(EXP_DIR / a.copy_config_from / "history.json"))["config"]
+        keep = {"exp_id", "seed", "copy_config_from", "ckpt_dir", "submit_only", "debug_n_train", "debug_n_docs", "eval_bs"}
+        # 명령줄에 직접 적은 옵션은 복사한 값보다 우선한다 (예: --d_len 512, --hard_neg ...)
+        keep |= {t[2:].split("=")[0].replace("-", "_") for t in sys.argv[1:] if t.startswith("--")}
+        for key, val in cfg.items():
+            if key not in keep and hasattr(a, key):
+                setattr(a, key, val)
+        print(f"config copied from {a.copy_config_from} (seed={a.seed})", flush=True)
+    return a
 
 
 def query_text(inst, rng=None):
@@ -76,7 +89,14 @@ def evaluate_holdout(model, tok, D_texts, hold, g_hold, a, device, amp):
 
 def main():
     a = args()
-    set_seed(SEED)
+    if a.submit_only:   # 학습 때 설정(입력 길이, 모델)을 그대로 써서 예측한다
+        hist = EXP_DIR / a.exp_id / "history.json"
+        if hist.exists():
+            cfg = json.load(open(hist))["config"]
+            for key in ["model", "q_len", "d_len"]:
+                setattr(a, key, cfg[key])
+            print(f"submit_only: config from history.json -> model={a.model} q_len={a.q_len} d_len={a.d_len}", flush=True)
+    set_seed(a.seed)
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
     device = pick_device()
@@ -128,7 +148,7 @@ def main():
         steps_per_epoch = len(tr) // a.batch_size           # 마지막 작은 배치는 버림 (negative 수 일정)
         total = steps_per_epoch * a.epochs
         sched = get_linear_schedule_with_warmup(opt, int(total * a.warmup), total)
-        rng = np.random.default_rng(SEED)
+        rng = np.random.default_rng(a.seed)
         doc_of = [D_texts[id2row[t["item_id"]]] for t in tr]
         history, best = [], {"R@10": -1}
 

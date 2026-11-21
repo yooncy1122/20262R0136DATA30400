@@ -49,8 +49,8 @@ def mine_dense(catalog, tr, a):
     tok = AutoTokenizer.from_pretrained(a.model)
     model = BiEncoder(a.model).to(device)
     model.load_state_dict(torch.load(a.ckpt, map_location=device))
-    D = encode(model, tok, doc_texts(catalog), 256, 256, device, amp)
-    Q = encode(model, tok, [" ".join(norm_space(r["text"]) for r in t["reviews"]) for t in tr], 256, 256, device, amp)
+    D = encode(model, tok, doc_texts(catalog), a.d_len, 256, device, amp)
+    Q = encode(model, tok, [" ".join(norm_space(r["text"]) for r in t["reviews"]) for t in tr], a.q_len, 256, device, amp)
     for i in range(len(tr)):
         yield i, Q[i] @ D.T
 
@@ -62,7 +62,14 @@ def main():
     ap.add_argument("--K", type=int, default=100)
     ap.add_argument("--ckpt", help="dense: best.pt 경로")
     ap.add_argument("--model", default="facebook/contriever-msmarco")
+    ap.add_argument("--q_len", type=int, default=256, help="dense: checkpoint 학습 때와 같은 리뷰 입력 길이")
+    ap.add_argument("--d_len", type=int, default=256, help="dense: checkpoint 학습 때와 같은 상품 입력 길이")
+    ap.add_argument("--from_exp", default="", help="dense: experiments/<exp>/history.json에서 q_len/d_len을 읽는다")
     a = ap.parse_args()
+    if a.from_exp:
+        cfg = json.loads((EXP_DIR / a.from_exp / "history.json").read_text())["config"]
+        a.q_len, a.d_len, a.model = cfg["q_len"], cfg["d_len"], cfg["model"]
+        print(f"mining with {a.from_exp}: q_len={a.q_len} d_len={a.d_len}", flush=True)
     set_seed()
     catalog, train, _, _ = load_all()
     id2row = {c["item_id"]: i for i, c in enumerate(catalog)}
