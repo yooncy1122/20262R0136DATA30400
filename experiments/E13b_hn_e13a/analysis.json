@@ -1,0 +1,311 @@
+{
+  "exp_id": "E13b_hn_e13a",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.3464,
+    "R@10": 0.6697,
+    "R@50": 0.8797,
+    "R@100": 0.9363,
+    "R@200": 0.9754,
+    "MRR": 0.4566,
+    "rank_p50": 3.0,
+    "rank_p90": 59.0,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 1336,
+      "share": 0.6697
+    },
+    "near miss (11~50위)": {
+      "n": 419,
+      "share": 0.21
+    },
+    "mid miss (51~200위)": {
+      "n": 191,
+      "share": 0.0957
+    },
+    "far miss (200위 밖)": {
+      "n": 49,
+      "share": 0.0246
+    }
+  },
+  "paired": {
+    "base": "E06_k1_b_ext",
+    "win": 437,
+    "loss": 141,
+    "net": 296
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.522,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.607,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 1.0,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.479,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.733,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.765,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.5,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.698,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.25,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.625,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.531,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.764,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.633,
+        "n": 499
+      },
+      "Q2": {
+        "R@10": 0.643,
+        "n": 499
+      },
+      "Q3": {
+        "R@10": 0.705,
+        "n": 498
+      },
+      "Q4 김": {
+        "R@10": 0.697,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.63,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.848,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.668,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.675,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.671,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.633,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.693,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.637,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 659,
+    "top1 같은 store 비율": 0.029,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.179,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.446,
+    "실패 query의 리뷰-정답 overlap 평균": 0.14,
+    "성공 query의 리뷰-정답 overlap 평균": 0.143
+  },
+  "tags": {
+    "변형 상품": 2,
+    "경쟁 상품 우세": 132,
+    "메타데이터 부족": 26,
+    "lexical 신호 약함": 106,
+    "단서 희석": 146,
+    "기타": 247
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR01966",
+      "rank": 2,
+      "tag": null,
+      "gold_id": "I05382",
+      "gold_title": "Dexas ice•ology Silicone Clear Ice Maker Tray for Crystal Clear Craft Cocktail Ice, 8 Count Cube Tray, 1.375 I",
+      "gold_store": "Dexas",
+      "top1_id": "I49425",
+      "top1_title": "SMART&COOL Clear Ice Cube Maker | Crystal Clear Ice Cube Mold | 2 Square Ice Cubes Tray | Ice Tongs Included",
+      "top1_store": "Smart&Cool",
+      "ov_gold": 0.155,
+      "ov_top1": 0.115
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15814",
+      "rank": 6,
+      "tag": null,
+      "gold_id": "I24988",
+      "gold_title": "[2 Pack] Longzon Watermelon Windmill Cutter Slicer - Stainless Steel Windmill Watermelon Knife Tongs, Fruit Ki",
+      "gold_store": "longzon",
+      "top1_id": "I21504",
+      "top1_title": "Tbwisher Watermelon Slicer Cutter Knife Corer Fruit Vegetable Tools Stainless Steel Kitchen Gadgets (1 pack)",
+      "top1_store": "Tbwisher",
+      "ov_gold": 0.146,
+      "ov_top1": 0.191
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08404",
+      "rank": 16,
+      "tag": "lexical 신호 약함",
+      "gold_id": "I45537",
+      "gold_title": "Mi Zone Katelyn Comforter Set Twin/Twin XL Size - Purple, Black, Damask – 3 Piece Bed Sets – Peach Skin Fabric",
+      "gold_store": "MIZONE",
+      "top1_id": "I33250",
+      "top1_title": "Riverbrook Home Juvenile Bedding Comforter Set, Twin, Soccer League - Blue/White, 3-Piece Set",
+      "top1_store": "Riverbrook Home",
+      "ov_gold": 0.074,
+      "ov_top1": 0.059
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08372",
+      "rank": 26,
+      "tag": "기타",
+      "gold_id": "I48190",
+      "gold_title": "Autumn Alley Glass & Black Farmhouse Soap Dispenser Set for Hand Wash, Lotion, Dish Soap – Rust-Proof Liquid S",
+      "gold_store": "Autumn Alley",
+      "top1_id": "I23879",
+      "top1_title": "Soap Dispenser, 12oz Square Glass Pump Bottle for for Bathroom, Bedroom, and Kitchen, Refillable Dispenser for",
+      "top1_store": "Andmey",
+      "ov_gold": 0.19,
+      "ov_top1": 0.127
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR13648",
+      "rank": 343,
+      "tag": "단서 희석",
+      "gold_id": "I47080",
+      "gold_title": "BELLEZE Mid-Century Modern Desk Chair, Contemporary Office Bentwood Style Wingback Seating, Minimalist Adjusta",
+      "gold_store": "BELLEZE",
+      "top1_id": "I46481",
+      "top1_title": "OFM ESS Collection Upholstered Armless Swivel Task Chair, 22.75in. D x 24.50in. W x 34in. - 39in. H, Black",
+      "top1_store": "HON",
+      "ov_gold": 0.103,
+      "ov_top1": 0.08
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR03244",
+      "rank": 236,
+      "tag": "lexical 신호 약함",
+      "gold_id": "I43626",
+      "gold_title": "Bottle Cap BSKT1 Wide Wire Basket with Screws, 9-Inch",
+      "gold_store": "BCI Crafts",
+      "top1_id": "I08480",
+      "top1_title": "CVHOMEDECO. Country Rustic Antique Vintage Gifts Metal Barn Star Wall/Door Decor, 5-1/2 Inch, Set of 6. (Matt ",
+      "top1_store": "CVHOMEDECO.",
+      "ov_gold": 0.026,
+      "ov_top1": 0.077
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR02384",
+      "rank": 5,
+      "tag": null,
+      "gold_id": "I42782",
+      "gold_title": "Taylor 30lb High Capacity, Ultra Precise Digital Kitchen Scale",
+      "gold_store": "Taylor",
+      "top1_id": "I46975",
+      "top1_title": "Food Scale Kitchen Digital Scale with Blue Backlit LCD Range From 0.04oz (1g) to 11lbs(5000g) in Elegant Black",
+      "top1_store": "Etekscale",
+      "ov_gold": 0.127,
+      "ov_top1": 0.185
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR10355",
+      "rank": 7,
+      "tag": null,
+      "gold_id": "I07552",
+      "gold_title": "MIER Dual Compartment Cooler Bag Tote Adult Insulated Lunch Bag for Men Women, Leakproof Soft Cooler for Kayak",
+      "gold_store": "MIER",
+      "top1_id": "I33066",
+      "top1_title": "MIER Large Adult Insulated Lunch Bags for Men Women Big Soft Cooler with Removable Liner for Work Travel Picni",
+      "top1_store": "MIER",
+      "ov_gold": 0.13,
+      "ov_top1": 0.138
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR13663",
+      "rank": 26,
+      "tag": "기타",
+      "gold_id": "I36007",
+      "gold_title": "shfhesive Adhesive Bathroom Shower Shelves(2 Pack), SUS304 Stainless Steel Rustproof Shower Caddy Shower Racks",
+      "gold_store": "shfhesive",
+      "top1_id": "I10964",
+      "top1_title": "DUNCHATY Corner Shower Caddy, 3 Pack Shower Organizer Corner Shelf Adhesive Shower Rack Stainless Steel Bathro",
+      "top1_store": "DUNCHATY",
+      "ov_gold": 0.182,
+      "ov_top1": 0.114
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14151",
+      "rank": 20,
+      "tag": "단서 희석",
+      "gold_id": "I42637",
+      "gold_title": "Great Grandma Tumbler 30oz, Best Great Grandma Mugs Coffee, Great Grandma Birthday Gifts For Great Grandma Fro",
+      "gold_store": "KEDRIAN",
+      "top1_id": "I15876",
+      "top1_title": "Colorful PoPo Cute Small Stainless Steel Mom and Kids Tumbler, Stackable Toddler Smoothie Cup with Lid and Sil",
+      "top1_store": "Colorful PoPo",
+      "ov_gold": 0.286,
+      "ov_top1": 0.312
+    }
+  ]
+}

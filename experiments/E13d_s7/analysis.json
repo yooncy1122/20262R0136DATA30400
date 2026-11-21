@@ -1,0 +1,311 @@
+{
+  "exp_id": "E13d_s7",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.3414,
+    "R@10": 0.6777,
+    "R@50": 0.8917,
+    "R@100": 0.9439,
+    "R@200": 0.9759,
+    "MRR": 0.4525,
+    "rank_p50": 4.0,
+    "rank_p90": 57.600000000000136,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 1352,
+      "share": 0.6777
+    },
+    "near miss (11~50위)": {
+      "n": 427,
+      "share": 0.214
+    },
+    "mid miss (51~200위)": {
+      "n": 168,
+      "share": 0.0842
+    },
+    "far miss (200위 밖)": {
+      "n": 48,
+      "share": 0.0241
+    }
+  },
+  "paired": {
+    "base": "E06_k1_b_ext",
+    "win": 448,
+    "loss": 136,
+    "net": 312
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.545,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.571,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 1.0,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.498,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.733,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.765,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.0,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.707,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.25,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.75,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.571,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.727,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.629,
+        "n": 499
+      },
+      "Q2": {
+        "R@10": 0.655,
+        "n": 499
+      },
+      "Q3": {
+        "R@10": 0.713,
+        "n": 498
+      },
+      "Q4 김": {
+        "R@10": 0.713,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.637,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.861,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.67,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.701,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.678,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.658,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.7,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.646,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 643,
+    "top1 같은 store 비율": 0.028,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.176,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.46,
+    "실패 query의 리뷰-정답 overlap 평균": 0.14,
+    "성공 query의 리뷰-정답 overlap 평균": 0.143
+  },
+  "tags": {
+    "변형 상품": 1,
+    "경쟁 상품 우세": 139,
+    "메타데이터 부족": 30,
+    "lexical 신호 약함": 99,
+    "단서 희석": 137,
+    "기타": 237
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR02042",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I09314",
+      "gold_title": "Creative Co-Op Yellow Stoneware Lemon Shaped (2 Pieces) Salt & Pepper Shakers",
+      "gold_store": "Creative Co-Op",
+      "top1_id": "I09314",
+      "top1_title": "Creative Co-Op Yellow Stoneware Lemon Shaped (2 Pieces) Salt & Pepper Shakers",
+      "top1_store": "Creative Co-Op",
+      "ov_gold": 0.134,
+      "ov_top1": 0.134
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15814",
+      "rank": 8,
+      "tag": null,
+      "gold_id": "I24988",
+      "gold_title": "[2 Pack] Longzon Watermelon Windmill Cutter Slicer - Stainless Steel Windmill Watermelon Knife Tongs, Fruit Ki",
+      "gold_store": "longzon",
+      "top1_id": "I39439",
+      "top1_title": "Yueshico Stainless Steel Watermelon Slicer Cutter Knife Corer Fruit Vegetable Tools Kitchen Gadgets with Melon",
+      "top1_store": "YUESHICO",
+      "ov_gold": 0.146,
+      "ov_top1": 0.18
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08453",
+      "rank": 28,
+      "tag": "기타",
+      "gold_id": "I46456",
+      "gold_title": "iDesign York Metal Soap Saver, Holder Tray for Bathroom Counter, Shower, Kitchen, 4\" x 5.5\" x 1.5\", Brushed St",
+      "gold_store": "iDesign",
+      "top1_id": "I12434",
+      "top1_title": "White Enamel Soap Dish with Black Lettering",
+      "top1_store": "VIPSSCI",
+      "ov_gold": 0.165,
+      "ov_top1": 0.071
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08404",
+      "rank": 15,
+      "tag": "lexical 신호 약함",
+      "gold_id": "I45537",
+      "gold_title": "Mi Zone Katelyn Comforter Set Twin/Twin XL Size - Purple, Black, Damask – 3 Piece Bed Sets – Peach Skin Fabric",
+      "gold_store": "MIZONE",
+      "top1_id": "I08993",
+      "top1_title": "Emily Rose 18 Inch Doll Accessories | Reversible Pink and White Moroccan Tile Print Bedding Set with Comforter",
+      "top1_store": "Emily Rose",
+      "ov_gold": 0.074,
+      "ov_top1": 0.103
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR12691",
+      "rank": 311,
+      "tag": "단서 희석",
+      "gold_id": "I00538",
+      "gold_title": "MOSFiATA Knife Set Kitchen with Block (8in chef knife)",
+      "gold_store": "MOSFiATA",
+      "top1_id": "I41677",
+      "top1_title": "XYJ FULL TANG 6 Inch Stainless Steel Boning Knife Chef Fishing Knives Carry Leather Sheath Outdoor Cooking Kni",
+      "top1_store": "XYJ",
+      "ov_gold": 0.205,
+      "ov_top1": 0.205
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR02317",
+      "rank": 228,
+      "tag": "단서 희석",
+      "gold_id": "I34605",
+      "gold_title": "Park Designs Sturbridge Patch Lined Triple Point Valance - Wine",
+      "gold_store": "Park Designs",
+      "top1_id": "I43191",
+      "top1_title": "CVHOMEDECO. Country Rustic Antique Vintage Gifts Metal Barn Star Wall/Door Decor, 8-Inch, Set of 3. (Burgundy)",
+      "top1_store": "CVHOMEDECO.",
+      "ov_gold": 0.143,
+      "ov_top1": 0.143
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR02499",
+      "rank": 3,
+      "tag": null,
+      "gold_id": "I14925",
+      "gold_title": "Kitchen Food Scale, Digital Display with Tare Function, 1g/0.1oz Precise Graduation, Measures in g, oz, lb:oz,",
+      "gold_store": "YSSHUI",
+      "top1_id": "I17728",
+      "top1_title": "Mainstays Digital Kitchen Scale",
+      "top1_store": "Mainstays Digital Kitchen Scale",
+      "ov_gold": 0.216,
+      "ov_top1": 0.098
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR10328",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I05773",
+      "gold_title": "Orange Sleeper Futon Sofa Bed Couch, Convertible Orange Futon Recliner (Sofa to Bed Feature), Modern Plush Tuf",
+      "gold_store": "Casa AndreaMilano",
+      "top1_id": "I05773",
+      "top1_title": "Orange Sleeper Futon Sofa Bed Couch, Convertible Orange Futon Recliner (Sofa to Bed Feature), Modern Plush Tuf",
+      "top1_store": "Casa AndreaMilano",
+      "ov_gold": 0.144,
+      "ov_top1": 0.144
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR13422",
+      "rank": 17,
+      "tag": "기타",
+      "gold_id": "I29905",
+      "gold_title": "Crucial Vacuum Replacement Vacuum Filter – Compatible Kenmore Part # 82720, 82912 – Fits Kenmore DCF-1, DCF-2,",
+      "gold_store": "Crucial Vacuum",
+      "top1_id": "I21025",
+      "top1_title": "Kenmore 53295 HEPA Replacement Vacuum Cleaner for Canister Vacuum Cleanner 81615,81614",
+      "top1_store": "Kenmore",
+      "ov_gold": 0.233,
+      "ov_top1": 0.078
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14073",
+      "rank": 50,
+      "tag": "단서 희석",
+      "gold_id": "I00771",
+      "gold_title": "Adhesive Shower Caddy Shelf (2Pack), Shower Organizer with Hooks and Soap Dish,No Drilling Shower Shelf Bathro",
+      "gold_store": "nadong",
+      "top1_id": "I18382",
+      "top1_title": "HBlife Shower Caddy with 4 Hooks 2 Adhesives, No Drilling Rustproof Stainless Steel Shower Shelf for inside Sh",
+      "top1_store": "HBlife",
+      "ov_gold": 0.18,
+      "ov_top1": 0.213
+    }
+  ]
+}

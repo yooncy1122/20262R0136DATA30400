@@ -1,0 +1,311 @@
+{
+  "exp_id": "E13d_s13",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.3444,
+    "R@10": 0.6647,
+    "R@50": 0.8827,
+    "R@100": 0.9388,
+    "R@200": 0.9734,
+    "MRR": 0.4552,
+    "rank_p50": 4.0,
+    "rank_p90": 62.600000000000136,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 1326,
+      "share": 0.6647
+    },
+    "near miss (11~50위)": {
+      "n": 435,
+      "share": 0.218
+    },
+    "mid miss (51~200위)": {
+      "n": 181,
+      "share": 0.0907
+    },
+    "far miss (200위 밖)": {
+      "n": 53,
+      "share": 0.0266
+    }
+  },
+  "paired": {
+    "base": "E06_k1_b_ext",
+    "win": 434,
+    "loss": 148,
+    "net": 286
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.56,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.607,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 1.0,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.488,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.7,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.745,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.0,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.693,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.25,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.625,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.49,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.745,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.615,
+        "n": 499
+      },
+      "Q2": {
+        "R@10": 0.647,
+        "n": 499
+      },
+      "Q3": {
+        "R@10": 0.703,
+        "n": 498
+      },
+      "Q4 김": {
+        "R@10": 0.693,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.624,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.848,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.665,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.665,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.664,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.671,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.69,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.628,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 669,
+    "top1 같은 store 비율": 0.045,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.181,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.459,
+    "실패 query의 리뷰-정답 overlap 평균": 0.14,
+    "성공 query의 리뷰-정답 overlap 평균": 0.143
+  },
+  "tags": {
+    "변형 상품": 2,
+    "경쟁 상품 우세": 147,
+    "메타데이터 부족": 28,
+    "lexical 신호 약함": 105,
+    "단서 희석": 148,
+    "기타": 239
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR02001",
+      "rank": 2,
+      "tag": null,
+      "gold_id": "I21465",
+      "gold_title": "Delta Children MySize Kids Wood Table and Chair Set (2 Chairs Included) - Ideal for Arts & Crafts, Snack Time,",
+      "gold_store": "Delta Children",
+      "top1_id": "I14405",
+      "top1_title": "Delta Children Kids Table and Chair Set With Storage (2 Chairs Included) - Ideal for Arts & Crafts, Snack Time",
+      "top1_store": "Delta Children",
+      "ov_gold": 0.119,
+      "ov_top1": 0.075
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15797",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I04963",
+      "gold_title": "MINI-FACTORY 20-Piece PREMIUM Stainless Steel Fork For Fruit/Appetizer/Dessert Cocktail Forks",
+      "gold_store": "MINI-FACTORY",
+      "top1_id": "I04963",
+      "top1_title": "MINI-FACTORY 20-Piece PREMIUM Stainless Steel Fork For Fruit/Appetizer/Dessert Cocktail Forks",
+      "top1_store": "MINI-FACTORY",
+      "ov_gold": 0.128,
+      "ov_top1": 0.128
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08357",
+      "rank": 22,
+      "tag": "기타",
+      "gold_id": "I05070",
+      "gold_title": "Bamboo Salt and Pepper Box, Divided Salt Cellar with Swivel Lid and Spoon, Salt Storage Box with Magnetic Lid ",
+      "gold_store": "EDENMS",
+      "top1_id": "I02509",
+      "top1_title": "Forked Up Art S01 Spoon Salt and Pepper Stand Table Topper",
+      "top1_store": "Forked Up Art",
+      "ov_gold": 0.27,
+      "ov_top1": 0.162
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08326",
+      "rank": 14,
+      "tag": "단서 희석",
+      "gold_id": "I06469",
+      "gold_title": "ZHMTang Glass Coffee Mug Double-walled Borosilicate Glass for Hot or Iced Coffee, Milk, Tea (15 Oz Glass Lid)",
+      "gold_store": "ZHMTang",
+      "top1_id": "I49424",
+      "top1_title": "Define Bottle Bamboo Glass with Tea Infuser Edition",
+      "top1_store": "DEFINE",
+      "ov_gold": 0.126,
+      "ov_top1": 0.087
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR12326",
+      "rank": 201,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I45577",
+      "gold_title": "vicrays Coffee Mug Set, 12 Ounce, Set of 4, Ceramic Mug for Men, Women, Unique Glazed Mugs with Handle for Cof",
+      "gold_store": "vicrays",
+      "top1_id": "I41100",
+      "top1_title": "Rachael Ray Dinnerware Double Ridge Mug Set, 4-Piece, Blue",
+      "top1_store": "Rachael Ray",
+      "ov_gold": 0.095,
+      "ov_top1": 0.119
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR02225",
+      "rank": 341,
+      "tag": "단서 희석",
+      "gold_id": "I10083",
+      "gold_title": "LIGHTINHOME Abstract Cat Shower Curtain 60Wx72H Inches Boho Mid Century Modern Leaves Botanical Paw Print Mini",
+      "gold_store": "LIGHTINHOME",
+      "top1_id": "I29980",
+      "top1_title": "Amazing Shower Curtains - 2020 World Map Shower Curtain 70x70 by Segmia",
+      "top1_store": "Amazing Shower Curtains",
+      "ov_gold": 0.091,
+      "ov_top1": 0.068
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR02343",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I09213",
+      "gold_title": "Hillsdale Furniture Swivel Counter Height Stool, West Palm",
+      "gold_store": "Hillsdale",
+      "top1_id": "I09213",
+      "top1_title": "Hillsdale Furniture Swivel Counter Height Stool, West Palm",
+      "top1_store": "Hillsdale",
+      "ov_gold": 0.088,
+      "ov_top1": 0.088
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR10262",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I42361",
+      "gold_title": "Regal Flame Elite Bio Ethanol Fireplace Fuel 6 Pack - Indoor/Outdoor",
+      "gold_store": "Elite Flame",
+      "top1_id": "I42361",
+      "top1_title": "Regal Flame Elite Bio Ethanol Fireplace Fuel 6 Pack - Indoor/Outdoor",
+      "top1_store": "Elite Flame",
+      "ov_gold": 0.179,
+      "ov_top1": 0.179
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14073",
+      "rank": 43,
+      "tag": "단서 희석",
+      "gold_id": "I00771",
+      "gold_title": "Adhesive Shower Caddy Shelf (2Pack), Shower Organizer with Hooks and Soap Dish,No Drilling Shower Shelf Bathro",
+      "gold_store": "nadong",
+      "top1_id": "I18382",
+      "top1_title": "HBlife Shower Caddy with 4 Hooks 2 Adhesives, No Drilling Rustproof Stainless Steel Shower Shelf for inside Sh",
+      "top1_store": "HBlife",
+      "ov_gold": 0.18,
+      "ov_top1": 0.213
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14574",
+      "rank": 19,
+      "tag": "기타",
+      "gold_id": "I21092",
+      "gold_title": "COOSA Crystal Wax Candle Warmer with 2 Light Bulbs,Fragrance Night Light,Aroma Decor for Bedroom Room…",
+      "gold_store": "COOSA",
+      "top1_id": "I38551",
+      "top1_title": "Electric Wax Melter COOSA 3D Effect Glass Candle Warmer Wax Burner Melt Fragrance Warmer Incense Oil Warmer Ni",
+      "top1_store": "COOSA",
+      "ov_gold": 0.187,
+      "ov_top1": 0.16
+    }
+  ]
+}
