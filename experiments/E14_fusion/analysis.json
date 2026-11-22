@@ -1,0 +1,311 @@
+{
+  "exp_id": "E14_fusion",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.3614,
+    "R@10": 0.7073,
+    "R@50": 0.9008,
+    "R@100": 0.9484,
+    "R@200": 0.9759,
+    "MRR": 0.4769,
+    "rank_p50": 3.0,
+    "rank_p90": 50.0,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 1411,
+      "share": 0.7073
+    },
+    "near miss (11~50위)": {
+      "n": 386,
+      "share": 0.1935
+    },
+    "mid miss (51~200위)": {
+      "n": 150,
+      "share": 0.0752
+    },
+    "far miss (200위 밖)": {
+      "n": 48,
+      "share": 0.0241
+    }
+  },
+  "paired": {
+    "base": "E13b_hn_e13a",
+    "win": 111,
+    "loss": 36,
+    "net": 75
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.575,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.679,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 1.0,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.526,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.733,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.789,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.5,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.734,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.5,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.75,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.551,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.855,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.661,
+        "n": 499
+      },
+      "Q2": {
+        "R@10": 0.683,
+        "n": 499
+      },
+      "Q3": {
+        "R@10": 0.743,
+        "n": 498
+      },
+      "Q4 김": {
+        "R@10": 0.741,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.667,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.889,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.705,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.716,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.707,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.722,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.721,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.688,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 584,
+    "top1 같은 store 비율": 0.029,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.187,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.572,
+    "실패 query의 리뷰-정답 overlap 평균": 0.135,
+    "성공 query의 리뷰-정답 overlap 평균": 0.145
+  },
+  "tags": {
+    "변형 상품": 0,
+    "경쟁 상품 우세": 162,
+    "메타데이터 부족": 28,
+    "lexical 신호 약함": 103,
+    "단서 희석": 123,
+    "기타": 168
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR02021",
+      "rank": 3,
+      "tag": null,
+      "gold_id": "I11508",
+      "gold_title": "WSBArt Shower Caddy Tension Pole Corner Shower Caddy Rustproof Stainless Steel 4Tier Height Adjustable Shower ",
+      "gold_store": "WSBArt",
+      "top1_id": "I21769",
+      "top1_title": "Zenna Home, White Tension Corner Pole Caddy, Chrome",
+      "top1_store": "Zenna Home",
+      "ov_gold": 0.179,
+      "ov_top1": 0.17
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15742",
+      "rank": 5,
+      "tag": null,
+      "gold_id": "I04573",
+      "gold_title": "NEWQZ Thinker Figurine Resin Sculpture Statue Collectible Craft Art Handcrafted for Desktop Decor(Smooth)",
+      "gold_store": "NEWQZ",
+      "top1_id": "I12659",
+      "top1_title": "XSMXLNKWL Gold Decor Thinker Statue Abstract Art Sculpture, 3pcs Golden Resin Collectible Figurines for Home L",
+      "top1_store": "XSMXLNKWL",
+      "ov_gold": 0.22,
+      "ov_top1": 0.3
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08606",
+      "rank": 49,
+      "tag": "단서 희석",
+      "gold_id": "I28318",
+      "gold_title": "Konsait 50Pack Cake Stencil Templates Decoration, Reusable Cake Cookies Baking Painting Journal Mold Tools, De",
+      "gold_store": "Konsait",
+      "top1_id": "I08971",
+      "top1_title": "Leesgel 20pcs Valentine Cookie Stencils Stencil, Cookie Decorating Supplies, Heart Stencil Wedding Cake Coffee",
+      "top1_store": "Leesgel",
+      "ov_gold": 0.191,
+      "ov_top1": 0.147
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08453",
+      "rank": 40,
+      "tag": "기타",
+      "gold_id": "I46456",
+      "gold_title": "iDesign York Metal Soap Saver, Holder Tray for Bathroom Counter, Shower, Kitchen, 4\" x 5.5\" x 1.5\", Brushed St",
+      "gold_store": "iDesign",
+      "top1_id": "I12434",
+      "top1_title": "White Enamel Soap Dish with Black Lettering",
+      "top1_store": "VIPSSCI",
+      "ov_gold": 0.165,
+      "ov_top1": 0.071
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR13648",
+      "rank": 1000000,
+      "tag": "단서 희석",
+      "gold_id": "I47080",
+      "gold_title": "BELLEZE Mid-Century Modern Desk Chair, Contemporary Office Bentwood Style Wingback Seating, Minimalist Adjusta",
+      "gold_store": "BELLEZE",
+      "top1_id": "I46481",
+      "top1_title": "OFM ESS Collection Upholstered Armless Swivel Task Chair, 22.75in. D x 24.50in. W x 34in. - 39in. H, Black",
+      "top1_store": "HON",
+      "ov_gold": 0.103,
+      "ov_top1": 0.08
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR02317",
+      "rank": 292,
+      "tag": "단서 희석",
+      "gold_id": "I34605",
+      "gold_title": "Park Designs Sturbridge Patch Lined Triple Point Valance - Wine",
+      "gold_store": "Park Designs",
+      "top1_id": "I16151",
+      "top1_title": "Annlaite Farmhouse Stripes Textured Drapes for Living Room Stripe Pattern Window Kitchen/Café and Bathroom Tie",
+      "top1_store": "Annlaite",
+      "ov_gold": 0.143,
+      "ov_top1": 0.179
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR02595",
+      "rank": 7,
+      "tag": null,
+      "gold_id": "I28426",
+      "gold_title": "JoyJolt Revere 4-Pack Heavy Base Shot Glass Set, 2-Ounce Ultra Clear Shot Glasses",
+      "gold_store": "JoyJolt",
+      "top1_id": "I47760",
+      "top1_title": "Frank Lloyd Wright DOF Double Old Fashioned Glass 14-Ounce (Gift Boxed Set of 2, Coonley Playhouse)",
+      "top1_store": "Culver",
+      "ov_gold": 0.088,
+      "ov_top1": 0.047
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR09968",
+      "rank": 4,
+      "tag": null,
+      "gold_id": "I07665",
+      "gold_title": "Popsicle Molds, 6 Pieces Silicone Ice Pop Molds Reusable Easy Release Ice Pop Maker for DIY Frozen Popsicle wi",
+      "gold_store": "CyvenSmart",
+      "top1_id": "I44671",
+      "top1_title": "silicone popsicle molds,10-Cavity Slicone Frozen Ice Pop Maker with100Wooden Sticks for Toddlers, Kids and Adu",
+      "top1_store": "Eueasy",
+      "ov_gold": 0.169,
+      "ov_top1": 0.052
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR13814",
+      "rank": 12,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I34817",
+      "gold_title": "Silver Metal Egg Holder Countertop, Spiral Design Egg Skelter Dispenser Rack with Egg Storage Basket for Kitch",
+      "gold_store": "QUTREY",
+      "top1_id": "I32612",
+      "top1_title": "Feechee Egg Holder Countertop Spiral Egg Holder, Metal Egg Storage Skelter Fresh Eggs Organizer Display for Co",
+      "top1_store": "Feechee",
+      "ov_gold": 0.111,
+      "ov_top1": 0.144
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14283",
+      "rank": 16,
+      "tag": "lexical 신호 약함",
+      "gold_id": "I06362",
+      "gold_title": "Winco 22-Inch Wooden Pizza Peel with 12-Inch by 14-Inch Blade",
+      "gold_store": "Winco",
+      "top1_id": "I24841",
+      "top1_title": "Pizzacraft Pizza Peel / Wood (Medium) - PC0219",
+      "top1_store": "pizzacraft",
+      "ov_gold": 0.041,
+      "ov_top1": 0.041
+    }
+  ]
+}

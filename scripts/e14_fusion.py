@@ -35,6 +35,7 @@ GROUPS = {
 }
 GRID = {"w_var": [0, 0.25, 0.5, 1.0], "w_bm": [0, 0.25, 0.5, 0.75, 1.0, 1.5]}
 BASELINE = "E13b_hn_e13a"
+TOL = 0.003   # 최고 점수와 이 차이 이내면 더 단순한(모델 수가 적은) 조합을 고른다 (과적합 방지)
 
 
 def available(split):
@@ -86,10 +87,19 @@ def main():
         print(f"  w_var={w_var:<5} w_bm={w_bm:<5} R@10 all {table[-1]['all']:.4f} "
               f"(H1 {table[-1]['H1']:.4f} / H2 {table[-1]['H2']:.4f})", flush=True)
 
+    def n_models(t):
+        return len(weights_for(groups, t["w_var"], t["w_bm"])[0]) - sum(
+            1 for w in weights_for(groups, t["w_var"], t["w_bm"])[1] if w == 0)
+
+    def pick(key):
+        top = max(t[key] for t in table)
+        near = [t for t in table if t[key] >= top - TOL]
+        return min(near, key=lambda t: (n_models(t), -t[key]))
+
     # 2-fold 교차 평가: H1에서 고른 가중치를 H2에서, H2에서 고른 가중치를 H1에서 평가
-    pick1 = max(table, key=lambda t: t["H1"]); pick2 = max(table, key=lambda t: t["H2"])
+    pick1, pick2 = pick("H1"), pick("H2")
     cv = (pick1["H2"] * len(H[1]) + pick2["H1"] * len(H[0])) / n
-    final = max(table, key=lambda t: t["all"])
+    final = pick("all")
     print(f"CV: H1에서 고름 {pick1['w_var'], pick1['w_bm']} -> H2 {pick1['H2']:.4f} | "
           f"H2에서 고름 {pick2['w_var'], pick2['w_bm']} -> H1 {pick2['H1']:.4f} | cv_R@10 {cv:.4f}", flush=True)
 
