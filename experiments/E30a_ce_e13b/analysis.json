@@ -1,0 +1,311 @@
+{
+  "exp_id": "E30a_ce_e13b",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.3835,
+    "R@10": 0.7183,
+    "R@50": 0.9008,
+    "R@100": 0.9484,
+    "R@200": 0.9759,
+    "MRR": 0.4952,
+    "rank_p50": 3.0,
+    "rank_p90": 49.0,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 1433,
+      "share": 0.7183
+    },
+    "near miss (11~50위)": {
+      "n": 364,
+      "share": 0.1825
+    },
+    "mid miss (51~200위)": {
+      "n": 150,
+      "share": 0.0752
+    },
+    "far miss (200위 밖)": {
+      "n": 48,
+      "share": 0.0241
+    }
+  },
+  "paired": {
+    "base": "E14_fusion",
+    "win": 67,
+    "loss": 45,
+    "net": 22
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.612,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.571,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 1.0,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.535,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.767,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.809,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.5,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.742,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.5,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.75,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.592,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.836,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.667,
+        "n": 499
+      },
+      "Q2": {
+        "R@10": 0.697,
+        "n": 499
+      },
+      "Q3": {
+        "R@10": 0.751,
+        "n": 498
+      },
+      "Q4 김": {
+        "R@10": 0.758,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.677,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.903,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.71,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.742,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.718,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.734,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.74,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.688,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 562,
+    "top1 같은 store 비율": 0.021,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.184,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.553,
+    "실패 query의 리뷰-정답 overlap 평균": 0.137,
+    "성공 query의 리뷰-정답 overlap 평균": 0.144
+  },
+  "tags": {
+    "변형 상품": 1,
+    "경쟁 상품 우세": 155,
+    "메타데이터 부족": 26,
+    "lexical 신호 약함": 92,
+    "단서 희석": 126,
+    "기타": 162
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR02065",
+      "rank": 9,
+      "tag": null,
+      "gold_id": "I19820",
+      "gold_title": "YIUNEPA Insulated Food Jar For Adult with Foldable Spoon, 16oz Food Thermos, Thermos Hot Food Containers for L",
+      "gold_store": "YIUNEPA",
+      "top1_id": "I46095",
+      "top1_title": "17 oz Insulated Food Thermos, Stainless Steel Soup Thermos Hot Food Jar for Kit Adult with Folding Spoon, Lunc",
+      "top1_store": "Sangyn",
+      "ov_gold": 0.173,
+      "ov_top1": 0.178
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15741",
+      "rank": 3,
+      "tag": null,
+      "gold_id": "I45132",
+      "gold_title": "Pernali Premium Stainless Steel Electric Wine Opener Corkscrew, Electric Wine Preserver / Vacuum, and Pourer S",
+      "gold_store": "Pernali",
+      "top1_id": "I37425",
+      "top1_title": "Electric Wine Bottle Opener Set with Charging Base, Cordless Electric Wine Opener with 2-in-1 Aerator &Pourer,",
+      "top1_store": "MORNING GROUP",
+      "ov_gold": 0.103,
+      "ov_top1": 0.129
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08345",
+      "rank": 28,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I00979",
+      "gold_title": "WHOLE HOUSEWARES | Glass Hand Soap Dispenser and Lotion Dispenser Bottles | Set of 2 | Embossed Vintage Design",
+      "gold_store": "WHOLE HOUSEWARES",
+      "top1_id": "I23470",
+      "top1_title": "2-Pack Dispenser Pump Bottles for Kitchen and Bathroom - Dish Soap, Hand Soap, Shampoo, Lotion, Mouthwash, and",
+      "top1_store": "11216 Home Goods",
+      "ov_gold": 0.117,
+      "ov_top1": 0.159
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08297",
+      "rank": 18,
+      "tag": "단서 희석",
+      "gold_id": "I02594",
+      "gold_title": "6 Pack Chef Fridge Magnet Refrigerator Magnets, Italian French Chef Figurine Statue Home Kitchen Restaurant De",
+      "gold_store": "fzbali",
+      "top1_id": "I05947",
+      "top1_title": "Feadem 10pcs Fridge Magnets Set, 3D Resin Magnet Refrigerator Stickers, Cute Food Shaped Magnets Home Refriger",
+      "top1_store": "Feadem",
+      "ov_gold": 0.102,
+      "ov_top1": 0.203
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR13648",
+      "rank": 1000000,
+      "tag": "단서 희석",
+      "gold_id": "I47080",
+      "gold_title": "BELLEZE Mid-Century Modern Desk Chair, Contemporary Office Bentwood Style Wingback Seating, Minimalist Adjusta",
+      "gold_store": "BELLEZE",
+      "top1_id": "I46481",
+      "top1_title": "OFM ESS Collection Upholstered Armless Swivel Task Chair, 22.75in. D x 24.50in. W x 34in. - 39in. H, Black",
+      "top1_store": "HON",
+      "ov_gold": 0.103,
+      "ov_top1": 0.08
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR02317",
+      "rank": 1000000,
+      "tag": "단서 희석",
+      "gold_id": "I34605",
+      "gold_title": "Park Designs Sturbridge Patch Lined Triple Point Valance - Wine",
+      "gold_store": "Park Designs",
+      "top1_id": "I15488",
+      "top1_title": "CHF Lemon Kitchen Curtains Tier and Valance Set 3-Piece Small Window Curtain Country Rustic Farmhouse Vintage ",
+      "top1_store": "CHF",
+      "ov_gold": 0.143,
+      "ov_top1": 0.321
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR02272",
+      "rank": 6,
+      "tag": null,
+      "gold_id": "I06211",
+      "gold_title": "XUFLY 4Pcs 11x11 Real Glass Wood Frame Black with 2x Mat Matted Fit Pictures Photo 8x8 4x4 Desktop Stand or Wa",
+      "gold_store": "XUFLY",
+      "top1_id": "I29896",
+      "top1_title": "Golden State Art, 12x16 Frame, Picture Frames for Wall Display 8x12 Photo/Poster, Picture Painting/Print, Wedd",
+      "top1_store": "Golden State Art",
+      "ov_gold": 0.133,
+      "ov_top1": 0.086
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR10653",
+      "rank": 7,
+      "tag": null,
+      "gold_id": "I09706",
+      "gold_title": "DECOVSUN Damask Medallion Pattern 52x18 Inch Turquoise Aqua and Gray Valance for Windows Abstract Geometric Fl",
+      "gold_store": "DECOVSUN",
+      "top1_id": "I42189",
+      "top1_title": "Lunarable Flamingo Window Valance, Happy Summer Vibe Themed Pattern with Palm Trees and Birds, Curtain Valance",
+      "top1_store": "Lunarable",
+      "ov_gold": 0.32,
+      "ov_top1": 0.32
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR13422",
+      "rank": 12,
+      "tag": "기타",
+      "gold_id": "I29905",
+      "gold_title": "Crucial Vacuum Replacement Vacuum Filter – Compatible Kenmore Part # 82720, 82912 – Fits Kenmore DCF-1, DCF-2,",
+      "gold_store": "Crucial Vacuum",
+      "top1_id": "I21025",
+      "top1_title": "Kenmore 53295 HEPA Replacement Vacuum Cleaner for Canister Vacuum Cleanner 81615,81614",
+      "top1_store": "Kenmore",
+      "ov_gold": 0.233,
+      "ov_top1": 0.078
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14503",
+      "rank": 11,
+      "tag": "기타",
+      "gold_id": "I11112",
+      "gold_title": "Mini Blind Brackets Bracket for Window Blinds, with Screws (12)",
+      "gold_store": "Jetec",
+      "top1_id": "I27630",
+      "top1_title": "Bali Blinds 98-5408-08 Light Filtering Cellular Cordless, 46x48\", Fawn",
+      "top1_store": "Bali Blinds",
+      "ov_gold": 0.1,
+      "ov_top1": 0.091
+    }
+  ]
+}
