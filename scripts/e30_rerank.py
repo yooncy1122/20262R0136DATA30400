@@ -1,0 +1,200 @@
+"""E30: cross-encoder reranker (강의 Search 3의 multi-stage pipeline 마지막 단계).
+
+후보   : E14_fusion의 query별 상위 K개 (holdout/test)
+학습   : holdout을 뺀 train query마다 [정답 1개 + 오답 n_neg개]를 한 묶음으로 list-wise softmax 손실
+         (강의 Search 2의 list-wise learning). 오답은 dense(E13a)와 BM25가 헷갈린 상품의 합집합에서 고른다.
+최종   : reranker 점수와 E14 합치기 점수를 섞는다 (비율 lam은 holdout 2-fold 교차 평가로 선택).
+
+사용법
+  python scripts/e30_rerank.py --exp_id E30a_ce_e13b --init_biencoder <ckpt>/E13b_hn_e13a/best.pt
+  python scripts/e30_rerank.py --exp_id E30b_ce_bert --model bert-base-uncased
+  python scripts/e30_rerank.py --exp_id E30a_ce_e13b --predict_test            # 저장된 best로 test 예측 + 제출 파일
+  점검용: --debug_n_train 64 --debug_n_eval 32 --epochs 1
+"""
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import torch
+from transformers import AutoTokenizer, get_linear_schedule_with_warmup
+
+from src.analyze import analyze
+from src.config import EXP_DIR, PROJECT_DIR, SEED, set_seed
+from src.crossencoder import CrossEncoder, score_candidates, tokenize_pairs
+from src.data import load_all, load_splits
+from src.dense import doc_texts, norm_space
+from src.evaluate import load_run, recall_table, save_run
+from src.rerank_utils import cv_lambda, load_neg_pool, rerank_run
+from src.stats import paired_bootstrap
+from src.submission import submission_path, validate_submission, write_submission
+
+CAND_EXP = "E14_fusion"
+
+
+def args():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--exp_id", required=True)
+    ap.add_argument("--model", default="facebook/contriever-msmarco", help="인코더 구조/토크나이저")
+    ap.add_argument("--init_biencoder", default="", help="이 bi-encoder checkpoint의 인코더 가중치로 시작")
+    ap.add_argument("--neg_files", default="dense_E13a_qlen512,bm25_e06")
+    ap.add_argument("--hn_hi", type=int, default=30)
+    ap.add_argument("--n_neg", type=int, default=7, help="query마다 오답 수 (묶음 크기 = 1 + n_neg)")
+    ap.add_argument("--q_per_step", type=int, default=8, help="한 step에 들어가는 query 수")
+    ap.add_argument("--epochs", type=int, default=2)
+    ap.add_argument("--lr", type=float, default=2e-5)
+    ap.add_argument("--warmup", type=float, default=0.1)
+    ap.add_argument("--max_len", type=int, default=512)
+    ap.add_argument("--d_words", type=int, default=120, help="상품 설명 앞 몇 단어를 쓸지")
+    ap.add_argument("--K", type=int, default=50, help="다시 정렬할 후보 수")
+    ap.add_argument("--eval_bs", type=int, default=128)
+    ap.add_argument("--no_grad_ckpt", action="store_true")
+    ap.add_argument("--seed", type=int, default=SEED)
+    ap.add_argument("--ckpt_dir", default=os.environ.get("CKPT_DIR", str(PROJECT_DIR / "checkpoints")))
+    ap.add_argument("--predict_test", action="store_true")
+    ap.add_argument("--debug_n_train", type=int, default=0)
+    ap.add_argument("--debug_n_eval", type=int, default=0)
+    a = ap.parse_args()
+    if a.predict_test:   # 학습 때 설정을 그대로 사용
+        cfg = json.load(open(EXP_DIR / a.exp_id / "history.json"))["config"]
+        for k in ["model", "max_len", "d_words", "K"]:
+            setattr(a, k, cfg[k])
+    return a
+
+
+def query_text(inst, rng=None):
+    revs = [norm_space(r["text"]) for r in inst["reviews"]]
+    if rng is not None:
+        revs = [revs[i] for i in rng.permutation(len(revs))]
+    return " ".join(revs)
+
+
+def main():
+    a = args()
+    set_seed(a.seed)
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    amp = torch.bfloat16 if device == "cuda" and torch.cuda.is_bf16_supported() else None
+    print(f"device={device} amp={amp}", flush=True)
+
+    catalog, train, test, _ = load_all()
+    cat_ids = [c["item_id"] for c in catalog]
+    id2row = {c: i for i, c in enumerate(cat_ids)}
+    D = doc_texts(catalog)
+    tok = AutoTokenizer.from_pretrained(a.model)
+    ckpt = Path(a.ckpt_dir) / a.exp_id
+    ckpt.mkdir(parents=True, exist_ok=True)
+    out = EXP_DIR / a.exp_id
+    out.mkdir(parents=True, exist_ok=True)
+
+    sp = load_splits().set_index("query_id")
+    by = {t["query_id"]: t for t in train}
+    F = load_run(CAND_EXP, "holdout")
+    hold = [by[str(q)] for q in F["qids"]]
+    g_hold = np.array([id2row[t["item_id"]] for t in hold])
+    if a.debug_n_eval:
+        F = {k: (v[: a.debug_n_eval] if len(v) == len(hold) else v) for k, v in F.items()}
+        hold, g_hold = hold[: a.debug_n_eval], g_hold[: a.debug_n_eval]
+    q_hold = [query_text(t) for t in hold]
+    print(f"candidates: {CAND_EXP} top-{a.K} | ceiling R@{a.K} {float((F['gold_rank'] <= a.K).mean()):.4f}", flush=True)
+
+    def eval_holdout(model):
+        ce = score_candidates(model, tok, q_hold, F["top_idx"], D, a.K, a.max_len, a.d_words, a.eval_bs, device, amp)
+        pure = rerank_run(F["top_idx"], F["top_scores"], ce, 0.0, g_hold)
+        return ce, recall_table(pure["gold_rank"])
+
+    if a.predict_test:
+        model = CrossEncoder(a.model).to(device)
+        model.load_state_dict(torch.load(ckpt / "best.pt", map_location=device))
+        hist = json.load(open(out / "history.json"))
+        lam = hist["final"]["lam"]
+        Ft = load_run(CAND_EXP, "test")
+        q_test = [query_text(t) for t in test]
+        assert [str(q) for q in Ft["qids"]] == [t["query_id"] for t in test]
+        t0 = time.time()
+        ce_t = score_candidates(model, tok, q_test, Ft["top_idx"], D, a.K, a.max_len, a.d_words, a.eval_bs,
+                                device, amp, log_every=1000)
+        print(f"test scored in {time.time() - t0:.0f}s", flush=True)
+        np.save(out / "ce_test.npy", ce_t)
+        run_t = rerank_run(Ft["top_idx"], Ft["top_scores"], ce_t, lam)
+        save_run(a.exp_id, "test", Ft["qids"], run_t)
+        sub = submission_path(a.exp_id)
+        write_submission(sub, [t["query_id"] for t in test], run_t["top_idx"], cat_ids)
+        print(f"submission OK (lam={lam}): {validate_submission(sub, [t['query_id'] for t in test], set(cat_ids)):,} rows -> {sub}")
+        return
+
+    # ---------- 학습 ----------
+    tr = [t for t in train if not sp.at[t["query_id"], "holdout"]]
+    if a.debug_n_train:
+        tr = tr[: a.debug_n_train]
+    pool = load_neg_pool(a.neg_files.split(","), [t["query_id"] for t in tr], a.hn_hi)
+    gold_tr = [id2row[t["item_id"]] for t in tr]
+    print(f"train queries {len(tr):,} | negatives from {a.neg_files} (top-{a.hn_hi}) | group 1+{a.n_neg}", flush=True)
+
+    model = CrossEncoder(a.model, a.init_biencoder, grad_ckpt=not a.no_grad_ckpt).to(device)
+    opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.01)
+    steps = len(tr) // a.q_per_step
+    sched = get_linear_schedule_with_warmup(opt, int(steps * a.epochs * a.warmup), steps * a.epochs)
+    rng = np.random.default_rng(a.seed)
+    G = 1 + a.n_neg
+    history, best = [], {"R@10": -1}
+    for ep in range(1, a.epochs + 1):
+        model.train()
+        perm = rng.permutation(len(tr))
+        t0, losses = time.time(), []
+        for s in range(steps):
+            idx = perm[s * a.q_per_step:(s + 1) * a.q_per_step]
+            qs, ds = [], []
+            for i in idx:
+                q = query_text(tr[i], rng)
+                negs = rng.choice(pool[i], a.n_neg, replace=False)
+                for r in [gold_tr[i], *negs]:     # 묶음의 0번이 정답
+                    qs.append(q); ds.append(D[r])
+            enc = tokenize_pairs(tok, qs, ds, a.max_len, a.d_words, device)
+            with torch.autocast(device_type="cuda", dtype=amp, enabled=amp is not None):
+                logits = model(**enc).view(len(idx), G)
+            loss = torch.nn.functional.cross_entropy(logits, torch.zeros(len(idx), dtype=torch.long, device=device))
+            opt.zero_grad(set_to_none=True)
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            opt.step(); sched.step()
+            losses.append(loss.item())
+            if (s + 1) % 100 == 0 or s + 1 == steps:
+                print(f"  ep{ep} step {s + 1}/{steps} loss {np.mean(losses[-100:]):.4f} ({time.time() - t0:.0f}s)", flush=True)
+        ce, m = eval_holdout(model)
+        history.append({"epoch": ep, "train_loss": float(np.mean(losses)), **m, "epoch_sec": round(time.time() - t0)})
+        print(f"[ep{ep}] loss {np.mean(losses):.4f} | holdout R@10 (reranker만) {m['R@10']:.4f} ({time.time() - t0:.0f}s)", flush=True)
+        torch.save(model.state_dict(), ckpt / "last.pt")
+        if m["R@10"] > best["R@10"]:
+            best = {"epoch": ep, **m}
+            torch.save(model.state_dict(), ckpt / "best.pt")
+            np.save(out / "ce_holdout.npy", ce)
+        with open(out / "history.json", "w", encoding="utf-8") as f:
+            json.dump({"config": vars(a), "history": history, "best": best}, f, ensure_ascii=False, indent=2)
+
+    # ---------- 합치기 점수와 섞는 비율 (holdout 2-fold) ----------
+    ce = np.load(out / "ce_holdout.npy")
+    res = cv_lambda(F["top_idx"], F["top_scores"], ce, g_hold)
+    run = rerank_run(F["top_idx"], F["top_scores"], ce, res["lam"], g_hold)
+    final = {"lam": res["lam"], "cv_R@10": round(res["cv_R@10"], 4), "picks": res["picks"], "table": res["table"],
+             **recall_table(run["gold_rank"])}
+    if not a.debug_n_eval:
+        final["vs_" + CAND_EXP] = paired_bootstrap(run["gold_rank"], F["gold_rank"])
+        save_run(a.exp_id, "holdout", F["qids"], run, extra={"lam": res["lam"], "cv_R@10": final["cv_R@10"]})
+        analyze(a.exp_id, base_id=CAND_EXP, split="holdout")
+    with open(out / "history.json", "w", encoding="utf-8") as f:
+        json.dump({"config": vars(a), "history": history, "best": best, "final": final}, f, ensure_ascii=False, indent=2)
+    print(f"best epoch {best['epoch']} | reranker만 R@10 {best['R@10']:.4f} | 섞기 lam={res['lam']} "
+          f"R@10 {final['R@10']:.4f} (cv {final['cv_R@10']:.4f})", flush=True)
+    if "vs_" + CAND_EXP in final:
+        pb = final["vs_" + CAND_EXP]
+        print(f"  vs {CAND_EXP}: diff {pb['diff']*100:+.2f}%p, 95% CI [{pb['ci_lo']*100:+.2f}, {pb['ci_hi']*100:+.2f}]")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,67 @@
+"""Cross-encoder reranker: [CLS] 리뷰 [SEP] 상품 [SEP]를 한 번에 읽고 관련도 점수 하나를 낸다.
+
+강의 Search 3: bi-encoder는 리뷰와 상품을 따로 벡터로 만들지만, cross-encoder는 둘을 함께 읽어
+단어끼리 직접 비교(attention)할 수 있다. 느려서 전체 catalog에는 못 쓰고 후보 K개에만 쓴다.
+"""
+import numpy as np
+import torch
+from torch import nn
+
+
+class CrossEncoder(nn.Module):
+    def __init__(self, model_name: str, init_biencoder: str = "", grad_ckpt: bool = False, dropout: float = 0.1):
+        super().__init__()
+        from transformers import AutoModel
+        self.enc = AutoModel.from_pretrained(model_name)
+        if init_biencoder:   # bi-encoder(E13b 등)에서 학습된 인코더 가중치로 시작
+            sd = torch.load(init_biencoder, map_location="cpu")
+            sd = {k[len("enc."):]: v for k, v in sd.items() if k.startswith("enc.")}
+            missing, unexpected = self.enc.load_state_dict(sd, strict=False)
+            print(f"init encoder from {init_biencoder} (missing {len(missing)}, unexpected {len(unexpected)})", flush=True)
+        if grad_ckpt:
+            self.enc.gradient_checkpointing_enable()
+        self.drop = nn.Dropout(dropout)
+        self.head = nn.Linear(self.enc.config.hidden_size, 1)
+
+    def forward(self, input_ids, attention_mask, token_type_ids=None):
+        h = self.enc(input_ids=input_ids, attention_mask=attention_mask,
+                     token_type_ids=token_type_ids).last_hidden_state[:, 0]
+        return self.head(self.drop(h)).squeeze(-1).float()
+
+
+def cut_words(text: str, n: int) -> str:
+    """상품 설명은 앞쪽(title, 브랜드)에 핵심이 있으므로 앞 n단어만 쓴다 (E13c 결과)."""
+    return " ".join(text.split()[:n])
+
+
+def tokenize_pairs(tok, queries, docs, max_len: int, d_words: int, device):
+    """리뷰를 첫 문장, 상품을 둘째 문장으로. 길면 긴 쪽(대개 리뷰)부터 잘린다."""
+    t = tok(queries, [cut_words(d, d_words) for d in docs], max_length=max_len,
+            truncation="longest_first", padding=True, return_tensors="pt")
+    return {k: v.to(device) for k, v in t.items()}
+
+
+@torch.no_grad()
+def score_candidates(model, tok, q_texts, cand_rows, d_texts, K: int, max_len: int, d_words: int,
+                     bs: int, device: str, amp=None, log_every: int = 200):
+    """query i의 후보 cand_rows[i, :K]마다 점수를 매겨 (n, K) 배열로 돌려준다."""
+    import time
+    model.eval()
+    n = len(q_texts)
+    out = np.zeros((n, K), dtype=np.float32)
+    pairs = [(i, j) for i in range(n) for j in range(K)]
+    t0 = time.time()
+    for s in range(0, len(pairs), bs):
+        chunk = pairs[s:s + bs]
+        enc = tokenize_pairs(tok, [q_texts[i] for i, _ in chunk],
+                             [d_texts[cand_rows[i, j]] for i, j in chunk], max_len, d_words, device)
+        with torch.autocast(device_type="cuda", dtype=amp, enabled=amp is not None and device == "cuda"):
+            sc = model(**enc)
+        for (i, j), v in zip(chunk, sc.float().cpu().numpy()):
+            out[i, j] = v
+        step = s // bs + 1
+        if log_every and step % log_every == 0:
+            done = s + len(chunk)
+            print(f"    scored {done:,}/{len(pairs):,} pairs ({time.time() - t0:.0f}s, "
+                  f"eta {(time.time() - t0) / done * (len(pairs) - done):.0f}s)", flush=True)
+    return out
