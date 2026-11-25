@@ -1,0 +1,311 @@
+{
+  "exp_id": "E31_ce_review",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.388,
+    "R@10": 0.7253,
+    "R@50": 0.9008,
+    "R@100": 0.9484,
+    "R@200": 0.9759,
+    "MRR": 0.5006,
+    "rank_p50": 2.0,
+    "rank_p90": 48.0,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 1447,
+      "share": 0.7253
+    },
+    "near miss (11~50위)": {
+      "n": 350,
+      "share": 0.1754
+    },
+    "mid miss (51~200위)": {
+      "n": 150,
+      "share": 0.0752
+    },
+    "far miss (200위 밖)": {
+      "n": 48,
+      "share": 0.0241
+    }
+  },
+  "paired": {
+    "base": "E14_fusion",
+    "win": 70,
+    "loss": 34,
+    "net": 36
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.612,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.643,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 1.0,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.544,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.8,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.802,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.5,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.75,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.5,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.875,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.592,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.855,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.659,
+        "n": 499
+      },
+      "Q2": {
+        "R@10": 0.707,
+        "n": 499
+      },
+      "Q3": {
+        "R@10": 0.757,
+        "n": 498
+      },
+      "Q4 김": {
+        "R@10": 0.778,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.683,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.917,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.715,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.757,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.725,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.734,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.749,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.691,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 548,
+    "top1 같은 store 비율": 0.024,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.187,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.562,
+    "실패 query의 리뷰-정답 overlap 평균": 0.136,
+    "성공 query의 리뷰-정답 overlap 평균": 0.144
+  },
+  "tags": {
+    "변형 상품": 0,
+    "경쟁 상품 우세": 150,
+    "메타데이터 부족": 27,
+    "lexical 신호 약함": 90,
+    "단서 희석": 124,
+    "기타": 157
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR02091",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I08809",
+      "gold_title": "3D Decorative Refrigerator Magnets,Fun and Cute Fridge Magnets with Anime Stickers for Decoration,Class Teachi",
+      "gold_store": "Belleschos",
+      "top1_id": "I08809",
+      "top1_title": "3D Decorative Refrigerator Magnets,Fun and Cute Fridge Magnets with Anime Stickers for Decoration,Class Teachi",
+      "top1_store": "Belleschos",
+      "ov_gold": 0.124,
+      "ov_top1": 0.124
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15754",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I01099",
+      "gold_title": "TOPDesign Bride to Be Tote Bag, Canvas Bride Shoulder Bag with Zipper, Bachelorette Engagament Bridal Shower W",
+      "gold_store": "TOPDesign",
+      "top1_id": "I01099",
+      "top1_title": "TOPDesign Bride to Be Tote Bag, Canvas Bride Shoulder Bag with Zipper, Bachelorette Engagament Bridal Shower W",
+      "top1_store": "TOPDesign",
+      "ov_gold": 0.1,
+      "ov_top1": 0.1
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08155",
+      "rank": 29,
+      "tag": "단서 희석",
+      "gold_id": "I23045",
+      "gold_title": "Garlic Press Stainless Steel, Garlic Mincer Chopper & Peeler Set - Professional Detachable Garlic Crusher and ",
+      "gold_store": "SRUDOKIN",
+      "top1_id": "I09134",
+      "top1_title": "Ikea Koncis Garlic Press, Stainless Steel",
+      "top1_store": "IKEA",
+      "ov_gold": 0.184,
+      "ov_top1": 0.078
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08139",
+      "rank": 28,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I48473",
+      "gold_title": "48 Pieces Nordic Style Fridge Magnets Office Kitchen Whiteboard Refrigerator Magnets 3D Round Magnets Decor fo",
+      "gold_store": "Outus",
+      "top1_id": "I31091",
+      "top1_title": "DARUITE Fridge Magnet, 50pcs Refrigerator Magnets, Small Magnets for Whiteboard, Cute Decorative Magnets, Roun",
+      "top1_store": "DARUITE",
+      "ov_gold": 0.137,
+      "ov_top1": 0.255
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR13648",
+      "rank": 1000000,
+      "tag": "단서 희석",
+      "gold_id": "I47080",
+      "gold_title": "BELLEZE Mid-Century Modern Desk Chair, Contemporary Office Bentwood Style Wingback Seating, Minimalist Adjusta",
+      "gold_store": "BELLEZE",
+      "top1_id": "I46481",
+      "top1_title": "OFM ESS Collection Upholstered Armless Swivel Task Chair, 22.75in. D x 24.50in. W x 34in. - 39in. H, Black",
+      "top1_store": "HON",
+      "ov_gold": 0.103,
+      "ov_top1": 0.08
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR02317",
+      "rank": 1000000,
+      "tag": "단서 희석",
+      "gold_id": "I34605",
+      "gold_title": "Park Designs Sturbridge Patch Lined Triple Point Valance - Wine",
+      "gold_store": "Park Designs",
+      "top1_id": "I43191",
+      "top1_title": "CVHOMEDECO. Country Rustic Antique Vintage Gifts Metal Barn Star Wall/Door Decor, 8-Inch, Set of 3. (Burgundy)",
+      "top1_store": "CVHOMEDECO.",
+      "ov_gold": 0.143,
+      "ov_top1": 0.143
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR02818",
+      "rank": 6,
+      "tag": null,
+      "gold_id": "I16781",
+      "gold_title": "Arrange A Space Arrrange a Space RCMSY Best 40\" Single Shelf/Hang Rod Kit Maple Closet System",
+      "gold_store": "Arrange A Space",
+      "top1_id": "I43327",
+      "top1_title": "Heavy Duty Closet Shelf and Rod Brackets (White, 3 pack)",
+      "top1_store": "Homydom",
+      "ov_gold": 0.161,
+      "ov_top1": 0.129
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR12519",
+      "rank": 6,
+      "tag": null,
+      "gold_id": "I32299",
+      "gold_title": "Deiss PRO Citrus Zester & Cheese Grater — Parmesan Cheese Lemon, Ginger, Garlic, Nutmeg, Chocolate, Vegetables",
+      "gold_store": "Deiss",
+      "top1_id": "I14437",
+      "top1_title": "Citrus Lemon Zester, Cheese Grater Stainless Steel for Parmesan, Chocolate, Fruits, Ginger, Garlic, Veggies, F",
+      "top1_store": "Attalums",
+      "ov_gold": 0.225,
+      "ov_top1": 0.233
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR13773",
+      "rank": 13,
+      "tag": "lexical 신호 약함",
+      "gold_id": "I16733",
+      "gold_title": "Round Cake Mold/Pastry Ring, S/S, Heavy Gauge. (4\" x 1.75\")",
+      "gold_store": "Sunrise Kitchen Supply",
+      "top1_id": "I07701",
+      "top1_title": "Fat Daddio's Round Cake & Pastry Ring Stainless Steel, 2.75 x 3 Inch, Silver",
+      "top1_store": "Fat Daddio's",
+      "ov_gold": 0.076,
+      "ov_top1": 0.085
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR15168",
+      "rank": 13,
+      "tag": "기타",
+      "gold_id": "I45894",
+      "gold_title": "Gorgeous Home LinenVarious of Colors & Sizes 1 PC #92, Solid Insulated Foam Backing Lined Blackout Hotel Quali",
+      "gold_store": "Gorgeous Home LINEN",
+      "top1_id": "I34531",
+      "top1_title": "WUBODTI Christmas Red Lace Valance Kitchen Curtains Winter Decoration Sheer Maple Leaf Window Valances for Bed",
+      "top1_store": "WUBODTI",
+      "ov_gold": 0.2,
+      "ov_top1": 0.2
+    }
+  ]
+}
