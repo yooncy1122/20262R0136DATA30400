@@ -65,3 +65,42 @@ def score_candidates(model, tok, q_texts, cand_rows, d_texts, K: int, max_len: i
             print(f"    scored {done:,}/{len(pairs):,} pairs ({time.time() - t0:.0f}s, "
                   f"eta {(time.time() - t0) / done * (len(pairs) - done):.0f}s)", flush=True)
     return out
+
+
+@torch.no_grad()
+def score_candidates_per_review(model, tok, reviews, cand_rows, d_texts, K: int, max_len: int, d_words: int,
+                                bs: int, device: str, amp=None, log_every: int = 500):
+    """리뷰별 점수: query i의 후보 j와 리뷰 r마다 [리뷰 r + 상품 j]를 점수 매겨 (n, K, R) 배열로 돌려준다.
+
+    reviews: query마다 리뷰 텍스트 R개(=5)의 리스트. 모든 쌍을 미리 만들지 않고 bs개씩 흘려보낸다.
+    """
+    import time
+    model.eval()
+    n, R = len(reviews), len(reviews[0])
+    out = np.zeros((n, K, R), dtype=np.float32)
+    buf, done, step, t0 = [], 0, 0, time.time()
+    total = n * K * R
+
+    def flush():
+        nonlocal buf, done, step
+        if not buf:
+            return
+        enc = tokenize_pairs(tok, [b[3] for b in buf], [b[4] for b in buf], max_len, d_words, device)
+        with torch.autocast(device_type="cuda", dtype=amp, enabled=amp is not None and device == "cuda"):
+            sc = model(**enc).float().cpu().numpy()
+        for (i, j, r, _, _), v in zip(buf, sc):
+            out[i, j, r] = v
+        done += len(buf); step += 1; buf = []
+        if log_every and step % log_every == 0:
+            print(f"    scored {done:,}/{total:,} pairs ({time.time() - t0:.0f}s, "
+                  f"eta {(time.time() - t0) / done * (total - done):.0f}s)", flush=True)
+
+    for i in range(n):
+        for j in range(K):
+            d = d_texts[cand_rows[i, j]]
+            for r in range(R):
+                buf.append((i, j, r, reviews[i][r], d))
+            if len(buf) >= bs:
+                flush()
+    flush()
+    return out

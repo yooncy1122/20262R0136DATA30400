@@ -10,6 +10,10 @@
   python scripts/e30_rerank.py --exp_id E30b_ce_bert --model bert-base-uncased
   python scripts/e30_rerank.py --exp_id E30a_ce_e13b --predict_test            # 저장된 best로 test 예측 + 제출 파일
   점검용: --debug_n_train 64 --debug_n_eval 32 --epochs 1
+
+E31 (리뷰별): --per_review. 리뷰 5개를 하나씩 [리뷰 + 상품]으로 점수 매겨 평균한다 (잘림 없음).
+  학습 때는 리뷰 5개 중 --train_reviews개를 무작위로 골라 평균 (시간 절약 + 증강), 평가·예측은 5개 모두 사용.
+  --init_crossencoder <ckpt>/E30a_ce_e13b/best.pt 로 E30a에서 이어서 학습할 수 있다 (E30c도 같은 방식).
 """
 import argparse
 import json
@@ -27,7 +31,7 @@ from transformers import AutoTokenizer, get_linear_schedule_with_warmup
 
 from src.analyze import analyze
 from src.config import EXP_DIR, PROJECT_DIR, SEED, set_seed
-from src.crossencoder import CrossEncoder, score_candidates, tokenize_pairs
+from src.crossencoder import CrossEncoder, score_candidates, score_candidates_per_review, tokenize_pairs
 from src.data import load_all, load_splits
 from src.dense import doc_texts, norm_space
 from src.evaluate import load_run, recall_table, save_run
@@ -43,6 +47,9 @@ def args():
     ap.add_argument("--exp_id", required=True)
     ap.add_argument("--model", default="facebook/contriever-msmarco", help="인코더 구조/토크나이저")
     ap.add_argument("--init_biencoder", default="", help="이 bi-encoder checkpoint의 인코더 가중치로 시작")
+    ap.add_argument("--init_crossencoder", default="", help="이 cross-encoder checkpoint(E30a 등) 전체에서 이어서 학습")
+    ap.add_argument("--per_review", action="store_true", help="E31: 리뷰별로 점수를 매겨 평균")
+    ap.add_argument("--train_reviews", type=int, default=3, help="per_review 학습 때 query마다 쓰는 리뷰 수")
     ap.add_argument("--neg_files", default="dense_E13a_qlen512,bm25_e06")
     ap.add_argument("--hn_hi", type=int, default=30)
     ap.add_argument("--n_neg", type=int, default=7, help="query마다 오답 수 (묶음 크기 = 1 + n_neg)")
@@ -50,7 +57,7 @@ def args():
     ap.add_argument("--epochs", type=int, default=2)
     ap.add_argument("--lr", type=float, default=2e-5)
     ap.add_argument("--warmup", type=float, default=0.1)
-    ap.add_argument("--max_len", type=int, default=512)
+    ap.add_argument("--max_len", type=int, default=0, help="0이면 기본값: 묶음 512, 리뷰별 320")
     ap.add_argument("--d_words", type=int, default=120, help="상품 설명 앞 몇 단어를 쓸지")
     ap.add_argument("--K", type=int, default=50, help="다시 정렬할 후보 수")
     ap.add_argument("--eval_bs", type=int, default=128)
@@ -63,9 +70,15 @@ def args():
     a = ap.parse_args()
     if a.predict_test:   # 학습 때 설정을 그대로 사용
         cfg = json.load(open(EXP_DIR / a.exp_id / "history.json"))["config"]
-        for k in ["model", "max_len", "d_words", "K"]:
-            setattr(a, k, cfg[k])
+        for k in ["model", "max_len", "d_words", "K", "per_review"]:
+            setattr(a, k, cfg.get(k, False if k == "per_review" else getattr(a, k)))
+    if not a.max_len:
+        a.max_len = 320 if a.per_review else 512
     return a
+
+
+def review_list(inst):
+    return [norm_space(r["text"]) for r in inst["reviews"]]
 
 
 def query_text(inst, rng=None):
@@ -101,10 +114,17 @@ def main():
         F = {k: (v[: a.debug_n_eval] if len(v) == len(hold) else v) for k, v in F.items()}
         hold, g_hold = hold[: a.debug_n_eval], g_hold[: a.debug_n_eval]
     q_hold = [query_text(t) for t in hold]
+    r_hold = [review_list(t) for t in hold]
     print(f"candidates: {CAND_EXP} top-{a.K} | ceiling R@{a.K} {float((F['gold_rank'] <= a.K).mean()):.4f}", flush=True)
 
     def eval_holdout(model):
-        ce = score_candidates(model, tok, q_hold, F["top_idx"], D, a.K, a.max_len, a.d_words, a.eval_bs, device, amp)
+        if a.per_review:
+            per = score_candidates_per_review(model, tok, r_hold, F["top_idx"], D, a.K, a.max_len, a.d_words,
+                                              a.eval_bs, device, amp)
+            np.save(out / "ce_holdout_reviews_last.npy", per.astype(np.float16))
+            ce = per.mean(axis=2)
+        else:
+            ce = score_candidates(model, tok, q_hold, F["top_idx"], D, a.K, a.max_len, a.d_words, a.eval_bs, device, amp)
         pure = rerank_run(F["top_idx"], F["top_scores"], ce, 0.0, g_hold)
         return ce, recall_table(pure["gold_rank"])
 
@@ -117,8 +137,14 @@ def main():
         q_test = [query_text(t) for t in test]
         assert [str(q) for q in Ft["qids"]] == [t["query_id"] for t in test]
         t0 = time.time()
-        ce_t = score_candidates(model, tok, q_test, Ft["top_idx"], D, a.K, a.max_len, a.d_words, a.eval_bs,
-                                device, amp, log_every=1000)
+        if a.per_review:
+            per_t = score_candidates_per_review(model, tok, [review_list(t) for t in test], Ft["top_idx"], D, a.K,
+                                                a.max_len, a.d_words, a.eval_bs, device, amp, log_every=2000)
+            np.save(out / "ce_test_reviews.npy", per_t.astype(np.float16))
+            ce_t = per_t.mean(axis=2)
+        else:
+            ce_t = score_candidates(model, tok, q_test, Ft["top_idx"], D, a.K, a.max_len, a.d_words, a.eval_bs,
+                                    device, amp, log_every=1000)
         print(f"test scored in {time.time() - t0:.0f}s", flush=True)
         np.save(out / "ce_test.npy", ce_t)
         run_t = rerank_run(Ft["top_idx"], Ft["top_scores"], ce_t, lam)
@@ -137,6 +163,11 @@ def main():
     print(f"train queries {len(tr):,} | negatives from {a.neg_files} (top-{a.hn_hi}) | group 1+{a.n_neg}", flush=True)
 
     model = CrossEncoder(a.model, a.init_biencoder, grad_ckpt=not a.no_grad_ckpt).to(device)
+    if a.init_crossencoder:
+        model.load_state_dict(torch.load(a.init_crossencoder, map_location=device))
+        print(f"init from cross-encoder {a.init_crossencoder}", flush=True)
+    R_TR = a.train_reviews if a.per_review else 1
+    print(f"input: {'리뷰별 (학습 ' + str(R_TR) + '개, 평가 5개 평균)' if a.per_review else '리뷰 5개 묶음'} | max_len {a.max_len}", flush=True)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.01)
     steps = len(tr) // a.q_per_step
     sched = get_linear_schedule_with_warmup(opt, int(steps * a.epochs * a.warmup), steps * a.epochs)
@@ -151,13 +182,18 @@ def main():
             idx = perm[s * a.q_per_step:(s + 1) * a.q_per_step]
             qs, ds = [], []
             for i in idx:
-                q = query_text(tr[i], rng)
                 negs = rng.choice(pool[i], a.n_neg, replace=False)
+                if a.per_review:          # 리뷰 R_TR개를 골라 후보마다 [리뷰 + 상품] R_TR쌍
+                    revs = review_list(tr[i])
+                    chosen = [revs[k] for k in rng.choice(len(revs), R_TR, replace=False)]
+                else:
+                    chosen = [query_text(tr[i], rng)]
                 for r in [gold_tr[i], *negs]:     # 묶음의 0번이 정답
-                    qs.append(q); ds.append(D[r])
+                    for q in chosen:
+                        qs.append(q); ds.append(D[r])
             enc = tokenize_pairs(tok, qs, ds, a.max_len, a.d_words, device)
             with torch.autocast(device_type="cuda", dtype=amp, enabled=amp is not None):
-                logits = model(**enc).view(len(idx), G)
+                logits = model(**enc).view(len(idx), G, R_TR).mean(dim=2)   # 리뷰 점수 평균 = 후보 점수
             loss = torch.nn.functional.cross_entropy(logits, torch.zeros(len(idx), dtype=torch.long, device=device))
             opt.zero_grad(set_to_none=True)
             loss.backward()
@@ -174,6 +210,8 @@ def main():
             best = {"epoch": ep, **m}
             torch.save(model.state_dict(), ckpt / "best.pt")
             np.save(out / "ce_holdout.npy", ce)
+            if a.per_review:
+                os.replace(out / "ce_holdout_reviews_last.npy", out / "ce_holdout_reviews.npy")
         with open(out / "history.json", "w", encoding="utf-8") as f:
             json.dump({"config": vars(a), "history": history, "best": best}, f, ensure_ascii=False, indent=2)
 
