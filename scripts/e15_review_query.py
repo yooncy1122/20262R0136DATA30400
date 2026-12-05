@@ -1,0 +1,122 @@
+"""E15 1단계 확인 실험: bi-encoder에 리뷰를 하나씩 넣어 후보 검색 (학습 없음).
+
+  holdout: python scripts/e15_review_query.py --split holdout
+           -> 변형(concat/mean/max/mix)마다 bi-encoder 3개 + BM25를 합쳐 비교, 최선 변형으로 E15_fusion 저장
+  test   : python scripts/e15_review_query.py --split test
+           -> holdout에서 고른 변형으로 test 후보(E15_fusion) 저장
+기존 체크포인트(E13b_hn_e13a, E13d_s7, E13d_s13)와 상품 벡터(catalog_emb.npy)를 그대로 쓴다.
+"""
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import torch
+from transformers import AutoTokenizer
+
+from src.biencoder import BiEncoder, encode
+from src.config import EXP_DIR
+from src.data import load_all, load_splits
+from src.dense import doc_texts, norm_space
+from src.evaluate import load_run, save_run
+from src.fusion import fuse
+from src.review_query import VARIANTS, r10, run_variant, select_variant
+from src.stats import paired_bootstrap
+
+MODELS = ["E13b_hn_e13a", "E13d_s7", "E13d_s13"]
+BM25 = "E06_k1_b_ext"
+OUT = "E15_fusion"
+
+
+def args():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--split", choices=["holdout", "test"], required=True)
+    ap.add_argument("--models", default=",".join(MODELS))
+    ap.add_argument("--variants", default=",".join(VARIANTS))
+    ap.add_argument("--r_len", type=int, default=512, help="리뷰 1개의 최대 토큰")
+    ap.add_argument("--bs", type=int, default=256)
+    ap.add_argument("--ckpt_dir", default=os.environ.get("CKPT_DIR", "checkpoints"))
+    return ap.parse_args()
+
+
+def main():
+    a = args()
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    amp = torch.bfloat16 if device == "cuda" and torch.cuda.is_bf16_supported() else None
+    catalog, train, test, _ = load_all()
+    id2row = {c["item_id"]: i for i, c in enumerate(catalog)}
+    out = EXP_DIR / OUT
+    out.mkdir(parents=True, exist_ok=True)
+
+    base = load_run(BM25, a.split)                      # query 순서는 BM25 run(=E14와 같은 순서)을 따른다
+    qids = [str(q) for q in base["qids"]]
+    by = {t["query_id"]: t for t in (train if a.split == "holdout" else test)}
+    insts = [by[q] for q in qids]
+    gold = np.array([id2row[t["item_id"]] for t in insts]) if a.split == "holdout" else None
+    if a.split == "test":
+        variants = [json.load(open(out / "summary.json"))["best"]]
+        print("test: holdout에서 고른 변형 =", variants[0], flush=True)
+    else:
+        variants = a.variants.split(",")
+
+    concat = [" ".join(norm_space(r["text"]) for r in t["reviews"]) for t in insts]
+    flat = [norm_space(r["text"]) for t in insts for r in t["reviews"]]
+    runs = {v: [] for v in variants}
+    for m in a.models.split(","):
+        t0 = time.time()
+        cfg = json.load(open(EXP_DIR / m / "history.json"))["config"]
+        tok = AutoTokenizer.from_pretrained(cfg["model"])
+        model = BiEncoder(cfg["model"]).to(device)
+        model.load_state_dict(torch.load(Path(a.ckpt_dir) / m / "best.pt", map_location=device))
+        emb = Path(a.ckpt_dir) / m / "catalog_emb.npy"
+        if emb.exists():
+            D = np.load(emb).astype(np.float32)
+        else:
+            D = encode(model, tok, doc_texts(catalog), cfg["d_len"], a.bs, device, amp)
+            emb.parent.mkdir(parents=True, exist_ok=True)
+            np.save(emb, D.astype(np.float16))
+        Qc = encode(model, tok, concat, cfg["q_len"], a.bs, device, amp)
+        Qr = encode(model, tok, flat, a.r_len, a.bs, device, amp).reshape(len(insts), 5, -1)
+        for v in variants:
+            r = run_variant(Qc, Qr, D, v, gold)
+            r["qids"] = base["qids"]
+            runs[v].append(r)
+        msg = " | ".join(f"{v} {r10(runs[v][-1]['gold_rank']):.4f}" for v in variants) if gold is not None else ""
+        print(f"{m}: {msg} ({time.time() - t0:.0f}s)", flush=True)
+        del model, D, Qc, Qr
+        torch.cuda.empty_cache()
+
+    if a.split == "holdout":
+        res, fused = select_variant(runs, [base], gold)
+        print("\n변형별 [bi-encoder 3개 + BM25] 합치기 holdout R@10:")
+        for t in res["table"]:
+            print(f"  {t['variant']:7s} R@10 {t['all']:.4f} (H1 {t['H1']:.4f}, H2 {t['H2']:.4f}) | R@50 {t['R@50']:.4f}"
+                  f" | 모델별 단독 {t['single_R@10']}")
+        best = res["best"]
+        f = fused[best]
+        e14 = load_run("E14_fusion", "holdout")
+        assert [str(q) for q in e14["qids"]] == qids
+        pb = paired_bootstrap(f["gold_rank"], e14["gold_rank"])
+        res["vs_E14_fusion"] = pb
+        res["vs_concat"] = paired_bootstrap(f["gold_rank"], fused["concat"]["gold_rank"]) if "concat" in fused else None
+        save_run(OUT, "holdout", qids, f, extra={"variant": best})
+        json.dump(res, open(out / "summary.json", "w"), ensure_ascii=False, indent=2)
+        print(f"\n=> 최선 변형 {best} (교차 평가 R@10 {res['cv_R@10']:.4f}, picks {res['picks']})")
+        print(f"   vs E14: diff {pb['diff']*100:+.2f}%p, 95% CI [{pb['ci_lo']*100:+.2f}, {pb['ci_hi']*100:+.2f}], "
+              f"win {pb['win']} / loss {pb['loss']}")
+    else:
+        v = variants[0]
+        allr = runs[v] + [base]
+        f = fuse(allr, [1.0] * len(allr), method="zscore")
+        save_run(OUT, "test", qids, f, extra={"variant": v})
+        print(f"test 후보 저장: experiments/{OUT}/run_test.npz", flush=True)
+
+
+if __name__ == "__main__":
+    main()
