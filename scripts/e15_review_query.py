@@ -5,6 +5,7 @@
   test   : python scripts/e15_review_query.py --split test
            -> holdout에서 고른 변형으로 test 후보(E15_fusion) 저장
 기존 체크포인트(E13b_hn_e13a, E13d_s7, E13d_s13)와 상품 벡터(catalog_emb.npy)를 그대로 쓴다.
+E16: --models E16_s42,E16_s7,E16_s13 --out E16_fusion --base E15_fusion (상품 벡터가 없으면 새로 계산해 저장)
 """
 import argparse
 import json
@@ -31,7 +32,6 @@ from src.stats import paired_bootstrap
 
 MODELS = ["E13b_hn_e13a", "E13d_s7", "E13d_s13"]
 BM25 = "E06_k1_b_ext"
-OUT = "E15_fusion"
 
 
 def args():
@@ -42,6 +42,8 @@ def args():
     ap.add_argument("--r_len", type=int, default=512, help="리뷰 1개의 최대 토큰")
     ap.add_argument("--bs", type=int, default=256)
     ap.add_argument("--ckpt_dir", default=os.environ.get("CKPT_DIR", "checkpoints"))
+    ap.add_argument("--out", default="E15_fusion", help="저장할 실험 이름 (E16: E16_fusion)")
+    ap.add_argument("--base", default="E14_fusion", help="holdout에서 비교할 기존 1단계 (E16: E15_fusion)")
     return ap.parse_args()
 
 
@@ -51,6 +53,7 @@ def main():
     amp = torch.bfloat16 if device == "cuda" and torch.cuda.is_bf16_supported() else None
     catalog, train, test, _ = load_all()
     id2row = {c["item_id"]: i for i, c in enumerate(catalog)}
+    OUT = a.out
     out = EXP_DIR / OUT
     out.mkdir(parents=True, exist_ok=True)
 
@@ -100,15 +103,16 @@ def main():
                   f" | 모델별 단독 {t['single_R@10']}")
         best = res["best"]
         f = fused[best]
-        e14 = load_run("E14_fusion", "holdout")
-        assert [str(q) for q in e14["qids"]] == qids
-        pb = paired_bootstrap(f["gold_rank"], e14["gold_rank"])
-        res["vs_E14_fusion"] = pb
+        b = load_run(a.base, "holdout")
+        assert [str(q) for q in b["qids"]] == qids
+        pb = paired_bootstrap(f["gold_rank"], b["gold_rank"])
+        res["base"] = a.base
+        res["vs_" + a.base] = pb
         res["vs_concat"] = paired_bootstrap(f["gold_rank"], fused["concat"]["gold_rank"]) if "concat" in fused else None
         save_run(OUT, "holdout", qids, f, extra={"variant": best})
         json.dump(res, open(out / "summary.json", "w"), ensure_ascii=False, indent=2)
         print(f"\n=> 최선 변형 {best} (교차 평가 R@10 {res['cv_R@10']:.4f}, picks {res['picks']})")
-        print(f"   vs E14: diff {pb['diff']*100:+.2f}%p, 95% CI [{pb['ci_lo']*100:+.2f}, {pb['ci_hi']*100:+.2f}], "
+        print(f"   vs {a.base}: diff {pb['diff']*100:+.2f}%p, 95% CI [{pb['ci_lo']*100:+.2f}, {pb['ci_hi']*100:+.2f}], "
               f"win {pb['win']} / loss {pb['loss']}")
     else:
         v = variants[0]

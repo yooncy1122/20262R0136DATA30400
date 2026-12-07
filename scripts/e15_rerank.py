@@ -29,15 +29,17 @@ from src.review_query import merge_ce
 from src.stats import paired_bootstrap
 from src.submission import submission_path, validate_submission, write_submission
 
-EXP = "E15_rerank"
 
 
 def args():
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", choices=["holdout", "test"], required=True)
     ap.add_argument("--cand", default="E15_fusion")
-    ap.add_argument("--old_cand", default="E14_fusion")
-    ap.add_argument("--rr", default="E31_ce_review")
+    ap.add_argument("--reuse", default="E14_fusion:E31_ce_review",
+                    help="이미 채점한 점수 출처 '후보 실험:점수 폴더' 목록 (쉼표 구분). 점수 폴더의 ce_{split}.npy는 그 후보 상위 K개 순서")
+    ap.add_argument("--rr", default="E31_ce_review", help="reranker 체크포인트와 설정")
+    ap.add_argument("--exp", default="E15_rerank", help="저장할 실험 이름 (E16: E16_rerank)")
+    ap.add_argument("--base", default="", help="holdout 비교 대상 (기본: --rr). E16: E15_rerank")
     ap.add_argument("--bs", type=int, default=128)
     ap.add_argument("--ckpt_dir", default=os.environ.get("CKPT_DIR", "checkpoints"))
     return ap.parse_args()
@@ -69,19 +71,27 @@ def main():
     cat_ids = [c["item_id"] for c in catalog]
     id2row = {c: i for i, c in enumerate(cat_ids)}
     D = doc_texts(catalog)
+    EXP, base = a.exp, a.base or a.rr
     out = EXP_DIR / EXP
     out.mkdir(parents=True, exist_ok=True)
     cfg = json.load(open(EXP_DIR / a.rr / "history.json"))["config"]
     K = cfg["K"]
 
-    Fn, Fo = load_run(a.cand, a.split), load_run(a.old_cand, a.split)
-    assert (Fn["qids"] == Fo["qids"]).all()
+    Fn = load_run(a.cand, a.split)
     qids = [str(q) for q in Fn["qids"]]
     by = {t["query_id"]: t for t in (train if a.split == "holdout" else test)}
     insts = [by[q] for q in qids]
-    ce_old = np.load(EXP_DIR / a.rr / f"ce_{a.split}.npy").astype(np.float32)
-    assert ce_old.shape == (len(qids), K), ce_old.shape
-    ce, missing = merge_ce(Fo["top_idx"][:, :K], ce_old, Fn["top_idx"][:, :K])
+    ce = np.full((len(qids), K), np.nan, dtype=np.float32)
+    for src in a.reuse.split(","):
+        cand_exp, ce_dir = src.split(":")
+        Fo = load_run(cand_exp, a.split)
+        assert (Fo["qids"] == Fn["qids"]).all(), cand_exp
+        ce_old = np.load(EXP_DIR / ce_dir / f"ce_{a.split}.npy").astype(np.float32)
+        assert ce_old.shape == (len(qids), K), (ce_dir, ce_old.shape)
+        c, _ = merge_ce(Fo["top_idx"][:, :K], ce_old, Fn["top_idx"][:, :K])
+        fill = np.isnan(ce) & np.isfinite(c)
+        ce[fill] = c[fill]
+    missing = [tuple(x) for x in np.argwhere(np.isnan(ce)).tolist()]
     print(f"{a.split}: 새 후보 상위 {K}개 중 E31 점수 재사용 {np.isfinite(ce).mean():.1%}, "
           f"새로 채점 {len(missing):,}칸 (x 리뷰 5 = {len(missing) * 5:,}쌍)", flush=True)
 
@@ -104,15 +114,15 @@ def main():
         g = np.array([id2row[t["item_id"]] for t in insts])
         res = cv_lambda(Fn["top_idx"], Fn["top_scores"], ce, g)
         run = rerank_run(Fn["top_idx"], Fn["top_scores"], ce, res["lam"], g)
-        e31 = load_run(a.rr, "holdout")
+        e31 = load_run(base, "holdout")
         assert [str(q) for q in e31["qids"]] == qids
         pb = paired_bootstrap(run["gold_rank"], e31["gold_rank"])
         final = {"lam": res["lam"], "cv_R@10": round(res["cv_R@10"], 4), "picks": res["picks"],
-                 "table": res["table"], **recall_table(run["gold_rank"]), "vs_" + a.rr: pb}
+                 "table": res["table"], **recall_table(run["gold_rank"]), "base": base, "vs_" + base: pb}
         save_run(EXP, "holdout", qids, run, extra={"lam": res["lam"], "cv_R@10": final["cv_R@10"]})
         json.dump(final, open(out / "final.json", "w"), ensure_ascii=False, indent=2)
-        print(f"lam={res['lam']} | R@10 {final['R@10']:.4f} (cv {final['cv_R@10']:.4f}) | E31 {float((e31['gold_rank'] <= 10).mean()):.4f}")
-        print(f"  vs E31: diff {pb['diff']*100:+.2f}%p, 95% CI [{pb['ci_lo']*100:+.2f}, {pb['ci_hi']*100:+.2f}], "
+        print(f"lam={res['lam']} | R@10 {final['R@10']:.4f} (cv {final['cv_R@10']:.4f}) | {base} {float((e31['gold_rank'] <= 10).mean()):.4f}")
+        print(f"  vs {base}: diff {pb['diff']*100:+.2f}%p, 95% CI [{pb['ci_lo']*100:+.2f}, {pb['ci_hi']*100:+.2f}], "
               f"win {pb['win']} / loss {pb['loss']}")
     else:
         lam = json.load(open(out / "final.json"))["lam"]

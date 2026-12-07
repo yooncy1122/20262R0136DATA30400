@@ -47,6 +47,8 @@ def args():
     ap.add_argument("--q_len", type=int, default=256)
     ap.add_argument("--d_len", type=int, default=256)
     ap.add_argument("--no_shuffle_reviews", action="store_true")
+    ap.add_argument("--review_drop", type=float, default=0.0,
+                    help="E16: 학습 query마다 이 확률로 리뷰 5개 대신 무작위 1~4개만 사용")
     ap.add_argument("--grad_ckpt", action="store_true", help="큰 배치용 gradient checkpointing")
     ap.add_argument("--eval_bs", type=int, default=256)
     ap.add_argument("--ckpt_dir", default=os.environ.get("CKPT_DIR", str(PROJECT_DIR / "checkpoints")))
@@ -73,10 +75,18 @@ def args():
     return a
 
 
-def query_text(inst, rng=None):
+def query_text(inst, rng=None, drop=0.0):
+    """학습 때(rng 있음)는 리뷰 순서를 섞는다. drop > 0이면 그 확률로 리뷰 1~4개만 남긴다 (E16).
+
+    E16 배경: E15에서 리뷰 1개짜리 입력을 학습한 적이 없는 모델에 리뷰를 하나씩 넣었더니
+    리뷰별 점수가 약했다. 학습 때 리뷰 일부만 보여 주면 적은 리뷰로도 판단하는 법을 배운다.
+    drop=0이면 rng 사용 순서가 이전과 같아 E13b 등 기존 실험이 그대로 재현된다.
+    """
     revs = [norm_space(r["text"]) for r in inst["reviews"]]
     if rng is not None:
         revs = [revs[i] for i in rng.permutation(len(revs))]
+        if drop > 0 and rng.random() < drop:
+            revs = revs[:int(rng.integers(1, len(revs)))]
     return " ".join(revs)
 
 
@@ -158,7 +168,7 @@ def main():
             t0, losses = time.time(), []
             for s in range(steps_per_epoch):
                 idx = perm[s * a.batch_size:(s + 1) * a.batch_size]
-                qs = [query_text(tr[i], None if a.no_shuffle_reviews else rng) for i in idx]
+                qs = [query_text(tr[i], None if a.no_shuffle_reviews else rng, a.review_drop) for i in idx]
                 ds = [doc_of[i] for i in idx]
                 if neg_of is not None:   # 정답들 뒤에 hard negative를 붙인다 (모든 query에게 오답)
                     for i in idx:

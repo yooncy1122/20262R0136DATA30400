@@ -16,7 +16,7 @@ from .dense import search
 from .fusion import fuse
 from .rerank_utils import holdout_halves
 
-VARIANTS = ["concat", "mean", "max", "mix0.5", "mix1", "mix2"]
+VARIANTS = ["concat", "mean", "max", "mix0.5", "mix1", "mix2", "mix4"]
 
 
 def variant_query(Qc, Qr, v):
