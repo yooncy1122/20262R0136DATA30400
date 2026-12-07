@@ -1,0 +1,311 @@
+{
+  "exp_id": "E16_s13",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.3343,
+    "R@10": 0.6722,
+    "R@50": 0.8892,
+    "R@100": 0.9398,
+    "R@200": 0.9805,
+    "MRR": 0.4501,
+    "rank_p50": 3.0,
+    "rank_p90": 57.0,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 1341,
+      "share": 0.6722
+    },
+    "near miss (11~50위)": {
+      "n": 433,
+      "share": 0.217
+    },
+    "mid miss (51~200위)": {
+      "n": 182,
+      "share": 0.0912
+    },
+    "far miss (200위 밖)": {
+      "n": 39,
+      "share": 0.0195
+    }
+  },
+  "paired": {
+    "base": "E06_k1_b_ext",
+    "win": 434,
+    "loss": 133,
+    "net": 301
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.537,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.536,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 1.0,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.493,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.667,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.762,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.5,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.697,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.25,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.625,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.612,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.818,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.635,
+        "n": 499
+      },
+      "Q2": {
+        "R@10": 0.655,
+        "n": 499
+      },
+      "Q3": {
+        "R@10": 0.709,
+        "n": 498
+      },
+      "Q4 김": {
+        "R@10": 0.689,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.633,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.85,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.669,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.683,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.672,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.671,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.701,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.63,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 654,
+    "top1 같은 store 비율": 0.032,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.18,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.491,
+    "실패 query의 리뷰-정답 overlap 평균": 0.137,
+    "성공 query의 리뷰-정답 overlap 평균": 0.144
+  },
+  "tags": {
+    "변형 상품": 1,
+    "경쟁 상품 우세": 147,
+    "메타데이터 부족": 35,
+    "lexical 신호 약함": 101,
+    "단서 희석": 147,
+    "기타": 223
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR01956",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I35369",
+      "gold_title": "Burr Coffee Grinder Espresso Coffee Grinder with Portafilter Holder Conical Burr Grinder with 31 Grinde Settin",
+      "gold_store": "BEGUKO",
+      "top1_id": "I35369",
+      "top1_title": "Burr Coffee Grinder Espresso Coffee Grinder with Portafilter Holder Conical Burr Grinder with 31 Grinde Settin",
+      "top1_store": "BEGUKO",
+      "ov_gold": 0.138,
+      "ov_top1": 0.138
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15754",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I01099",
+      "gold_title": "TOPDesign Bride to Be Tote Bag, Canvas Bride Shoulder Bag with Zipper, Bachelorette Engagament Bridal Shower W",
+      "gold_store": "TOPDesign",
+      "top1_id": "I01099",
+      "top1_title": "TOPDesign Bride to Be Tote Bag, Canvas Bride Shoulder Bag with Zipper, Bachelorette Engagament Bridal Shower W",
+      "top1_store": "TOPDesign",
+      "ov_gold": 0.1,
+      "ov_top1": 0.1
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08659",
+      "rank": 13,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I01685",
+      "gold_title": "Plastic Table cloth, Multi size Table Protector Pad - PVC Vinyl Top Protector for rectangle desk, wood table c",
+      "gold_store": "HKN Retails",
+      "top1_id": "I48465",
+      "top1_title": "NECAUX Custom Multisize 1.5mm Thick Frosted PVC Table Cover Protector - 20 x 20 Inch Waterproof Crystal Soft P",
+      "top1_store": "NECAUX",
+      "ov_gold": 0.153,
+      "ov_top1": 0.186
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08640",
+      "rank": 11,
+      "tag": "기타",
+      "gold_id": "I09901",
+      "gold_title": "Zak Designs Clarion 20oz Double Wall Straw Tumbler - keeps drinks cold and prevents condensation, Vermillion B",
+      "gold_store": "Zak Designs",
+      "top1_id": "I11670",
+      "top1_title": "Zak! Designs Insulated Travel Mug with Classic Batman Graphics, Spill-proof, BPA-free Plastic, 15 oz.",
+      "top1_store": "Zak Designs",
+      "ov_gold": 0.189,
+      "ov_top1": 0.17
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR12654",
+      "rank": 253,
+      "tag": "lexical 신호 약함",
+      "gold_id": "I20547",
+      "gold_title": "Kerr 7061000104 4 Oz Decorative Jelly Jars Case of 12 (Lid Color/Design May Vary)",
+      "gold_store": "Kerr",
+      "top1_id": "I25713",
+      "top1_title": "JAR REG MTH PT SPIRAL4PK",
+      "top1_store": "Jarden",
+      "ov_gold": 0.063,
+      "ov_top1": 0.032
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR02225",
+      "rank": 247,
+      "tag": "단서 희석",
+      "gold_id": "I10083",
+      "gold_title": "LIGHTINHOME Abstract Cat Shower Curtain 60Wx72H Inches Boho Mid Century Modern Leaves Botanical Paw Print Mini",
+      "gold_store": "LIGHTINHOME",
+      "top1_id": "I29980",
+      "top1_title": "Amazing Shower Curtains - 2020 World Map Shower Curtain 70x70 by Segmia",
+      "top1_store": "Amazing Shower Curtains",
+      "ov_gold": 0.091,
+      "ov_top1": 0.068
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR02268",
+      "rank": 4,
+      "tag": null,
+      "gold_id": "I34249",
+      "gold_title": "COTTON CRAFT - Wooden Decorative Serving Tray - Distressed silver finish - Size: 17 x 13 x 2.5 Inches - Intric",
+      "gold_store": "COTTON CRAFT",
+      "top1_id": "I20447",
+      "top1_title": "Deco 79 Teak Wood Handmade Live Edge Tray, 27\" x 6\" x 3\", Brown",
+      "top1_store": "Deco 79",
+      "ov_gold": 0.04,
+      "ov_top1": 0.089
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR10192",
+      "rank": 6,
+      "tag": null,
+      "gold_id": "I40449",
+      "gold_title": "Corelle Coordinates by Reston Lloyd Chutney Acrylic Juice Glasses, 8-Ounce, Set of 6",
+      "gold_store": "Reston Lloyd",
+      "top1_id": "I30721",
+      "top1_title": "Corelle Delano Chip & Break Resistant 16pc Dinner Set, Service for 4, Vitrelle glass",
+      "top1_store": "Corelle",
+      "ov_gold": 0.104,
+      "ov_top1": 0.125
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR13663",
+      "rank": 33,
+      "tag": "기타",
+      "gold_id": "I36007",
+      "gold_title": "shfhesive Adhesive Bathroom Shower Shelves(2 Pack), SUS304 Stainless Steel Rustproof Shower Caddy Shower Racks",
+      "gold_store": "shfhesive",
+      "top1_id": "I10964",
+      "top1_title": "DUNCHATY Corner Shower Caddy, 3 Pack Shower Organizer Corner Shelf Adhesive Shower Rack Stainless Steel Bathro",
+      "top1_store": "DUNCHATY",
+      "ov_gold": 0.182,
+      "ov_top1": 0.114
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14151",
+      "rank": 48,
+      "tag": "단서 희석",
+      "gold_id": "I42637",
+      "gold_title": "Great Grandma Tumbler 30oz, Best Great Grandma Mugs Coffee, Great Grandma Birthday Gifts For Great Grandma Fro",
+      "gold_store": "KEDRIAN",
+      "top1_id": "I39953",
+      "top1_title": "SassyCups Dog Mom Tumbler with Straw | Vacuum Insulated Stainless Steel Dog Themed Travel Mug | Cute Cup For D",
+      "top1_store": "SassyCups",
+      "ov_gold": 0.286,
+      "ov_top1": 0.169
+    }
+  ]
+}

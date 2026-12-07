@@ -1,0 +1,311 @@
+{
+  "exp_id": "E16_s42",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.3333,
+    "R@10": 0.6662,
+    "R@50": 0.8782,
+    "R@100": 0.9383,
+    "R@200": 0.9719,
+    "MRR": 0.4456,
+    "rank_p50": 4.0,
+    "rank_p90": 62.0,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 1329,
+      "share": 0.6662
+    },
+    "near miss (11~50위)": {
+      "n": 423,
+      "share": 0.212
+    },
+    "mid miss (51~200위)": {
+      "n": 187,
+      "share": 0.0937
+    },
+    "far miss (200위 밖)": {
+      "n": 56,
+      "share": 0.0281
+    }
+  },
+  "paired": {
+    "base": "E06_k1_b_ext",
+    "win": 425,
+    "loss": 136,
+    "net": 289
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.53,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.571,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 1.0,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.479,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.7,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.755,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.5,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.695,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.25,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.625,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.551,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.764,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.631,
+        "n": 499
+      },
+      "Q2": {
+        "R@10": 0.649,
+        "n": 499
+      },
+      "Q3": {
+        "R@10": 0.697,
+        "n": 498
+      },
+      "Q4 김": {
+        "R@10": 0.687,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.625,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.85,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.664,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.673,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.666,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.671,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.692,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.629,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 666,
+    "top1 같은 store 비율": 0.027,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.177,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.474,
+    "실패 query의 리뷰-정답 overlap 평균": 0.14,
+    "성공 query의 리뷰-정답 overlap 평균": 0.143
+  },
+  "tags": {
+    "변형 상품": 1,
+    "경쟁 상품 우세": 144,
+    "메타데이터 부족": 29,
+    "lexical 신호 약함": 108,
+    "단서 희석": 147,
+    "기타": 237
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR01966",
+      "rank": 5,
+      "tag": null,
+      "gold_id": "I05382",
+      "gold_title": "Dexas ice•ology Silicone Clear Ice Maker Tray for Crystal Clear Craft Cocktail Ice, 8 Count Cube Tray, 1.375 I",
+      "gold_store": "Dexas",
+      "top1_id": "I22467",
+      "top1_title": "WISPARK Ice Cube Trays for Freezer, Ice Ball Maker Mold with Lid, Bin and Ice Scoop, Stackable Ice Cube Molds ",
+      "top1_store": "WISPARK",
+      "ov_gold": 0.155,
+      "ov_top1": 0.146
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15814",
+      "rank": 7,
+      "tag": null,
+      "gold_id": "I24988",
+      "gold_title": "[2 Pack] Longzon Watermelon Windmill Cutter Slicer - Stainless Steel Windmill Watermelon Knife Tongs, Fruit Ki",
+      "gold_store": "longzon",
+      "top1_id": "I39439",
+      "top1_title": "Yueshico Stainless Steel Watermelon Slicer Cutter Knife Corer Fruit Vegetable Tools Kitchen Gadgets with Melon",
+      "top1_store": "YUESHICO",
+      "ov_gold": 0.146,
+      "ov_top1": 0.18
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08453",
+      "rank": 41,
+      "tag": "기타",
+      "gold_id": "I46456",
+      "gold_title": "iDesign York Metal Soap Saver, Holder Tray for Bathroom Counter, Shower, Kitchen, 4\" x 5.5\" x 1.5\", Brushed St",
+      "gold_store": "iDesign",
+      "top1_id": "I12434",
+      "top1_title": "White Enamel Soap Dish with Black Lettering",
+      "top1_store": "VIPSSCI",
+      "ov_gold": 0.165,
+      "ov_top1": 0.071
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08411",
+      "rank": 29,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I45597",
+      "gold_title": "Simple Modern Officially Licensed NHL Tumbler with Flip Lid and Straw Insulated Stainless Steel Cup | Cruiser ",
+      "gold_store": "Simple Modern",
+      "top1_id": "I37629",
+      "top1_title": "YETI, Tumbler Rambler Straw Lid 30 Ounce",
+      "top1_store": "YETI",
+      "ov_gold": 0.081,
+      "ov_top1": 0.108
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR12838",
+      "rank": 213,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I44039",
+      "gold_title": "Vacuum Sealer Machine , Toyar Automatic Food Sealer Machine for Food Savers w/Starter Kit，4 Seal Modes for Dry",
+      "gold_store": "Toyar",
+      "top1_id": "I27054",
+      "top1_title": "FoodSaver 1-Quart Vacuum Sealer, Bags, 90 Count | BPA-Free, Commercial Grade for Food Storage and Sous Vide & ",
+      "top1_store": "FOODSAVER",
+      "ov_gold": 0.133,
+      "ov_top1": 0.2
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR02225",
+      "rank": 316,
+      "tag": "단서 희석",
+      "gold_id": "I10083",
+      "gold_title": "LIGHTINHOME Abstract Cat Shower Curtain 60Wx72H Inches Boho Mid Century Modern Leaves Botanical Paw Print Mini",
+      "gold_store": "LIGHTINHOME",
+      "top1_id": "I15916",
+      "top1_title": "Ambesonne World Map Shower Curtain, Anthique Old World Map in Retro Colors Vintage Nostalgic Design Art Print,",
+      "top1_store": "Ambesonne",
+      "ov_gold": 0.091,
+      "ov_top1": 0.114
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR02296",
+      "rank": 6,
+      "tag": null,
+      "gold_id": "I09660",
+      "gold_title": "Adorox (4 Piece Set Square Glass Jars Hinge Lid Rubber Gasket Clear Canisters Food Kitchen Storage (88.72 ml)",
+      "gold_store": "Adorox",
+      "top1_id": "I38621",
+      "top1_title": "WHOLE HOUSEWARES | Glass Jars With Airtight Lids | Leak Proof Rubber Gasket | Storage Jars With Hinged Lid for",
+      "top1_store": "WHOLE HOUSEWARES",
+      "ov_gold": 0.121,
+      "ov_top1": 0.224
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR10730",
+      "rank": 3,
+      "tag": null,
+      "gold_id": "I39978",
+      "gold_title": "ZWILLING J.A. Henckels Professional &quotS&quot Flat Tine Carving Fork, 7-inch, Black/Stainless Steel",
+      "gold_store": "ZWILLING",
+      "top1_id": "I49256",
+      "top1_title": "Zwilling J.A. Henckels Twin Four Star II 7-Piece Knife Set with Block",
+      "top1_store": "ZWILLING",
+      "ov_gold": 0.183,
+      "ov_top1": 0.176
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR13773",
+      "rank": 21,
+      "tag": "lexical 신호 약함",
+      "gold_id": "I16733",
+      "gold_title": "Round Cake Mold/Pastry Ring, S/S, Heavy Gauge. (4\" x 1.75\")",
+      "gold_store": "Sunrise Kitchen Supply",
+      "top1_id": "I02799",
+      "top1_title": "Fat Daddio's Stainless Steel Square Cake and Pastry Ring, 7 Inch x 2 Inch",
+      "top1_store": "Fat Daddio's",
+      "ov_gold": 0.076,
+      "ov_top1": 0.093
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14733",
+      "rank": 19,
+      "tag": "기타",
+      "gold_id": "I12481",
+      "gold_title": "VEVOR Commercial Chopper w/ 4 Replacement Blades Commercial Vegetable Chopper Stainless Steel French Fry Cutte",
+      "gold_store": "VEVOR",
+      "top1_id": "I33283",
+      "top1_title": "Ronco Veg-O-Matic Food Chopper",
+      "top1_store": "BUNN",
+      "ov_gold": 0.107,
+      "ov_top1": 0.056
+    }
+  ]
+}

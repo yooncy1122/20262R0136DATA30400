@@ -1,0 +1,311 @@
+{
+  "exp_id": "E16_s7",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.3409,
+    "R@10": 0.6697,
+    "R@50": 0.8862,
+    "R@100": 0.9429,
+    "R@200": 0.9794,
+    "MRR": 0.4525,
+    "rank_p50": 3.0,
+    "rank_p90": 57.0,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 1336,
+      "share": 0.6697
+    },
+    "near miss (11~50위)": {
+      "n": 432,
+      "share": 0.2165
+    },
+    "mid miss (51~200위)": {
+      "n": 186,
+      "share": 0.0932
+    },
+    "far miss (200위 밖)": {
+      "n": 41,
+      "share": 0.0206
+    }
+  },
+  "paired": {
+    "base": "E06_k1_b_ext",
+    "win": 427,
+    "loss": 131,
+    "net": 296
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.552,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.571,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 1.0,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.484,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.7,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.748,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.0,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.698,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.25,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.625,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.592,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.764,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.631,
+        "n": 499
+      },
+      "Q2": {
+        "R@10": 0.665,
+        "n": 499
+      },
+      "Q3": {
+        "R@10": 0.695,
+        "n": 498
+      },
+      "Q4 김": {
+        "R@10": 0.687,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.632,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.839,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.67,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.669,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.669,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.684,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.694,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.635,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 659,
+    "top1 같은 store 비율": 0.03,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.178,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.489,
+    "실패 query의 리뷰-정답 overlap 평균": 0.138,
+    "성공 query의 리뷰-정답 overlap 평균": 0.144
+  },
+  "tags": {
+    "변형 상품": 1,
+    "경쟁 상품 우세": 148,
+    "메타데이터 부족": 33,
+    "lexical 신호 약함": 107,
+    "단서 희석": 138,
+    "기타": 232
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR02055",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I09329",
+      "gold_title": "iCustomRug Anti Fatigue Kitchen Mat with Durable textalene Surface, for Comfort While Standing in Kitchen, Bat",
+      "gold_store": "iCustomRug",
+      "top1_id": "I09329",
+      "top1_title": "iCustomRug Anti Fatigue Kitchen Mat with Durable textalene Surface, for Comfort While Standing in Kitchen, Bat",
+      "top1_store": "iCustomRug",
+      "ov_gold": 0.159,
+      "ov_top1": 0.159
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15870",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I17443",
+      "gold_title": "Mirror Plates 10 x 13 Inch with Round Edge (Set of 12) – Rectangle Glass Mirror Tray, Perfect Base for Wedding",
+      "gold_store": "PARNOO",
+      "top1_id": "I17443",
+      "top1_title": "Mirror Plates 10 x 13 Inch with Round Edge (Set of 12) – Rectangle Glass Mirror Tray, Perfect Base for Wedding",
+      "top1_store": "PARNOO",
+      "ov_gold": 0.13,
+      "ov_top1": 0.13
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08411",
+      "rank": 19,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I45597",
+      "gold_title": "Simple Modern Officially Licensed NHL Tumbler with Flip Lid and Straw Insulated Stainless Steel Cup | Cruiser ",
+      "gold_store": "Simple Modern",
+      "top1_id": "I37629",
+      "top1_title": "YETI, Tumbler Rambler Straw Lid 30 Ounce",
+      "top1_store": "YETI",
+      "ov_gold": 0.081,
+      "ov_top1": 0.108
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08390",
+      "rank": 17,
+      "tag": "기타",
+      "gold_id": "I15463",
+      "gold_title": "Holymood Index Cutting Board Set with Holder, Color Coded Chopping Boards for Kitchen, Dishwasher Safe, 14 x 9",
+      "gold_store": "HOLYMOOD",
+      "top1_id": "I46440",
+      "top1_title": "Epicurean Prep Series Nonslip Cutting Boards, Set of 2, Natural, 13\" X 8.5\" and 9.5\" X 6.5\"",
+      "top1_store": "Epicurean",
+      "ov_gold": 0.226,
+      "ov_top1": 0.151
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR13648",
+      "rank": 269,
+      "tag": "단서 희석",
+      "gold_id": "I47080",
+      "gold_title": "BELLEZE Mid-Century Modern Desk Chair, Contemporary Office Bentwood Style Wingback Seating, Minimalist Adjusta",
+      "gold_store": "BELLEZE",
+      "top1_id": "I46481",
+      "top1_title": "OFM ESS Collection Upholstered Armless Swivel Task Chair, 22.75in. D x 24.50in. W x 34in. - 39in. H, Black",
+      "top1_store": "HON",
+      "ov_gold": 0.103,
+      "ov_top1": 0.08
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR02382",
+      "rank": 224,
+      "tag": "기타",
+      "gold_id": "I47361",
+      "gold_title": "Curtainworks 1Q806308NY Lenox Grommet Curtain Panel, 50 by 108\", Navy",
+      "gold_store": "Curtainworks",
+      "top1_id": "I41199",
+      "top1_title": "EZON-CH Window Curtains Turquoise and Grey Curtains 84 inches Long Curtains, 2 Panels Geometric Drapes Grommet",
+      "top1_store": "EZON-CH",
+      "ov_gold": 0.183,
+      "ov_top1": 0.172
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR02507",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I45407",
+      "gold_title": "Licensed Practical Nurse (LPN) Laser Etched Wine Taster Glass",
+      "gold_store": "Etched Laser Art",
+      "top1_id": "I45407",
+      "top1_title": "Licensed Practical Nurse (LPN) Laser Etched Wine Taster Glass",
+      "top1_store": "Etched Laser Art",
+      "ov_gold": 0.088,
+      "ov_top1": 0.088
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR10355",
+      "rank": 8,
+      "tag": null,
+      "gold_id": "I07552",
+      "gold_title": "MIER Dual Compartment Cooler Bag Tote Adult Insulated Lunch Bag for Men Women, Leakproof Soft Cooler for Kayak",
+      "gold_store": "MIER",
+      "top1_id": "I36558",
+      "top1_title": "MIER Expandable Lunch Bag Insulated Lunch Box for Men to Work Travel Portable Lunchbox Bags with Shoulder Stra",
+      "top1_store": "MIER",
+      "ov_gold": 0.13,
+      "ov_top1": 0.142
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR13663",
+      "rank": 19,
+      "tag": "기타",
+      "gold_id": "I36007",
+      "gold_title": "shfhesive Adhesive Bathroom Shower Shelves(2 Pack), SUS304 Stainless Steel Rustproof Shower Caddy Shower Racks",
+      "gold_store": "shfhesive",
+      "top1_id": "I10964",
+      "top1_title": "DUNCHATY Corner Shower Caddy, 3 Pack Shower Organizer Corner Shelf Adhesive Shower Rack Stainless Steel Bathro",
+      "top1_store": "DUNCHATY",
+      "ov_gold": 0.182,
+      "ov_top1": 0.114
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14073",
+      "rank": 61,
+      "tag": "단서 희석",
+      "gold_id": "I00771",
+      "gold_title": "Adhesive Shower Caddy Shelf (2Pack), Shower Organizer with Hooks and Soap Dish,No Drilling Shower Shelf Bathro",
+      "gold_store": "nadong",
+      "top1_id": "I18382",
+      "top1_title": "HBlife Shower Caddy with 4 Hooks 2 Adhesives, No Drilling Rustproof Stainless Steel Shower Shelf for inside Sh",
+      "top1_store": "HBlife",
+      "ov_gold": 0.18,
+      "ov_top1": 0.213
+    }
+  ]
+}
