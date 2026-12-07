@@ -1,0 +1,238 @@
+{
+  "ids": {
+    "catalog_unique": true,
+    "train_gold_unique": true,
+    "train_gold_in_catalog": true,
+    "train_test_qid_overlap": 0,
+    "n_holdout": 1995,
+    "n_train_non_holdout": 18005,
+    "split_covers_train": true,
+    "dup_review_text_within_query": 0,
+    "review_texts_shared_across_queries": 1,
+    "holdout_ratio_per_leaf(>=20)": {
+      "50": 0.1,
+      "90": 0.1,
+      "99": 0.11428571428571428,
+      "min": 0.08571428571428572,
+      "max": 0.11428571428571428
+    }
+  },
+  "hardneg_local": {
+    "bm25_e06": {
+      "n": 18005,
+      "holdout_in_file": 0,
+      "gold_in_negatives": 0,
+      "K": 100
+    }
+  },
+  "runs": {
+    "E06_k1_b_ext": {
+      "n": 1995,
+      "same_qid_order_as_first": true,
+      "qids_are_holdout": true,
+      "R@10_recomputed": 0.5213032581453634,
+      "R@10_metrics_json": 0.5213,
+      "stored_vs_recomputed_rank_mismatch_in_top": 9,
+      "rows_with_dup_in_top10": 0,
+      "top_k_saved": 200
+    },
+    "E13b_hn_e13a": {
+      "n": 1995,
+      "same_qid_order_as_first": true,
+      "qids_are_holdout": true,
+      "R@10_recomputed": 0.6696741854636592,
+      "R@10_metrics_json": 0.6697,
+      "stored_vs_recomputed_rank_mismatch_in_top": 0,
+      "rows_with_dup_in_top10": 0,
+      "top_k_saved": 200
+    },
+    "E13d_s7": {
+      "n": 1995,
+      "same_qid_order_as_first": true,
+      "qids_are_holdout": true,
+      "R@10_recomputed": 0.6776942355889725,
+      "R@10_metrics_json": 0.6777,
+      "stored_vs_recomputed_rank_mismatch_in_top": 0,
+      "rows_with_dup_in_top10": 0,
+      "top_k_saved": 200
+    },
+    "E13d_s13": {
+      "n": 1995,
+      "same_qid_order_as_first": true,
+      "qids_are_holdout": true,
+      "R@10_recomputed": 0.6646616541353384,
+      "R@10_metrics_json": 0.6647,
+      "stored_vs_recomputed_rank_mismatch_in_top": 0,
+      "rows_with_dup_in_top10": 0,
+      "top_k_saved": 200
+    },
+    "E14_fusion": {
+      "n": 1995,
+      "same_qid_order_as_first": true,
+      "qids_are_holdout": true,
+      "R@10_recomputed": 0.7072681704260652,
+      "R@10_metrics_json": 0.7073,
+      "stored_vs_recomputed_rank_mismatch_in_top": 0,
+      "rows_with_dup_in_top10": 0,
+      "top_k_saved": 200
+    },
+    "E30a_ce_e13b": {
+      "n": 1995,
+      "same_qid_order_as_first": true,
+      "qids_are_holdout": true,
+      "R@10_recomputed": 0.7182957393483709,
+      "R@10_metrics_json": 0.7183,
+      "stored_vs_recomputed_rank_mismatch_in_top": 0,
+      "rows_with_dup_in_top10": 0,
+      "top_k_saved": 200
+    },
+    "E31_ce_review": {
+      "n": 1995,
+      "same_qid_order_as_first": true,
+      "qids_are_holdout": true,
+      "R@10_recomputed": 0.72531328320802,
+      "R@10_metrics_json": 0.7253,
+      "stored_vs_recomputed_rank_mismatch_in_top": 0,
+      "rows_with_dup_in_top10": 0,
+      "top_k_saved": 200
+    },
+    "E15_fusion": {
+      "n": 1995,
+      "same_qid_order_as_first": true,
+      "qids_are_holdout": true,
+      "R@10_recomputed": 0.7107769423558897,
+      "R@10_metrics_json": 0.7108,
+      "stored_vs_recomputed_rank_mismatch_in_top": 0,
+      "rows_with_dup_in_top10": 0,
+      "top_k_saved": 200
+    },
+    "E15_rerank": {
+      "n": 1995,
+      "same_qid_order_as_first": true,
+      "qids_are_holdout": true,
+      "R@10_recomputed": 0.7288220551378446,
+      "R@10_metrics_json": 0.7288,
+      "stored_vs_recomputed_rank_mismatch_in_top": 0,
+      "rows_with_dup_in_top10": 0,
+      "top_k_saved": 200
+    },
+    "E15g_length_gate": {
+      "n": 1995,
+      "same_qid_order_as_first": true,
+      "qids_are_holdout": true,
+      "R@10_recomputed": 0.7328320802005013,
+      "R@10_metrics_json": 0.7328,
+      "stored_vs_recomputed_rank_mismatch_in_top": 0,
+      "rows_with_dup_in_top10": 0,
+      "top_k_saved": 200
+    },
+    "E16_fusion": "missing (pull 필요하거나 AWS 전용)",
+    "E16_rerank": "missing (pull 필요하거나 AWS 전용)"
+  },
+  "ce_cache": {
+    "E31_ce_review": {
+      "shape": [
+        1995,
+        50
+      ],
+      "finite": true,
+      "lam": 2.0,
+      "reproduced_R@10": 0.72531328320802,
+      "saved_R@10": 0.72531328320802,
+      "top10_identical_rows": 1.0,
+      "test_shape": [
+        19858,
+        50
+      ],
+      "test_finite": true
+    },
+    "E15_rerank": {
+      "shape": [
+        1995,
+        50
+      ],
+      "finite": true,
+      "lam": 1.0,
+      "reproduced_R@10": 0.7288220551378446,
+      "saved_R@10": 0.7288220551378446,
+      "top10_identical_rows": 1.0,
+      "test_shape": [
+        19858,
+        50
+      ],
+      "test_finite": true
+    },
+    "E16_rerank": "missing"
+  },
+  "submissions_local": {
+    "E01_bm25": {
+      "rows": 19858,
+      "valid": true
+    },
+    "E06_k1_b_ext": {
+      "rows": 19858,
+      "valid": true
+    },
+    "E31_ce_review": {
+      "rows": 19858,
+      "valid": true
+    },
+    "E15_rerank": {
+      "rows": 19858,
+      "valid": true
+    },
+    "E15g_length_gate": {
+      "rows": 19858,
+      "valid": true
+    },
+    "E16_rerank": "missing"
+  },
+  "lengths_words": {
+    "query_concat": {
+      "50": 293.0,
+      "90": 733.0,
+      "99": 1605.0,
+      "share_gt_380": 0.35280244869285965
+    },
+    "single_review": {
+      "50": 50.0,
+      "90": 163.0,
+      "99": 430.0,
+      "share_gt_240": 0.04552160168598525
+    },
+    "product_doc": {
+      "50": 198.0,
+      "90": 386.0,
+      "99": 610.0,
+      "share_gt_120": 0.75002
+    },
+    "fields": {
+      "title": {
+        "50": 19.0,
+        "90": 30.0,
+        "99": 35.0,
+        "empty_share": 0.0
+      },
+      "store": {
+        "50": 1.0,
+        "90": 2.0,
+        "99": 4.0,
+        "empty_share": 0.00056
+      },
+      "features": {
+        "50": 115.0,
+        "90": 250.0,
+        "99": 366.0,
+        "empty_share": 0.02458
+      },
+      "description": {
+        "50": 29.0,
+        "90": 196.0,
+        "99": 336.0,
+        "empty_share": 0.39674
+      }
+    },
+    "share_desc_never_seen_at_120w": 0.22226,
+    "share_features_cut_at_120w": 0.54276
+  }
+}
