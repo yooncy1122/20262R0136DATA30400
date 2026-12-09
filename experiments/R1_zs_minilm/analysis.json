@@ -1,0 +1,311 @@
+{
+  "exp_id": "R1_zs_minilm",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.3574,
+    "R@10": 0.7003,
+    "R@50": 0.9053,
+    "R@100": 0.9529,
+    "R@200": 0.9779,
+    "MRR": 0.4763,
+    "rank_p50": 3.0,
+    "rank_p90": 48.0,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 1397,
+      "share": 0.7003
+    },
+    "near miss (11~50위)": {
+      "n": 409,
+      "share": 0.205
+    },
+    "mid miss (51~200위)": {
+      "n": 145,
+      "share": 0.0727
+    },
+    "far miss (200위 밖)": {
+      "n": 44,
+      "share": 0.0221
+    }
+  },
+  "paired": {
+    "base": "E16_fusion",
+    "win": 31,
+    "loss": 28,
+    "net": 3
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.604,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.536,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 1.0,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.507,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.767,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.762,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.0,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.735,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.5,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.75,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.49,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.855,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.637,
+        "n": 499
+      },
+      "Q2": {
+        "R@10": 0.671,
+        "n": 499
+      },
+      "Q3": {
+        "R@10": 0.737,
+        "n": 498
+      },
+      "Q4 김": {
+        "R@10": 0.756,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.66,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.881,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.688,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.738,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.7,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.709,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.716,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.678,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 598,
+    "top1 같은 store 비율": 0.03,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.186,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.61,
+    "실패 query의 리뷰-정답 overlap 평균": 0.136,
+    "성공 query의 리뷰-정답 overlap 평균": 0.145
+  },
+  "tags": {
+    "변형 상품": 1,
+    "경쟁 상품 우세": 175,
+    "메타데이터 부족": 30,
+    "lexical 신호 약함": 109,
+    "단서 희석": 124,
+    "기타": 159
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR02091",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I08809",
+      "gold_title": "3D Decorative Refrigerator Magnets,Fun and Cute Fridge Magnets with Anime Stickers for Decoration,Class Teachi",
+      "gold_store": "Belleschos",
+      "top1_id": "I08809",
+      "top1_title": "3D Decorative Refrigerator Magnets,Fun and Cute Fridge Magnets with Anime Stickers for Decoration,Class Teachi",
+      "top1_store": "Belleschos",
+      "ov_gold": 0.124,
+      "ov_top1": 0.124
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15799",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I00362",
+      "gold_title": "Nantucket Seafood Nautical Seafood Butter Warmer Cups, Set of 2, White",
+      "gold_store": "Fox Run",
+      "top1_id": "I00362",
+      "top1_title": "Nantucket Seafood Nautical Seafood Butter Warmer Cups, Set of 2, White",
+      "top1_store": "Fox Run",
+      "ov_gold": 0.194,
+      "ov_top1": 0.194
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08608",
+      "rank": 16,
+      "tag": "메타데이터 부족",
+      "gold_id": "I27125",
+      "gold_title": "HIC 12512 Joie Meow Silicone Spatula",
+      "gold_store": "MSC International",
+      "top1_id": "I06916",
+      "top1_title": "Cute Cats Silicone Mold, Runloo Cats Cake decoration tool, chocolate mold, fondant mold Candy silicone mold",
+      "top1_store": "Dekostar",
+      "ov_gold": 0.053,
+      "ov_top1": 0.079
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08541",
+      "rank": 12,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I28929",
+      "gold_title": "SLAIR Can Crusher, Pneumatic Cylinder Can Crusher for Soda Beer Eco-friendly Recycling Tool (Black)",
+      "gold_store": "SLAIR",
+      "top1_id": "I43082",
+      "top1_title": "BEAMNOVA Pneumatic Can Crusher for Recycling 12oz 16oz Aluminum Cans Countertop Air Powered Heavy Duty Industr",
+      "top1_store": "BEAMNOVA",
+      "ov_gold": 0.087,
+      "ov_top1": 0.159
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR12077",
+      "rank": 1000000,
+      "tag": "lexical 신호 약함",
+      "gold_id": "I09129",
+      "gold_title": "Amazon Basics Wood Platform Bed - Rustic Finish - No Box Spring Needed - Strong Wood Slat Support, King",
+      "gold_store": "Amazon Basics",
+      "top1_id": "I18508",
+      "top1_title": "Mantua Premium Platform Bed Base in Silver, Replaces Box Spring and Bed Frame",
+      "top1_store": "Mantua Manufacturing",
+      "ov_gold": 0.054,
+      "ov_top1": 0.101
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR01735",
+      "rank": 1000000,
+      "tag": "단서 희석",
+      "gold_id": "I20157",
+      "gold_title": "Final Friday Nautical Shower Curtain Teal Sea Turtles Theme Fabric Beach Bathroom Blue Ocean Decor Sets with G",
+      "gold_store": "Final Friday",
+      "top1_id": "I04435",
+      "top1_title": "SD SDLIVING Aviation Blue Nautical Ocean Fabric Shower Curtain,Navy Shower Curtains for Bathroom,Printed Bathr",
+      "top1_store": "SD SDLIVING",
+      "ov_gold": 0.08,
+      "ov_top1": 0.14
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR04485",
+      "rank": 7,
+      "tag": null,
+      "gold_id": "I42212",
+      "gold_title": "Disposable Aluminum 5\" Tart Pan/individual Pie Pan/Pot Pie Pan #501 (50)",
+      "gold_store": "KitchenDance.com",
+      "top1_id": "I19647",
+      "top1_title": "LOYUDEQIU 4 Inch Aluminum Foil Mini Pie Pans 50Pcs - Disposable Small Mini Pie Tins Pot Pie Tins For Bakeries,",
+      "top1_store": "LOYUDEQIU",
+      "ov_gold": 0.184,
+      "ov_top1": 0.265
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR10785",
+      "rank": 7,
+      "tag": null,
+      "gold_id": "I11399",
+      "gold_title": "WaxonWare 11 Inch Ceramic Nonstick Frying Pan/Nonstick Skillet, Large Anti-Warp Non-Toxic PTFE PFOA Free Grani",
+      "gold_store": "WaxonWare",
+      "top1_id": "I27841",
+      "top1_title": "Made In Cookware - 12\" Non Stick Frying Pan (Graphite) - Made Without PFOA - 5 Ply Stainless Clad Nonstick - P",
+      "top1_store": "Made In",
+      "ov_gold": 0.158,
+      "ov_top1": 0.053
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14027",
+      "rank": 12,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I13711",
+      "gold_title": "Benzoyl Wine Glass Storage, Holds 12 Red or White Stemware Wine Glasses Storage Box with Lid and Handle, Delux",
+      "gold_store": "Benzoyl",
+      "top1_id": "I22733",
+      "top1_title": "homyfort China Storage Containers Box Set for Dinnerware,Hard Shell and Stackable Dishes Stemware Storage Box ",
+      "top1_store": "homyfort",
+      "ov_gold": 0.241,
+      "ov_top1": 0.315
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14581",
+      "rank": 14,
+      "tag": "기타",
+      "gold_id": "I33873",
+      "gold_title": "InterDesign Axis Kitchen Dish Drainer Rack for Drying Glasses, Silverware, Bowls, Plates - Satin/Clear",
+      "gold_store": "InterDesign",
+      "top1_id": "I18979",
+      "top1_title": "InterDesign Rain Kitchen Sink Suction Holder for Sponges, Scrubbers, Soap - Clear",
+      "top1_store": "InterDesign",
+      "ov_gold": 0.095,
+      "ov_top1": 0.076
+    }
+  ]
+}

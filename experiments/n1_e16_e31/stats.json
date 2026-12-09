@@ -1,0 +1,20 @@
+{
+  "cand": "E16_fusion",
+  "rr": "E31_ce_review",
+  "n_queries": 18005,
+  "K": 50,
+  "reviews_scored": 3,
+  "train_cand_R@10": 0.7662871424604276,
+  "train_cand_R@50": 0.941016384337684,
+  "E31_gold_rank1_share": 0.34856984171063593,
+  "E31_gold_in_top10_share": 0.7336850874757012,
+  "mean_negs_above_gold": 7.518522632602055,
+  "dup_removed_total": 78,
+  "dup_removed_per_query": 0.004332129963898917,
+  "pool_fill": {
+    "ce_pool": 10.0,
+    "fus_pool": 10.0,
+    "other_pool": 150.0
+  },
+  "sec": 6881
+}

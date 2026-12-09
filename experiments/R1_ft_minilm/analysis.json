@@ -1,0 +1,311 @@
+{
+  "exp_id": "R1_ft_minilm",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.4025,
+    "R@10": 0.7328,
+    "R@50": 0.9053,
+    "R@100": 0.9529,
+    "R@200": 0.9779,
+    "MRR": 0.5139,
+    "rank_p50": 2.0,
+    "rank_p90": 48.0,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 1462,
+      "share": 0.7328
+    },
+    "near miss (11~50위)": {
+      "n": 344,
+      "share": 0.1724
+    },
+    "mid miss (51~200위)": {
+      "n": 145,
+      "share": 0.0727
+    },
+    "far miss (200위 밖)": {
+      "n": 44,
+      "share": 0.0221
+    }
+  },
+  "paired": {
+    "base": "E16_fusion",
+    "win": 115,
+    "loss": 47,
+    "net": 68
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.604,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.536,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 1.0,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.544,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.767,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.799,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.768,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.75,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.75,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.592,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.836,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.675,
+        "n": 499
+      },
+      "Q2": {
+        "R@10": 0.687,
+        "n": 499
+      },
+      "Q3": {
+        "R@10": 0.765,
+        "n": 498
+      },
+      "Q4 김": {
+        "R@10": 0.804,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.688,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.936,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.719,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.775,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.731,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.785,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.76,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.694,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 533,
+    "top1 같은 store 비율": 0.021,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.183,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.589,
+    "실패 query의 리뷰-정답 overlap 평균": 0.137,
+    "성공 query의 리뷰-정답 overlap 평균": 0.144
+  },
+  "tags": {
+    "변형 상품": 0,
+    "경쟁 상품 우세": 161,
+    "메타데이터 부족": 29,
+    "lexical 신호 약함": 84,
+    "단서 희석": 114,
+    "기타": 145
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR02065",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I19820",
+      "gold_title": "YIUNEPA Insulated Food Jar For Adult with Foldable Spoon, 16oz Food Thermos, Thermos Hot Food Containers for L",
+      "gold_store": "YIUNEPA",
+      "top1_id": "I19820",
+      "top1_title": "YIUNEPA Insulated Food Jar For Adult with Foldable Spoon, 16oz Food Thermos, Thermos Hot Food Containers for L",
+      "top1_store": "YIUNEPA",
+      "ov_gold": 0.173,
+      "ov_top1": 0.173
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15732",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I49722",
+      "gold_title": "Good Luck - Box of Six 20 Gram Tubes - HEM Incense",
+      "gold_store": "HEM",
+      "top1_id": "I49722",
+      "top1_title": "Good Luck - Box of Six 20 Gram Tubes - HEM Incense",
+      "top1_store": "HEM",
+      "ov_gold": 0.066,
+      "ov_top1": 0.066
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08682",
+      "rank": 11,
+      "tag": "기타",
+      "gold_id": "I40811",
+      "gold_title": "SogesPower Free Standing Shoe Racks 5-Tier Wooden Shoe Rack 29.5 inches Shoe Organizer with Flip Top Shoe Stor",
+      "gold_store": "SogesPower",
+      "top1_id": "I30430",
+      "top1_title": "Whitmor 18-Pair Over The Door Shoe Rack, Unisex, White",
+      "top1_store": "Whitmor",
+      "ov_gold": 0.108,
+      "ov_top1": 0.072
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08614",
+      "rank": 11,
+      "tag": "메타데이터 부족",
+      "gold_id": "I28439",
+      "gold_title": "2 Compartment Microwavable Food Container Sectional Bento Box with Lid - Microwave Safe (10 Pack)",
+      "gold_store": "Phuchema",
+      "top1_id": "I26270",
+      "top1_title": "Reusable Lunch Containers - Set of 4 Microwave Safe, Meal Prep Stackable Nesting Containers, Pack Food, Snacks",
+      "top1_store": "Bentology",
+      "ov_gold": 0.091,
+      "ov_top1": 0.182
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR12077",
+      "rank": 1000000,
+      "tag": "lexical 신호 약함",
+      "gold_id": "I09129",
+      "gold_title": "Amazon Basics Wood Platform Bed - Rustic Finish - No Box Spring Needed - Strong Wood Slat Support, King",
+      "gold_store": "Amazon Basics",
+      "top1_id": "I18508",
+      "top1_title": "Mantua Premium Platform Bed Base in Silver, Replaces Box Spring and Bed Frame",
+      "top1_store": "Mantua Manufacturing",
+      "ov_gold": 0.054,
+      "ov_top1": 0.101
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR01735",
+      "rank": 1000000,
+      "tag": "단서 희석",
+      "gold_id": "I20157",
+      "gold_title": "Final Friday Nautical Shower Curtain Teal Sea Turtles Theme Fabric Beach Bathroom Blue Ocean Decor Sets with G",
+      "gold_store": "Final Friday",
+      "top1_id": "I17127",
+      "top1_title": "Laura Ashley - Blue Scattered Butterflies PEVA Shower Curtain, Elegant Bathroom Décor, Measures 70\" x 72\", Wat",
+      "top1_store": "Laura Ashley",
+      "ov_gold": 0.08,
+      "ov_top1": 0.16
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR02268",
+      "rank": 3,
+      "tag": null,
+      "gold_id": "I34249",
+      "gold_title": "COTTON CRAFT - Wooden Decorative Serving Tray - Distressed silver finish - Size: 17 x 13 x 2.5 Inches - Intric",
+      "gold_store": "COTTON CRAFT",
+      "top1_id": "I20447",
+      "top1_title": "Deco 79 Teak Wood Handmade Live Edge Tray, 27\" x 6\" x 3\", Brown",
+      "top1_store": "Deco 79",
+      "ov_gold": 0.04,
+      "ov_top1": 0.089
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR09765",
+      "rank": 4,
+      "tag": null,
+      "gold_id": "I32207",
+      "gold_title": "Bormioli Rocco FBA_450492799 Fido Clear Jar, 169 Oz, 5 L",
+      "gold_store": "Bormioli Rocco",
+      "top1_id": "I26794",
+      "top1_title": "Bormioli Rocco Fido Round Clear Jar, 169-Ounce, 5 Liter (SYNCHKG066226)",
+      "top1_store": "Bormioli Rocco",
+      "ov_gold": 0.119,
+      "ov_top1": 0.082
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14581",
+      "rank": 15,
+      "tag": "기타",
+      "gold_id": "I33873",
+      "gold_title": "InterDesign Axis Kitchen Dish Drainer Rack for Drying Glasses, Silverware, Bowls, Plates - Satin/Clear",
+      "gold_store": "InterDesign",
+      "top1_id": "I18979",
+      "top1_title": "InterDesign Rain Kitchen Sink Suction Holder for Sponges, Scrubbers, Soap - Clear",
+      "top1_store": "InterDesign",
+      "ov_gold": 0.095,
+      "ov_top1": 0.076
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR15648",
+      "rank": 19,
+      "tag": "메타데이터 부족",
+      "gold_id": "I31416",
+      "gold_title": "Blue Sky Furniture Bar Height Event Table 32\" #590449",
+      "gold_store": "Blue Sky Furniture",
+      "top1_id": "I47739",
+      "top1_title": "Ming's Mark TA-8103 35 X 25 X 27 Two Bench Aluminum Folding Table",
+      "top1_store": "Ming's Mark",
+      "ov_gold": 0.025,
+      "ov_top1": 0.008
+    }
+  ]
+}

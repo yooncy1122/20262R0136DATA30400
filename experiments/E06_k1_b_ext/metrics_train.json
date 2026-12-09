@@ -1,0 +1,25 @@
+{
+  "exp_id": "E06_k1_b_ext",
+  "split": "train",
+  "R@1": 0.2335,
+  "R@10": 0.5211,
+  "R@50": 0.7618,
+  "R@100": 0.8491,
+  "R@200": 0.9104,
+  "MRR": 0.3301,
+  "rank_p50": 9.0,
+  "rank_p90": 178.0,
+  "n": 18005,
+  "config": {
+    "tok": {
+      "stop": true,
+      "stem": true,
+      "join_units": false
+    },
+    "k1": 4.0,
+    "b": 1.0,
+    "w_title": 3,
+    "w_store": 2,
+    "qtf": "raw"
+  }
+}
