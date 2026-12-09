@@ -22,7 +22,7 @@ import torch
 from transformers import AutoTokenizer
 
 from src.biencoder import BiEncoder, encode
-from src.config import EXP_DIR
+from src.config import EXP_DIR, set_seed
 from src.data import load_all, load_splits
 from src.dense import doc_texts, norm_space
 from src.evaluate import load_run, save_run
@@ -49,6 +49,7 @@ def args():
 
 def main():
     a = args()
+    set_seed()   # 명세서의 seed 고정 (random, numpy, torch)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     amp = torch.bfloat16 if device == "cuda" and torch.cuda.is_bf16_supported() else None
     catalog, train, test, _ = load_all()

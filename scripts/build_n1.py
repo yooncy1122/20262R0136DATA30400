@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import torch
 from transformers import AutoTokenizer
 
-from src.config import DATA_ROOT, EXP_DIR
+from src.config import DATA_ROOT, EXP_DIR, set_seed
 from src.crossencoder import make_ce, score_pairs
 from src.data import load_all, load_splits
 from src.dense import doc_texts, norm_space
@@ -56,6 +56,7 @@ def jacc(a, b):
 
 def main():
     a = args()
+    set_seed()   # 명세서의 seed 고정 (random, numpy, torch)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     amp = torch.bfloat16 if device == "cuda" and torch.cuda.is_bf16_supported() else None
     catalog, train, _, _ = load_all()

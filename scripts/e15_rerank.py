@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import torch
 from transformers import AutoTokenizer
 
-from src.config import EXP_DIR
+from src.config import EXP_DIR, set_seed
 from src.crossencoder import CrossEncoder, tokenize_pairs
 from src.data import load_all
 from src.dense import doc_texts, norm_space
@@ -65,6 +65,7 @@ def score_pairs(model, tok, triples, max_len, d_words, bs, device, amp, log_ever
 
 def main():
     a = args()
+    set_seed()   # 명세서의 seed 고정 (random, numpy, torch)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     amp = torch.bfloat16 if device == "cuda" and torch.cuda.is_bf16_supported() else None
     catalog, train, test, _ = load_all()
