@@ -126,8 +126,26 @@
       "rows_with_dup_in_top10": 0,
       "top_k_saved": 200
     },
-    "E16_fusion": "missing (pull 필요하거나 AWS 전용)",
-    "E16_rerank": "missing (pull 필요하거나 AWS 전용)"
+    "E16_fusion": {
+      "n": 1995,
+      "same_qid_order_as_first": true,
+      "qids_are_holdout": true,
+      "R@10_recomputed": 0.6987468671679198,
+      "R@10_metrics_json": 0.6987,
+      "stored_vs_recomputed_rank_mismatch_in_top": 0,
+      "rows_with_dup_in_top10": 0,
+      "top_k_saved": 200
+    },
+    "E16_rerank": {
+      "n": 1995,
+      "same_qid_order_as_first": true,
+      "qids_are_holdout": true,
+      "R@10_recomputed": 0.7333333333333333,
+      "R@10_metrics_json": 0.7333,
+      "stored_vs_recomputed_rank_mismatch_in_top": 0,
+      "rows_with_dup_in_top10": 0,
+      "top_k_saved": 200
+    }
   },
   "ce_cache": {
     "E31_ce_review": {
@@ -162,7 +180,22 @@
       ],
       "test_finite": true
     },
-    "E16_rerank": "missing"
+    "E16_rerank": {
+      "shape": [
+        1995,
+        50
+      ],
+      "finite": true,
+      "lam": 1.0,
+      "reproduced_R@10": 0.7333333333333333,
+      "saved_R@10": 0.7333333333333333,
+      "top10_identical_rows": 1.0,
+      "test_shape": [
+        19858,
+        50
+      ],
+      "test_finite": true
+    }
   },
   "submissions_local": {
     "E01_bm25": {

@@ -23,6 +23,37 @@ def load_neg_pool(names, qids, hn_hi=30):
     return [np.array(sorted(p), dtype=np.int64) for p in pools]
 
 
+def load_n1(name, qids):
+    """build_n1.py가 만든 오답 pool(data/cache/hardneg/<name>.npz)을 qids 순서로 읽는다. -1은 빈칸."""
+    z = np.load(HN_DIR / f"{name}.npz")
+    q = [str(x) for x in z["qids"]]
+    row = {x: i for i, x in enumerate(q)}
+    sel = np.array([row[x] for x in qids])
+    return {k: z[k][sel] for k in ("ce_pool", "fus_pool", "other_pool")}
+
+
+class N1Sampler:
+    """query마다 오답 n개 = CE-hard a개 + fusion-hard b개 + 기타 c개 (중복 없이). 부족하면 남은 pool에서 채운다."""
+    def __init__(self, pools, mix=(3, 3, 1)):
+        self.p = pools
+        self.mix = mix
+
+    def __call__(self, i, rng):
+        chosen = []
+        srcs = [self.p["ce_pool"][i], self.p["fus_pool"][i], self.p["other_pool"][i]]
+        for src, k in zip(srcs, self.mix):
+            cand = [int(x) for x in src if x >= 0 and int(x) not in chosen]
+            if cand and k:
+                chosen += [int(x) for x in rng.choice(cand, min(k, len(cand)), replace=False)]
+        need = sum(self.mix) - len(chosen)
+        if need > 0:   # refill: 남은 모든 pool에서
+            rest = [int(x) for src in srcs for x in src if x >= 0 and int(x) not in chosen]
+            rest = list(dict.fromkeys(rest))
+            assert len(rest) >= need, f"query {i}: 오답 pool 부족"
+            chosen += [int(x) for x in rng.choice(rest, need, replace=False)]
+        return np.array(chosen, dtype=np.int64)
+
+
 def zscore_rows(x):
     x = np.asarray(x, dtype=np.float64)
     return (x - x.mean(1, keepdims=True)) / (x.std(1, keepdims=True) + 1e-9)

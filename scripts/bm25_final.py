@@ -19,6 +19,7 @@ from src.evaluate import run_retrieval, save_run
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--exp_id", default="E06_k1_b_ext")
+    ap.add_argument("--splits", default="holdout,test", help="train = holdout을 뺀 학습 query (R1 오답 pool용)")
     a = ap.parse_args()
     set_seed()
     cfg = json.loads((EXP_DIR / "phase1_summary.json").read_text())["final_config"]
@@ -33,13 +34,18 @@ def main():
     del docs
     score = lambda x: index.score(tok(query_text(x)), qtf_mode=cfg["qtf"])
     sp = load_splits().set_index("query_id")
-    hold = [t for t in train if sp.at[t["query_id"], "holdout"]]
-    run = run_retrieval(score, hold, gold_rows=[id2row[t["item_id"]] for t in hold], log_every=0)
-    m = save_run(a.exp_id, "holdout", [t["query_id"] for t in hold], run, extra={"config": cfg})
-    print(f"[{a.exp_id}] holdout R@10 {m['R@10']:.4f} R@200 {m['R@200']:.4f}", flush=True)
-    run_t = run_retrieval(score, test, log_every=5000)
-    save_run(a.exp_id, "test", [t["query_id"] for t in test], run_t)
-    print(f"[{a.exp_id}] test run saved", flush=True)
+    splits = a.splits.split(",")
+    for name in ("holdout", "train"):
+        if name not in splits:
+            continue
+        qs = [t for t in train if bool(sp.at[t["query_id"], "holdout"]) == (name == "holdout")]
+        run = run_retrieval(score, qs, gold_rows=[id2row[t["item_id"]] for t in qs], log_every=0 if name == "holdout" else 5000)
+        m = save_run(a.exp_id, name, [t["query_id"] for t in qs], run, extra={"config": cfg})
+        print(f"[{a.exp_id}] {name} ({len(qs):,}) R@10 {m['R@10']:.4f} R@200 {m['R@200']:.4f}", flush=True)
+    if "test" in splits:
+        run_t = run_retrieval(score, test, log_every=5000)
+        save_run(a.exp_id, "test", [t["query_id"] for t in test], run_t)
+        print(f"[{a.exp_id}] test run saved", flush=True)
 
 
 if __name__ == "__main__":

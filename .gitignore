@@ -4,6 +4,7 @@ data/
 final_project.pdf
 submissions/
 experiments/**/run_test.npz
+experiments/**/run_train.npz
 experiments/**/*_per_query.csv
 # 리뷰 원문이 포함된 로컬 전용 파일
 experiments/**/cases_local.md

@@ -36,7 +36,7 @@ BM25 = "E06_k1_b_ext"
 
 def args():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", choices=["holdout", "test"], required=True)
+    ap.add_argument("--split", choices=["holdout", "test", "train"], required=True)
     ap.add_argument("--models", default=",".join(MODELS))
     ap.add_argument("--variants", default=",".join(VARIANTS))
     ap.add_argument("--r_len", type=int, default=512, help="리뷰 1개의 최대 토큰")
@@ -59,12 +59,12 @@ def main():
 
     base = load_run(BM25, a.split)                      # query 순서는 BM25 run(=E14와 같은 순서)을 따른다
     qids = [str(q) for q in base["qids"]]
-    by = {t["query_id"]: t for t in (train if a.split == "holdout" else test)}
+    by = {t["query_id"]: t for t in (test if a.split == "test" else train)}
     insts = [by[q] for q in qids]
-    gold = np.array([id2row[t["item_id"]] for t in insts]) if a.split == "holdout" else None
-    if a.split == "test":
+    gold = np.array([id2row[t["item_id"]] for t in insts]) if a.split != "test" else None
+    if a.split != "holdout":   # test / train(R1 오답 pool용): holdout에서 고른 변형을 그대로 쓴다
         variants = [json.load(open(out / "summary.json"))["best"]]
-        print("test: holdout에서 고른 변형 =", variants[0], flush=True)
+        print(f"{a.split}: holdout에서 고른 변형 =", variants[0], flush=True)
     else:
         variants = a.variants.split(",")
 
@@ -117,9 +117,9 @@ def main():
     else:
         v = variants[0]
         allr = runs[v] + [base]
-        f = fuse(allr, [1.0] * len(allr), method="zscore")
-        save_run(OUT, "test", qids, f, extra={"variant": v})
-        print(f"test 후보 저장: experiments/{OUT}/run_test.npz", flush=True)
+        f = fuse(allr, [1.0] * len(allr), method="zscore", gold_rows=gold)
+        m = save_run(OUT, a.split, qids, f, extra={"variant": v})
+        print(f"{a.split} 후보 저장: experiments/{OUT}/run_{a.split}.npz" + (f" | R@10 {m['R@10']:.4f} R@50 {m['R@50']:.4f}" if m else ""), flush=True)
 
 
 if __name__ == "__main__":

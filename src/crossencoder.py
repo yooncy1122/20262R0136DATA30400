@@ -29,6 +29,32 @@ class CrossEncoder(nn.Module):
         return self.head(self.drop(h)).squeeze(-1).float()
 
 
+class SeqClsCE(nn.Module):
+    """ranking용으로 미리 학습된 cross-encoder(예: cross-encoder/ms-marco-MiniLM-L6-v2)를 head까지 그대로 쓴다.
+
+    CrossEncoder 클래스는 AutoModel + 새 Linear라서 이런 checkpoint를 불러오면 학습된 head(pooler + classifier)가
+    버려진다. 여기서는 AutoModelForSequenceClassification(num_labels=1)으로 head를 유지한다.
+    """
+    def __init__(self, model_name: str, grad_ckpt: bool = False):
+        super().__init__()
+        from transformers import AutoModelForSequenceClassification
+        self.model = AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=1)
+        if grad_ckpt:
+            self.model.gradient_checkpointing_enable()
+
+    def forward(self, input_ids, attention_mask, token_type_ids=None):
+        return self.model(input_ids=input_ids, attention_mask=attention_mask,
+                          token_type_ids=token_type_ids).logits.squeeze(-1).float()
+
+
+def make_ce(arch: str, model_name: str, init_biencoder: str = "", grad_ckpt: bool = False):
+    """arch: clshead (E30/E31 방식, 새 head) | seqcls (미리 학습된 ranking head 유지)."""
+    if arch == "seqcls":
+        assert not init_biencoder, "seqcls는 bi-encoder 가중치로 시작하지 않는다"
+        return SeqClsCE(model_name, grad_ckpt)
+    return CrossEncoder(model_name, init_biencoder, grad_ckpt)
+
+
 def cut_words(text: str, n: int) -> str:
     """상품 설명은 앞쪽(title, 브랜드)에 핵심이 있으므로 앞 n단어만 쓴다 (E13c 결과)."""
     return " ".join(text.split()[:n])
@@ -103,4 +129,23 @@ def score_candidates_per_review(model, tok, reviews, cand_rows, d_texts, K: int,
             if len(buf) >= bs:
                 flush()
     flush()
+    return out
+
+
+@torch.no_grad()
+def score_pairs(model, tok, pairs, max_len: int, d_words: int, bs: int, device: str, amp=None, log_every: int = 1000):
+    """pairs: [(리뷰 텍스트, 상품 텍스트)] -> 점수 배열. 진행 상황은 개수만 출력한다 (텍스트 출력 없음)."""
+    import time
+    model.eval()
+    out = np.zeros(len(pairs), dtype=np.float32)
+    t0 = time.time()
+    for s in range(0, len(pairs), bs):
+        chunk = pairs[s:s + bs]
+        enc = tokenize_pairs(tok, [c[0] for c in chunk], [c[1] for c in chunk], max_len, d_words, device)
+        with torch.autocast(device_type="cuda", dtype=amp, enabled=amp is not None and device == "cuda"):
+            out[s:s + len(chunk)] = model(**enc).float().cpu().numpy()
+        if log_every and (s // bs + 1) % log_every == 0:
+            done = s + len(chunk)
+            print(f"    scored {done:,}/{len(pairs):,} pairs ({time.time() - t0:.0f}s, "
+                  f"eta {(time.time() - t0) / done * (len(pairs) - done):.0f}s)", flush=True)
     return out

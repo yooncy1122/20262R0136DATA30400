@@ -11,6 +11,9 @@
   python scripts/e30_rerank.py --exp_id E30a_ce_e13b --predict_test            # 저장된 best로 test 예측 + 제출 파일
   점검용: --debug_n_train 64 --debug_n_eval 32 --epochs 1
 
+R1 (ranking CE, 12/7): --arch seqcls --model cross-encoder/ms-marco-MiniLM-L6-v2 --cand E16_fusion
+  --epochs 0 이면 학습 없이 평가만 (R1-ZS). --neg_n1 <이름> 이면 build_n1.py의 CE-hard/fusion-hard/기타 pool에서 오답을 뽑는다.
+
 E31 (리뷰별): --per_review. 리뷰 5개를 하나씩 [리뷰 + 상품]으로 점수 매겨 평균한다 (잘림 없음).
   학습 때는 리뷰 5개 중 --train_reviews개를 무작위로 골라 평균 (시간 절약 + 증강), 평가·예측은 5개 모두 사용.
   --init_crossencoder <ckpt>/E30a_ce_e13b/best.pt 로 E30a에서 이어서 학습할 수 있다 (E30c도 같은 방식).
@@ -31,15 +34,14 @@ from transformers import AutoTokenizer, get_linear_schedule_with_warmup
 
 from src.analyze import analyze
 from src.config import EXP_DIR, PROJECT_DIR, SEED, set_seed
-from src.crossencoder import CrossEncoder, score_candidates, score_candidates_per_review, tokenize_pairs
+from src.crossencoder import CrossEncoder, make_ce, score_candidates, score_candidates_per_review, tokenize_pairs
 from src.data import load_all, load_splits
 from src.dense import doc_texts, norm_space
 from src.evaluate import load_run, recall_table, save_run
-from src.rerank_utils import cv_lambda, load_neg_pool, rerank_run
+from src.rerank_utils import N1Sampler, cv_lambda, load_n1, load_neg_pool, rerank_run
 from src.stats import paired_bootstrap
 from src.submission import submission_path, validate_submission, write_submission
 
-CAND_EXP = "E14_fusion"
 
 
 def args():
@@ -48,6 +50,11 @@ def args():
     ap.add_argument("--model", default="facebook/contriever-msmarco", help="인코더 구조/토크나이저")
     ap.add_argument("--init_biencoder", default="", help="이 bi-encoder checkpoint의 인코더 가중치로 시작")
     ap.add_argument("--init_crossencoder", default="", help="이 cross-encoder checkpoint(E30a 등) 전체에서 이어서 학습")
+    ap.add_argument("--arch", default="clshead", choices=["clshead", "seqcls"],
+                    help="clshead: AutoModel + 새 head (E30/E31) | seqcls: ranking CE의 학습된 head 유지 (R1)")
+    ap.add_argument("--cand", default="E14_fusion", help="holdout/test 후보 run (R1: E16_fusion)")
+    ap.add_argument("--neg_n1", default="", help="build_n1.py 오답 pool 이름. 주면 --neg_files 대신 사용")
+    ap.add_argument("--n1_mix", default="3,3,1", help="N1 오답 구성: CE-hard,fusion-hard,기타")
     ap.add_argument("--per_review", action="store_true", help="E31: 리뷰별로 점수를 매겨 평균")
     ap.add_argument("--train_reviews", type=int, default=3, help="per_review 학습 때 query마다 쓰는 리뷰 수")
     ap.add_argument("--neg_files", default="dense_E13a_qlen512,bm25_e06")
@@ -70,8 +77,9 @@ def args():
     a = ap.parse_args()
     if a.predict_test:   # 학습 때 설정을 그대로 사용
         cfg = json.load(open(EXP_DIR / a.exp_id / "history.json"))["config"]
-        for k in ["model", "max_len", "d_words", "K", "per_review"]:
-            setattr(a, k, cfg.get(k, False if k == "per_review" else getattr(a, k)))
+        dflt = {"per_review": False, "arch": "clshead", "cand": "E14_fusion"}
+        for k in ["model", "max_len", "d_words", "K", "per_review", "arch", "cand"]:
+            setattr(a, k, cfg.get(k, dflt.get(k, getattr(a, k))))
     if not a.max_len:
         a.max_len = 320 if a.per_review else 512
     return a
@@ -107,7 +115,7 @@ def main():
 
     sp = load_splits().set_index("query_id")
     by = {t["query_id"]: t for t in train}
-    F = load_run(CAND_EXP, "holdout")
+    F = load_run(a.cand, "holdout")
     hold = [by[str(q)] for q in F["qids"]]
     g_hold = np.array([id2row[t["item_id"]] for t in hold])
     if a.debug_n_eval:
@@ -115,7 +123,7 @@ def main():
         hold, g_hold = hold[: a.debug_n_eval], g_hold[: a.debug_n_eval]
     q_hold = [query_text(t) for t in hold]
     r_hold = [review_list(t) for t in hold]
-    print(f"candidates: {CAND_EXP} top-{a.K} | ceiling R@{a.K} {float((F['gold_rank'] <= a.K).mean()):.4f}", flush=True)
+    print(f"candidates: {a.cand} top-{a.K} | ceiling R@{a.K} {float((F['gold_rank'] <= a.K).mean()):.4f}", flush=True)
 
     def eval_holdout(model):
         if a.per_review:
@@ -129,11 +137,11 @@ def main():
         return ce, recall_table(pure["gold_rank"])
 
     if a.predict_test:
-        model = CrossEncoder(a.model).to(device)
+        model = make_ce(a.arch, a.model).to(device)
         model.load_state_dict(torch.load(ckpt / "best.pt", map_location=device))
         hist = json.load(open(out / "history.json"))
         lam = hist["final"]["lam"]
-        Ft = load_run(CAND_EXP, "test")
+        Ft = load_run(a.cand, "test")
         q_test = [query_text(t) for t in test]
         assert [str(q) for q in Ft["qids"]] == [t["query_id"] for t in test]
         t0 = time.time()
@@ -158,11 +166,20 @@ def main():
     tr = [t for t in train if not sp.at[t["query_id"], "holdout"]]
     if a.debug_n_train:
         tr = tr[: a.debug_n_train]
-    pool = load_neg_pool(a.neg_files.split(","), [t["query_id"] for t in tr], a.hn_hi)
     gold_tr = [id2row[t["item_id"]] for t in tr]
-    print(f"train queries {len(tr):,} | negatives from {a.neg_files} (top-{a.hn_hi}) | group 1+{a.n_neg}", flush=True)
+    if a.neg_n1:      # R1: build_n1.py가 만든 CE-hard / fusion-hard / 기타 pool에서 매 step 새로 뽑는다
+        mix = tuple(int(x) for x in a.n1_mix.split(","))
+        assert sum(mix) == a.n_neg, "n1_mix 합 = n_neg"
+        sampler = N1Sampler(load_n1(a.neg_n1, [t["query_id"] for t in tr]), mix)
+        draw = lambda i, rng: sampler(i, rng)
+        src = f"N1 {a.neg_n1} (mix {a.n1_mix})"
+    else:             # E30/E31: dense+BM25 상위 hn_hi 합집합에서 무작위
+        pool = load_neg_pool(a.neg_files.split(","), [t["query_id"] for t in tr], a.hn_hi)
+        draw = lambda i, rng: rng.choice(pool[i], a.n_neg, replace=False)
+        src = f"{a.neg_files} (top-{a.hn_hi})"
+    print(f"train queries {len(tr):,} | negatives from {src} | group 1+{a.n_neg}", flush=True)
 
-    model = CrossEncoder(a.model, a.init_biencoder, grad_ckpt=not a.no_grad_ckpt).to(device)
+    model = make_ce(a.arch, a.model, a.init_biencoder, grad_ckpt=not a.no_grad_ckpt).to(device)
     if a.init_crossencoder:
         model.load_state_dict(torch.load(a.init_crossencoder, map_location=device))
         print(f"init from cross-encoder {a.init_crossencoder}", flush=True)
@@ -174,6 +191,17 @@ def main():
     rng = np.random.default_rng(a.seed)
     G = 1 + a.n_neg
     history, best = [], {"R@10": -1}
+    if a.epochs == 0:   # R1-ZS: 학습 없이 지금 가중치 그대로 평가 (미리 학습된 ranking CE 진단용)
+        t0 = time.time()
+        ce, m = eval_holdout(model)
+        history, best = [{"epoch": 0, **m, "epoch_sec": round(time.time() - t0)}], {"epoch": 0, **m}
+        torch.save(model.state_dict(), ckpt / "best.pt")
+        np.save(out / "ce_holdout.npy", ce)
+        if a.per_review:
+            os.replace(out / "ce_holdout_reviews_last.npy", out / "ce_holdout_reviews.npy")
+        print(f"[zero-shot] holdout R@10 (reranker만) {m['R@10']:.4f} ({time.time() - t0:.0f}s)", flush=True)
+        with open(out / "history.json", "w", encoding="utf-8") as f:
+            json.dump({"config": vars(a), "history": history, "best": best}, f, ensure_ascii=False, indent=2)
     for ep in range(1, a.epochs + 1):
         model.train()
         perm = rng.permutation(len(tr))
@@ -182,7 +210,8 @@ def main():
             idx = perm[s * a.q_per_step:(s + 1) * a.q_per_step]
             qs, ds = [], []
             for i in idx:
-                negs = rng.choice(pool[i], a.n_neg, replace=False)
+                negs = draw(i, rng)
+                assert gold_tr[i] not in set(negs.tolist())
                 if a.per_review:          # 리뷰 R_TR개를 골라 후보마다 [리뷰 + 상품] R_TR쌍
                     revs = review_list(tr[i])
                     chosen = [revs[k] for k in rng.choice(len(revs), R_TR, replace=False)]
@@ -222,16 +251,16 @@ def main():
     final = {"lam": res["lam"], "cv_R@10": round(res["cv_R@10"], 4), "picks": res["picks"], "table": res["table"],
              **recall_table(run["gold_rank"])}
     if not a.debug_n_eval:
-        final["vs_" + CAND_EXP] = paired_bootstrap(run["gold_rank"], F["gold_rank"])
+        final["vs_" + a.cand] = paired_bootstrap(run["gold_rank"], F["gold_rank"])
         save_run(a.exp_id, "holdout", F["qids"], run, extra={"lam": res["lam"], "cv_R@10": final["cv_R@10"]})
-        analyze(a.exp_id, base_id=CAND_EXP, split="holdout")
+        analyze(a.exp_id, base_id=a.cand, split="holdout")
     with open(out / "history.json", "w", encoding="utf-8") as f:
         json.dump({"config": vars(a), "history": history, "best": best, "final": final}, f, ensure_ascii=False, indent=2)
     print(f"best epoch {best['epoch']} | reranker만 R@10 {best['R@10']:.4f} | 섞기 lam={res['lam']} "
           f"R@10 {final['R@10']:.4f} (cv {final['cv_R@10']:.4f})", flush=True)
-    if "vs_" + CAND_EXP in final:
-        pb = final["vs_" + CAND_EXP]
-        print(f"  vs {CAND_EXP}: diff {pb['diff']*100:+.2f}%p, 95% CI [{pb['ci_lo']*100:+.2f}, {pb['ci_hi']*100:+.2f}]")
+    if "vs_" + a.cand in final:
+        pb = final["vs_" + a.cand]
+        print(f"  vs {a.cand}: diff {pb['diff']*100:+.2f}%p, 95% CI [{pb['ci_lo']*100:+.2f}, {pb['ci_hi']*100:+.2f}]")
 
 
 if __name__ == "__main__":
