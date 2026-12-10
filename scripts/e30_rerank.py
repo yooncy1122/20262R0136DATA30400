@@ -34,7 +34,7 @@ from transformers import AutoTokenizer, get_linear_schedule_with_warmup
 
 from src.analyze import analyze
 from src.config import EXP_DIR, PROJECT_DIR, SEED, set_seed
-from src.crossencoder import CrossEncoder, make_ce, score_candidates, score_candidates_per_review, tokenize_pairs
+from src.crossencoder import CrossEncoder, field_doc_texts, make_ce, pick_amp, score_candidates, score_candidates_per_review, tokenize_pairs
 from src.data import load_all, load_splits
 from src.dense import doc_texts, norm_space
 from src.evaluate import load_run, recall_table, save_run
@@ -55,6 +55,10 @@ def args():
     ap.add_argument("--cand", default="E14_fusion", help="holdout/test 후보 run (R1: E16_fusion)")
     ap.add_argument("--neg_n1", default="", help="build_n1.py 오답 pool 이름. 주면 --neg_files 대신 사용")
     ap.add_argument("--n1_mix", default="3,3,1", help="N1 오답 구성: CE-hard,fusion-hard,기타")
+    ap.add_argument("--doc_mode", default="words", choices=["words", "fields"],
+                    help="words: 상품 앞 d_words단어 (E30/E31/R1) | fields: 필드별 토큰 예산 (P-A0/P-A)")
+    ap.add_argument("--field_budgets", default="48,12,160,96", help="fields 모드의 title,store,features,description 토큰 예산")
+    ap.add_argument("--amp", default="auto", choices=["auto", "bf16", "fp16", "fp32"], help="auto: bf16 가능하면 bf16, 아니면 fp16 (Kaggle T4)")
     ap.add_argument("--per_review", action="store_true", help="E31: 리뷰별로 점수를 매겨 평균")
     ap.add_argument("--train_reviews", type=int, default=3, help="per_review 학습 때 query마다 쓰는 리뷰 수")
     ap.add_argument("--neg_files", default="dense_E13a_qlen512,bm25_e06")
@@ -77,8 +81,8 @@ def args():
     a = ap.parse_args()
     if a.predict_test:   # 학습 때 설정을 그대로 사용
         cfg = json.load(open(EXP_DIR / a.exp_id / "history.json"))["config"]
-        dflt = {"per_review": False, "arch": "clshead", "cand": "E14_fusion"}
-        for k in ["model", "max_len", "d_words", "K", "per_review", "arch", "cand"]:
+        dflt = {"per_review": False, "arch": "clshead", "cand": "E14_fusion", "doc_mode": "words", "field_budgets": "48,12,160,96"}
+        for k in ["model", "max_len", "d_words", "K", "per_review", "arch", "cand", "doc_mode", "field_budgets"]:
             setattr(a, k, cfg.get(k, dflt.get(k, getattr(a, k))))
     if not a.max_len:
         a.max_len = 320 if a.per_review else 512
@@ -100,14 +104,19 @@ def main():
     a = args()
     set_seed(a.seed)
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    amp = torch.bfloat16 if device == "cuda" and torch.cuda.is_bf16_supported() else None
+    amp = pick_amp(a.amp, device)
     print(f"device={device} amp={amp}", flush=True)
 
     catalog, train, test, _ = load_all()
     cat_ids = [c["item_id"] for c in catalog]
     id2row = {c: i for i, c in enumerate(cat_ids)}
-    D = doc_texts(catalog)
     tok = AutoTokenizer.from_pretrained(a.model)
+    if a.doc_mode == "fields":
+        D = field_doc_texts(catalog, tok, tuple(int(x) for x in a.field_budgets.split(",")))
+        a.d_words = 0   # 이미 필드별로 잘랐으므로 단어 컷 없음
+        print(f"doc_mode=fields budgets {a.field_budgets} | 빈 상품 문서 {sum(1 for d in D if not d)}", flush=True)
+    else:
+        D = doc_texts(catalog)
     ckpt = Path(a.ckpt_dir) / a.exp_id
     ckpt.mkdir(parents=True, exist_ok=True)
     out = EXP_DIR / a.exp_id
@@ -189,6 +198,7 @@ def main():
     steps = len(tr) // a.q_per_step
     sched = get_linear_schedule_with_warmup(opt, int(steps * a.epochs * a.warmup), steps * a.epochs)
     rng = np.random.default_rng(a.seed)
+    scaler = torch.cuda.amp.GradScaler(enabled=(amp == torch.float16))
     G = 1 + a.n_neg
     history, best = [], {"R@10": -1}
     if a.epochs == 0:   # R1-ZS: 학습 없이 지금 가중치 그대로 평가 (미리 학습된 ranking CE 진단용)
@@ -225,9 +235,10 @@ def main():
                 logits = model(**enc).view(len(idx), G, R_TR).mean(dim=2)   # 리뷰 점수 평균 = 후보 점수
             loss = torch.nn.functional.cross_entropy(logits, torch.zeros(len(idx), dtype=torch.long, device=device))
             opt.zero_grad(set_to_none=True)
-            loss.backward()
+            scaler.scale(loss).backward()          # fp16(Kaggle T4)일 때만 실제로 스케일링, bf16/fp32는 그대로
+            scaler.unscale_(opt)
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-            opt.step(); sched.step()
+            scaler.step(opt); scaler.update(); sched.step()
             losses.append(loss.item())
             if (s + 1) % 100 == 0 or s + 1 == steps:
                 print(f"  ep{ep} step {s + 1}/{steps} loss {np.mean(losses[-100:]):.4f} ({time.time() - t0:.0f}s)", flush=True)

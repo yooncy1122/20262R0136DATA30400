@@ -43,8 +43,10 @@ class SeqClsCE(nn.Module):
             self.model.gradient_checkpointing_enable()
 
     def forward(self, input_ids, attention_mask, token_type_ids=None):
-        return self.model(input_ids=input_ids, attention_mask=attention_mask,
-                          token_type_ids=token_type_ids).logits.squeeze(-1).float()
+        kw = {"input_ids": input_ids, "attention_mask": attention_mask}
+        if token_type_ids is not None:     # ModernBERT/Ettin 계열은 token_type_ids를 받지 않는다
+            kw["token_type_ids"] = token_type_ids
+        return self.model(**kw).logits.squeeze(-1).float()
 
 
 def make_ce(arch: str, model_name: str, init_biencoder: str = "", grad_ckpt: bool = False):
@@ -56,8 +58,43 @@ def make_ce(arch: str, model_name: str, init_biencoder: str = "", grad_ckpt: boo
 
 
 def cut_words(text: str, n: int) -> str:
-    """상품 설명은 앞쪽(title, 브랜드)에 핵심이 있으므로 앞 n단어만 쓴다 (E13c 결과)."""
-    return " ".join(text.split()[:n])
+    """상품 설명은 앞쪽(title, 브랜드)에 핵심이 있으므로 앞 n단어만 쓴다 (E13c 결과). n <= 0이면 자르지 않는다."""
+    return text if n <= 0 else " ".join(text.split()[:n])
+
+
+FIELD_ORDER = ("title", "store", "features", "description")
+FIELD_LABEL = {"title": "title", "store": "brand", "features": "features", "description": "description"}
+
+
+def field_doc_texts(catalog, tok, budgets=(48, 12, 160, 96)):
+    """P-A0/P-A: 상품을 '앞 120단어' 대신 필드별 토큰 예산으로 구성한다 (ESCI 해법의 필드 구분 입력, P0 진단 대응).
+
+    각 필드를 tokenizer 기준 budgets개 토큰까지 자르고(offset으로 원문 위치에서 자름) 'title: … | brand: … | …'로 잇는다.
+    빈 필드는 뺀다. 기본 예산 합계 316토큰 + 필드 표시 약 12토큰 -> 리뷰 1개(max_len 512 중 나머지)와 함께 들어간다.
+    """
+    from .dense import norm_space
+    out = [[] for _ in catalog]
+    for f, b in zip(FIELD_ORDER, budgets):
+        texts = [norm_space(c.get(f) or "") for c in catalog]
+        idx = [i for i, t in enumerate(texts) if t]
+        for s in range(0, len(idx), 4096):
+            chunk = idx[s:s + 4096]
+            enc = tok([texts[i] for i in chunk], add_special_tokens=False, truncation=True, max_length=b,
+                      return_offsets_mapping=True)
+            for i, offs in zip(chunk, enc["offset_mapping"]):
+                if offs:
+                    out[i].append(f"{FIELD_LABEL[f]}: {texts[i][:offs[-1][1]]}")
+    return [" | ".join(parts) for parts in out]
+
+
+def pick_amp(mode: str, device: str):
+    """auto: L4/A100 등은 bf16, T4/P100(Kaggle)은 fp16, CPU는 끔. fp16이면 학습 때 GradScaler를 쓴다."""
+    import torch as _t
+    if device != "cuda" or mode == "fp32":
+        return None
+    if mode == "bf16" or (mode == "auto" and _t.cuda.is_bf16_supported()):
+        return _t.bfloat16
+    return _t.float16
 
 
 def tokenize_pairs(tok, queries, docs, max_len: int, d_words: int, device):

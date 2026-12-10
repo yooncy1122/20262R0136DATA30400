@@ -20,7 +20,7 @@ import torch
 from transformers import AutoTokenizer
 
 from src.config import EXP_DIR, set_seed
-from src.crossencoder import CrossEncoder, tokenize_pairs
+from src.crossencoder import CrossEncoder, field_doc_texts, make_ce, tokenize_pairs
 from src.data import load_all
 from src.dense import doc_texts, norm_space
 from src.evaluate import load_run, recall_table, save_run
@@ -98,7 +98,9 @@ def main():
 
     if missing:
         tok = AutoTokenizer.from_pretrained(cfg["model"])
-        model = CrossEncoder(cfg["model"]).to(device)
+        if cfg.get("doc_mode", "words") == "fields":
+            D = field_doc_texts(catalog, tok, tuple(int(x) for x in cfg["field_budgets"].split(",")))
+        model = make_ce(cfg.get("arch", "clshead"), cfg["model"]).to(device)
         model.load_state_dict(torch.load(Path(a.ckpt_dir) / a.rr / "best.pt", map_location=device))
         revs = [[norm_space(r["text"]) for r in t["reviews"]] for t in insts]
         R = len(revs[0])
