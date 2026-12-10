@@ -1,0 +1,311 @@
+{
+  "exp_id": "PA0_minilm_fields",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.39,
+    "R@10": 0.7283,
+    "R@50": 0.9053,
+    "R@100": 0.9529,
+    "R@200": 0.9779,
+    "MRR": 0.5022,
+    "rank_p50": 3.0,
+    "rank_p90": 48.0,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 1453,
+      "share": 0.7283
+    },
+    "near miss (11~50위)": {
+      "n": 353,
+      "share": 0.1769
+    },
+    "mid miss (51~200위)": {
+      "n": 145,
+      "share": 0.0727
+    },
+    "far miss (200위 밖)": {
+      "n": 44,
+      "share": 0.0221
+    }
+  },
+  "paired": {
+    "base": "E16_fusion",
+    "win": 151,
+    "loss": 92,
+    "net": 59
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.634,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.607,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 1.0,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.54,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.8,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.799,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.755,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.75,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.75,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.592,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.836,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.675,
+        "n": 499
+      },
+      "Q2": {
+        "R@10": 0.695,
+        "n": 499
+      },
+      "Q3": {
+        "R@10": 0.759,
+        "n": 498
+      },
+      "Q4 김": {
+        "R@10": 0.784,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.682,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.939,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.714,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.773,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.727,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.759,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.76,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.683,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 542,
+    "top1 같은 store 비율": 0.028,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.182,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.592,
+    "실패 query의 리뷰-정답 overlap 평균": 0.135,
+    "성공 query의 리뷰-정답 overlap 평균": 0.144
+  },
+  "tags": {
+    "변형 상품": 2,
+    "경쟁 상품 우세": 167,
+    "메타데이터 부족": 30,
+    "lexical 신호 약함": 90,
+    "단서 희석": 111,
+    "기타": 142
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR02001",
+      "rank": 2,
+      "tag": null,
+      "gold_id": "I21465",
+      "gold_title": "Delta Children MySize Kids Wood Table and Chair Set (2 Chairs Included) - Ideal for Arts & Crafts, Snack Time,",
+      "gold_store": "Delta Children",
+      "top1_id": "I01863",
+      "top1_title": "Delta Children Space Adventure Kids Table and Chair Set",
+      "top1_store": "Delta Children",
+      "ov_gold": 0.119,
+      "ov_top1": 0.107
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15572",
+      "rank": 7,
+      "tag": null,
+      "gold_id": "I28392",
+      "gold_title": "In-Drawer Knife Block Organizer - Bamboo Wood Drawer Knife Organizer-Protecting Knife Organizer Block Holds Up",
+      "gold_store": "GHWIE",
+      "top1_id": "I41102",
+      "top1_title": "Bamboo Knife Block Drawer Organizer Insert In Drawer Knife Holder Storage for Kitchen Hold 14 Knives (Not Incl",
+      "top1_store": "FURNINXS",
+      "ov_gold": 0.171,
+      "ov_top1": 0.228
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08726",
+      "rank": 13,
+      "tag": "기타",
+      "gold_id": "I49290",
+      "gold_title": "YITAHOME Lift Top Coffee Table with Hidden Storage Compartment & 3 Open Shelves, Modern Wood Lift Tabletop Din",
+      "gold_store": "YITAHOME",
+      "top1_id": "I03946",
+      "top1_title": "Amazon Brand – Rivet Axel Lift Up Storage Wood and Metal Side End Table, Black/Brown",
+      "top1_store": "Rivet",
+      "ov_gold": 0.095,
+      "ov_top1": 0.07
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08614",
+      "rank": 13,
+      "tag": "메타데이터 부족",
+      "gold_id": "I28439",
+      "gold_title": "2 Compartment Microwavable Food Container Sectional Bento Box with Lid - Microwave Safe (10 Pack)",
+      "gold_store": "Phuchema",
+      "top1_id": "I14460",
+      "top1_title": "Food Containers With Lids 50 Set Plastic Meal Meal Prep Containers Reusable Salad Lunch Box Leakproof Safe Bpa",
+      "top1_store": "Generic",
+      "ov_gold": 0.091,
+      "ov_top1": 0.318
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR12077",
+      "rank": 1000000,
+      "tag": "lexical 신호 약함",
+      "gold_id": "I09129",
+      "gold_title": "Amazon Basics Wood Platform Bed - Rustic Finish - No Box Spring Needed - Strong Wood Slat Support, King",
+      "gold_store": "Amazon Basics",
+      "top1_id": "I07076",
+      "top1_title": "Nomad 2 Platform Bed - Full",
+      "top1_store": "KD Frames",
+      "ov_gold": 0.054,
+      "ov_top1": 0.054
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR01735",
+      "rank": 1000000,
+      "tag": "단서 희석",
+      "gold_id": "I20157",
+      "gold_title": "Final Friday Nautical Shower Curtain Teal Sea Turtles Theme Fabric Beach Bathroom Blue Ocean Decor Sets with G",
+      "gold_store": "Final Friday",
+      "top1_id": "I04435",
+      "top1_title": "SD SDLIVING Aviation Blue Nautical Ocean Fabric Shower Curtain,Navy Shower Curtains for Bathroom,Printed Bathr",
+      "top1_store": "SD SDLIVING",
+      "ov_gold": 0.08,
+      "ov_top1": 0.14
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR02141",
+      "rank": 10,
+      "tag": null,
+      "gold_id": "I31077",
+      "gold_title": "Replacement Vacuum Cleaner Accessories for 1 1/4 inch or 1 3/8 inch Mini Brush Kit for Home Air Vents Corner",
+      "gold_store": "Hotamb",
+      "top1_id": "I35839",
+      "top1_title": "Vacuum Attachments for Shop Vac Accessories 1 1/4 inch & 1 3/8 inch Household Cleaning Kit With Adapter（10 Pcs",
+      "top1_store": "ANBOO",
+      "ov_gold": 0.19,
+      "ov_top1": 0.095
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR09957",
+      "rank": 10,
+      "tag": null,
+      "gold_id": "I47394",
+      "gold_title": "Shower Curtain Rod White 40-72 Inch, White Tension Shower Curtain Rod No Drill, Adjustable Stainless Steel Rus",
+      "gold_store": "TITGIPE",
+      "top1_id": "I00241",
+      "top1_title": "Tension Shower Curtain Rod, 17-49 Inch Adjustable Length Spring Tension Shower Rods for Bathroom, Closet, Room",
+      "top1_store": "BsBsBest",
+      "ov_gold": 0.167,
+      "ov_top1": 0.176
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR16067",
+      "rank": 18,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I27586",
+      "gold_title": "RENOBICA Roll Up Dish Drying Rack 21\" x 16\" - Over The Sink for Kitchen Counter, Foldable SUS304 Stainless Ste",
+      "gold_store": "RENOBICA",
+      "top1_id": "I03006",
+      "top1_title": "Dish Drying Rack Roll Up NO-Slip Silicone-coated and Dishes Drying Holder Stainless Steel with Utensil Holder,",
+      "top1_store": "blitzlabs",
+      "ov_gold": 0.215,
+      "ov_top1": 0.271
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR16756",
+      "rank": 12,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I01877",
+      "gold_title": "Marble Ink Texture Fabric Shower Curtain, Mixed Black Gray White Gold Yellow and Brown Design Decorative Showe",
+      "gold_store": "MuaToo",
+      "top1_id": "I05791",
+      "top1_title": "Luxury Abstract Fabric Shower Curtain - RoomTalks Modern Black and Gold Marble Art Painting Bathroom Shower Cu",
+      "top1_store": "RoomTalks",
+      "ov_gold": 0.106,
+      "ov_top1": 0.154
+    }
+  ]
+}

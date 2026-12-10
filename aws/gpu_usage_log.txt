@@ -10,3 +10,4 @@
 2026-12-05 09:47 ~ 2026-12-05 10:25  E15 review-level query
 2026-12-07 09:41 ~ 2026-12-07 12:22  E16 review-drop bi-encoder
 2026-12-09 04:33 ~ 2026-12-09 08:51  R1 ranking CE (session A)
+2026-12-10 13:47 UTC  P-A0 MiniLM fields (Kaggle T4)
