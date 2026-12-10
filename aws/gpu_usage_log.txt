@@ -11,3 +11,4 @@
 2026-12-07 09:41 ~ 2026-12-07 12:22  E16 review-drop bi-encoder
 2026-12-09 04:33 ~ 2026-12-09 08:51  R1 ranking CE (session A)
 2026-12-10 13:47 UTC  P-A0 MiniLM fields (Kaggle T4)
+2026-12-10 ~ 2026-12-10 18:12  P-A distilled CE (PA_electra_fields)

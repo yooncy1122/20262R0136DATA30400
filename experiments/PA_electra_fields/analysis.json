@@ -1,0 +1,311 @@
+{
+  "exp_id": "PA_electra_fields",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.4436,
+    "R@10": 0.7694,
+    "R@50": 0.9053,
+    "R@100": 0.9529,
+    "R@200": 0.9779,
+    "MRR": 0.5534,
+    "rank_p50": 2.0,
+    "rank_p90": 42.600000000000136,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 1535,
+      "share": 0.7694
+    },
+    "near miss (11~50위)": {
+      "n": 271,
+      "share": 0.1358
+    },
+    "mid miss (51~200위)": {
+      "n": 145,
+      "share": 0.0727
+    },
+    "far miss (200위 밖)": {
+      "n": 44,
+      "share": 0.0221
+    }
+  },
+  "paired": {
+    "base": "E16_fusion",
+    "win": 187,
+    "loss": 46,
+    "net": 141
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.672,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.536,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 1.0,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.572,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.8,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.819,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 0.5,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.808,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.75,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.75,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.694,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.836,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.721,
+        "n": 499
+      },
+      "Q2": {
+        "R@10": 0.727,
+        "n": 499
+      },
+      "Q3": {
+        "R@10": 0.791,
+        "n": 498
+      },
+      "Q4 김": {
+        "R@10": 0.838,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.731,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.945,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.756,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.812,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.768,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.797,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.788,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.743,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 460,
+    "top1 같은 store 비율": 0.039,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.185,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.578,
+    "실패 query의 리뷰-정답 overlap 평균": 0.136,
+    "성공 query의 리뷰-정답 overlap 평균": 0.144
+  },
+  "tags": {
+    "변형 상품": 0,
+    "경쟁 상품 우세": 135,
+    "메타데이터 부족": 23,
+    "lexical 신호 약함": 76,
+    "단서 희석": 101,
+    "기타": 125
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR02081",
+      "rank": 3,
+      "tag": null,
+      "gold_id": "I15389",
+      "gold_title": "Jekeno Galaxy Blackout Curtains Kids Boys Girls Bedroom Outer Space Universe Nebula Starry Sky Colorful Stars ",
+      "gold_store": "Jekeno",
+      "top1_id": "I20602",
+      "top1_title": "GY Kids Gamepad Curtains Gamer Window Treatments for Boys Girls Colorful Game Controller Thermal Insulated Roo",
+      "top1_store": "GY",
+      "ov_gold": 0.292,
+      "ov_top1": 0.347
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15732",
+      "rank": 3,
+      "tag": null,
+      "gold_id": "I49722",
+      "gold_title": "Good Luck - Box of Six 20 Gram Tubes - HEM Incense",
+      "gold_store": "HEM",
+      "top1_id": "I28301",
+      "top1_title": "Honeysuckle - Box of Six 20 Stick Tubes - HEM Incense",
+      "top1_store": "HEM 6 Pack 20 Stick",
+      "ov_gold": 0.066,
+      "ov_top1": 0.074
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08453",
+      "rank": 49,
+      "tag": "기타",
+      "gold_id": "I46456",
+      "gold_title": "iDesign York Metal Soap Saver, Holder Tray for Bathroom Counter, Shower, Kitchen, 4\" x 5.5\" x 1.5\", Brushed St",
+      "gold_store": "iDesign",
+      "top1_id": "I12434",
+      "top1_title": "White Enamel Soap Dish with Black Lettering",
+      "top1_store": "VIPSSCI",
+      "ov_gold": 0.165,
+      "ov_top1": 0.071
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08412",
+      "rank": 26,
+      "tag": "기타",
+      "gold_id": "I19425",
+      "gold_title": "Tangkula Recessed Electric Fireplace, 26 Inch Fireplace with Adjustable Flame Brightness, LED Screen & Remote ",
+      "gold_store": "Tangkula",
+      "top1_id": "I33987",
+      "top1_title": "YODOLLA 28.5\" Electric Fireplace Insert with 3 Color Flames, Fireplace Heater with Remote Control and Timer, 7",
+      "top1_store": "YODOLLA",
+      "ov_gold": 0.144,
+      "ov_top1": 0.097
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR12077",
+      "rank": 1000000,
+      "tag": "lexical 신호 약함",
+      "gold_id": "I09129",
+      "gold_title": "Amazon Basics Wood Platform Bed - Rustic Finish - No Box Spring Needed - Strong Wood Slat Support, King",
+      "gold_store": "Amazon Basics",
+      "top1_id": "I05801",
+      "top1_title": "Sleeplace 14 inch Smart Wood Platform Bed,Natural ,Queen (SP14SF03Q)",
+      "top1_store": "Sleeplace",
+      "ov_gold": 0.054,
+      "ov_top1": 0.093
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR01735",
+      "rank": 1000000,
+      "tag": "단서 희석",
+      "gold_id": "I20157",
+      "gold_title": "Final Friday Nautical Shower Curtain Teal Sea Turtles Theme Fabric Beach Bathroom Blue Ocean Decor Sets with G",
+      "gold_store": "Final Friday",
+      "top1_id": "I04435",
+      "top1_title": "SD SDLIVING Aviation Blue Nautical Ocean Fabric Shower Curtain,Navy Shower Curtains for Bathroom,Printed Bathr",
+      "top1_store": "SD SDLIVING",
+      "ov_gold": 0.08,
+      "ov_top1": 0.14
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR02296",
+      "rank": 3,
+      "tag": null,
+      "gold_id": "I09660",
+      "gold_title": "Adorox (4 Piece Set Square Glass Jars Hinge Lid Rubber Gasket Clear Canisters Food Kitchen Storage (88.72 ml)",
+      "gold_store": "Adorox",
+      "top1_id": "I16987",
+      "top1_title": "(9 Pack) 16 oz, Pint, 500 ml, Glass French Canning Jars with Stainless Steel Wire Bail. Airtight Jar. Hinged l",
+      "top1_store": "JOYROOM",
+      "ov_gold": 0.121,
+      "ov_top1": 0.069
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR10192",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I40449",
+      "gold_title": "Corelle Coordinates by Reston Lloyd Chutney Acrylic Juice Glasses, 8-Ounce, Set of 6",
+      "gold_store": "Reston Lloyd",
+      "top1_id": "I40449",
+      "top1_title": "Corelle Coordinates by Reston Lloyd Chutney Acrylic Juice Glasses, 8-Ounce, Set of 6",
+      "top1_store": "Reston Lloyd",
+      "ov_gold": 0.104,
+      "ov_top1": 0.104
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR16204",
+      "rank": 13,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I06459",
+      "gold_title": "Linon Austin Kitchen Cart, 30.5\"W x 18.13\"D x 36.25\"H, Black",
+      "gold_store": "Linon",
+      "top1_id": "I07475",
+      "top1_title": "Haotian FKW56-HG,Bar Serving Cart Home Myra Rustic Mobile Kitchen Serving cart,Industrial Vintage Style Wood M",
+      "top1_store": "Haotian",
+      "ov_gold": 0.08,
+      "ov_top1": 0.086
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR16833",
+      "rank": 11,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I35231",
+      "gold_title": "12 Oz. (Ounce) Bar Ice Scoop, Dry Bin Scoop, Dry Goods Scoop, Candy Scoop, Spice Scoop, Cast Aluminum",
+      "gold_store": "DOZENEGG",
+      "top1_id": "I08055",
+      "top1_title": "Stainless Steel Ice Scoop 12oz, 11 Inch Medium Metal Food Scoops for Kitchen Party Bar Wedding, Durable & Heav",
+      "top1_store": "Kenbutsu",
+      "ov_gold": 0.085,
+      "ov_top1": 0.17
+    }
+  ]
+}
