@@ -1,0 +1,24 @@
+{
+  "experiment": "P-R review score aggregation",
+  "baseline": "PA_electra_fields_combo3",
+  "validation_protocol": "validation_v1",
+  "subset": "development",
+  "n": 1197,
+  "baseline_R@10": 0.7852965747702589,
+  "best_candidate": "PR_M_top3",
+  "best_candidate_hits": 943,
+  "baseline_hits": 940,
+  "win": 5,
+  "loss": 2,
+  "decision": "retain_baseline",
+  "reasons": [
+    "Only three net additional correct queries",
+    "Paired bootstrap confidence interval includes zero",
+    "Exploratory comparison across 21 alternatives",
+    "All ELECTRA aggregation alternatives underperformed mean"
+  ],
+  "gpu_hours": 0,
+  "audit_evaluated": false,
+  "test_evaluated": false,
+  "kaggle_submitted": false
+}
