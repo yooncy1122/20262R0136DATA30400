@@ -1,0 +1,29 @@
+{
+  "model_id": "R1_combo",
+  "snapshot": "snapshot-r1-20261213",
+  "seed": 42,
+  "candidate_exp": "E16_fusion",
+  "candidate_count": 200,
+  "rerank_k": 50,
+  "submit_k": 10,
+  "rerankers": [
+    {
+      "exp_id": "E16_rerank",
+      "weight": 1.0
+    },
+    {
+      "exp_id": "R1_ft_minilm",
+      "weight": 2.0
+    }
+  ],
+  "fusion_weight": 2.0,
+  "reference_metrics": {
+    "holdout_n": 1995,
+    "holdout_recall_at_10": 0.7368421052631579,
+    "historical_weight_cv": 0.7368421052631579,
+    "public_recall_at_10": 0.75647,
+    "test_n": 19858,
+    "test_csv_sha256": "e382a8f789e00632036269a49f3b36c5ebdff1eb5ca5654e814b8f99e8006f0b"
+  },
+  "eligibility_status": "provenance_review_required"
+}

@@ -1,0 +1,29 @@
+{
+  "model_id": "PA_electra_fields_combo3",
+  "snapshot": "snapshot-pa-20261213",
+  "seed": 42,
+  "candidate_exp": "E16_fusion",
+  "candidate_count": 200,
+  "rerank_k": 50,
+  "submit_k": 10,
+  "rerankers": [
+    {
+      "exp_id": "R1_ft_minilm",
+      "weight": 0.25
+    },
+    {
+      "exp_id": "PA_electra_fields",
+      "weight": 1.0
+    }
+  ],
+  "fusion_weight": 0.5,
+  "reference_metrics": {
+    "holdout_n": 1995,
+    "holdout_recall_at_10": 0.775438596491228,
+    "historical_weight_cv": 0.7714285714285715,
+    "public_recall_at_10": 0.78749,
+    "test_n": 19858,
+    "test_csv_sha256": "96e562c17f49924d75fc3fd731c412638fc8bd9a825572c90410d244b501bdc4"
+  },
+  "eligibility_status": "pending_instructor_confirmation"
+}
