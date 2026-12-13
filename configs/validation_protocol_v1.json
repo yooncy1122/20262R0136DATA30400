@@ -1,0 +1,15 @@
+{
+  "protocol": "validation_v1",
+  "seed": 42,
+  "source": "data/splits/train_splits.csv",
+  "source_sha256": "45c6d14644f505dea29a9f23558733d3f723ec1df57e8267f7da50bd49a67a2e",
+  "split_file": "data/splits/validation_protocol_v1.csv",
+  "split_sha256": "2457428c5d9dd7f0f2084bc37325c3457c0fb20912d79fddcd4b708deb529031",
+  "allocation": "category_largest_remainder",
+  "counts": {
+    "train": 18005,
+    "development": 1197,
+    "audit": 798
+  },
+  "limitations": "Audit is derived from the historical holdout and is not an independent unseen evaluation set."
+}
