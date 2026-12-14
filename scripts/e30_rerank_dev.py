@@ -49,6 +49,7 @@ from src.submission import submission_path, validate_submission, write_submissio
 def args():
     ap = argparse.ArgumentParser()
     ap.add_argument("--exp_id", required=True)
+    ap.add_argument("--revision", required=True)
     ap.add_argument("--model", default="facebook/contriever-msmarco", help="인코더 구조/토크나이저")
     ap.add_argument("--init_biencoder", default="", help="이 bi-encoder checkpoint의 인코더 가중치로 시작")
     ap.add_argument("--init_crossencoder", default="", help="이 cross-encoder checkpoint(E30a 등) 전체에서 이어서 학습")
@@ -137,7 +138,22 @@ def main():
     catalog, train, test, _ = load_all()
     cat_ids = [c["item_id"] for c in catalog]
     id2row = {c: i for i, c in enumerate(cat_ids)}
-    tok = AutoTokenizer.from_pretrained(a.model)
+    from huggingface_hub import snapshot_download
+
+    model_path = snapshot_download(
+        repo_id=a.model,
+        revision=a.revision,
+        allow_patterns=[
+            "*.json", "*.txt", "*.model",
+            "model.safetensors", "pytorch_model.bin",
+        ],
+    )
+
+    assert Path(model_path).name == a.revision
+
+    print("Model revision:", a.revision, flush=True)
+
+    tok = AutoTokenizer.from_pretrained(model_path)
     if a.doc_mode == "fields":
         D = field_doc_texts(catalog, tok, tuple(int(x) for x in a.field_budgets.split(",")))
         a.d_words = 0   # 이미 필드별로 잘랐으므로 단어 컷 없음
@@ -220,6 +236,8 @@ def main():
             ce = per.mean(axis=2)
         else:
             ce = score_candidates(model, tok, q_hold, F["top_idx"], D, a.K, a.max_len, a.d_words, a.eval_bs, device, amp)
+        assert np.isfinite(ce).all()
+
         pure = rerank_run(F["top_idx"], F["top_scores"], ce, 0.0, g_hold)
         return ce, recall_table(pure["gold_rank"])
 
@@ -251,7 +269,7 @@ def main():
         src = f"{a.neg_files} (top-{a.hn_hi})"
     print(f"train queries {len(tr):,} | negatives from {src} | group 1+{a.n_neg}", flush=True)
 
-    model = make_ce(a.arch, a.model, a.init_biencoder, grad_ckpt=not a.no_grad_ckpt).to(device)
+    model = make_ce(a.arch, model_path, a.init_biencoder, grad_ckpt=not a.no_grad_ckpt).to(device)
     if a.init_crossencoder:
         model.load_state_dict(torch.load(a.init_crossencoder, map_location=device))
         print(f"init from cross-encoder {a.init_crossencoder}", flush=True)
@@ -279,6 +297,8 @@ def main():
         model.train()
         perm = rng.permutation(len(tr))
         t0, losses = time.time(), []
+        skipped_steps = 0
+        torch.cuda.reset_peak_memory_stats()
         for s in range(steps):
             idx = perm[s * a.q_per_step:(s + 1) * a.q_per_step]
             qs, ds = [], []
@@ -297,15 +317,45 @@ def main():
             with torch.autocast(device_type="cuda", dtype=amp, enabled=amp is not None):
                 logits = model(**enc).view(len(idx), G, R_TR).mean(dim=2)   # 리뷰 점수 평균 = 후보 점수
             loss = torch.nn.functional.cross_entropy(logits, torch.zeros(len(idx), dtype=torch.long, device=device))
+            if not torch.isfinite(loss).item():
+                raise FloatingPointError("Non-finite training loss")
+
             opt.zero_grad(set_to_none=True)
             scaler.scale(loss).backward()          # fp16(Kaggle T4)일 때만 실제로 스케일링, bf16/fp32는 그대로
             scaler.unscale_(opt)
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-            scaler.step(opt); scaler.update(); sched.step()
+            old_scale = scaler.get_scale()
+
+            scaler.step(opt)
+            scaler.update()
+
+            if scaler.get_scale() >= old_scale:
+                sched.step()
+            else:
+                skipped_steps += 1
             losses.append(loss.item())
             if (s + 1) % 100 == 0 or s + 1 == steps:
                 print(f"  ep{ep} step {s + 1}/{steps} loss {np.mean(losses[-100:]):.4f} ({time.time() - t0:.0f}s)", flush=True)
+        torch.cuda.synchronize()
+        train_sec = time.time() - t0
+
+        print(f"Train seconds: {train_sec:.2f}", flush=True)
+        print(f"Optimizer steps: {steps - skipped_steps}/{steps}", flush=True)
+        print(f"Skipped optimizer steps: {skipped_steps}", flush=True)
+        print(
+            f"Peak train memory GiB: "
+            f"{torch.cuda.max_memory_allocated() / 1024**3:.3f}",
+            flush=True,
+        )
+
+        eval_start = time.time()
         ce, m = eval_development(model)
+
+        print(
+            f"Evaluation seconds: {time.time() - eval_start:.2f}",
+            flush=True,
+        )
+
         history.append({"epoch": ep, "train_loss": float(np.mean(losses)), **m, "epoch_sec": round(time.time() - t0)})
         print(f"[ep{ep}] loss {np.mean(losses):.4f} | development R@10 (reranker만) {m['R@10']:.4f} ({time.time() - t0:.0f}s)", flush=True)
         torch.save(model.state_dict(), ckpt / "last.pt")
