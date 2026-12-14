@@ -1,0 +1,146 @@
+{
+  "config": {
+    "exp_id": "DRR_information_v1",
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "init_biencoder": "",
+    "init_crossencoder": "",
+    "arch": "seqcls",
+    "cand": "E16_fusion",
+    "neg_n1": "n1_e16_e31",
+    "n1_mix": "3,3,1",
+    "doc_mode": "words",
+    "field_budgets": "48,12,160,96",
+    "amp": "fp16",
+    "per_review": true,
+    "train_reviews": 3,
+    "neg_files": "dense_E13a_qlen512,bm25_e06",
+    "hn_hi": 30,
+    "n_neg": 7,
+    "q_per_step": 8,
+    "epochs": 1,
+    "lr": 2e-05,
+    "warmup": 0.1,
+    "max_len": 320,
+    "d_words": 120,
+    "K": 50,
+    "eval_bs": 128,
+    "no_grad_ckpt": false,
+    "seed": 42,
+    "ckpt_dir": "/kaggle/working/project/checkpoints",
+    "predict_test": false,
+    "debug_n_train": 0,
+    "debug_n_eval": 0,
+    "drr_mode": "information",
+    "drr_alpha": 0.5,
+    "drr_rho": 0.5,
+    "drr_tau": 0.1,
+    "supervision_cache": "/kaggle/working/project/data/cache/supervision/drr_v1.npz",
+    "validation_protocol": "validation_v1",
+    "validation_split_sha256": "2457428c5d9dd7f0f2084bc37325c3457c0fb20912d79fddcd4b708deb529031",
+    "validation_subset": "development",
+    "supervision_sha256": "df5b12b8924fddac0281ddd3ba214b670ea2b54fdaf84379ee174ba7193d72ba"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 2.7212289254400464,
+      "query_loss": 1.7457126095294953,
+      "review_loss": 1.9510326330396863,
+      "effective_reviews": 2.7236576256222196,
+      "optimizer_steps": 2249,
+      "skipped_steps": 1,
+      "train_sec": 2106.2872478961945,
+      "R@1": 0.3525,
+      "R@10": 0.6859,
+      "R@50": 0.8997,
+      "R@100": 0.9515,
+      "R@200": 0.9791,
+      "MRR": 0.4637,
+      "rank_p50": 3.0,
+      "rank_p90": 50.40000000000009,
+      "n": 1197,
+      "epoch_sec": 2617
+    }
+  ],
+  "best": {
+    "epoch": 1,
+    "R@1": 0.3525,
+    "R@10": 0.6859,
+    "R@50": 0.8997,
+    "R@100": 0.9515,
+    "R@200": 0.9791,
+    "MRR": 0.4637,
+    "rank_p50": 3.0,
+    "rank_p90": 50.40000000000009,
+    "n": 1197
+  },
+  "final": {
+    "lam": 0.5,
+    "cv_R@10": 0.7327,
+    "picks": [
+      0.5,
+      1.0
+    ],
+    "table": [
+      {
+        "lam": 0,
+        "all": 0.6858813700918964,
+        "H1": 0.6906354515050167,
+        "H2": 0.6811352253756261
+      },
+      {
+        "lam": 0.1,
+        "all": 0.7034252297410192,
+        "H1": 0.7090301003344481,
+        "H2": 0.6978297161936561
+      },
+      {
+        "lam": 0.25,
+        "all": 0.7184628237259816,
+        "H1": 0.7290969899665551,
+        "H2": 0.7078464106844741
+      },
+      {
+        "lam": 0.5,
+        "all": 0.7351712614870509,
+        "H1": 0.7424749163879598,
+        "H2": 0.7278797996661102
+      },
+      {
+        "lam": 1.0,
+        "all": 0.7343358395989975,
+        "H1": 0.7374581939799331,
+        "H2": 0.7312186978297162
+      },
+      {
+        "lam": 2.0,
+        "all": 0.7259816207184628,
+        "H1": 0.7240802675585284,
+        "H2": 0.7278797996661102
+      },
+      {
+        "lam": 4.0,
+        "all": 0.7167919799498746,
+        "H1": 0.7140468227424749,
+        "H2": 0.7195325542570952
+      }
+    ],
+    "R@1": 0.3952,
+    "R@10": 0.7352,
+    "R@50": 0.8997,
+    "R@100": 0.9515,
+    "R@200": 0.9791,
+    "MRR": 0.5056,
+    "rank_p50": 3.0,
+    "rank_p90": 50.40000000000009,
+    "n": 1197,
+    "vs_E16_fusion": {
+      "diff": 0.02506265664160401,
+      "ci_lo": 0.00835421888053467,
+      "ci_hi": 0.042606516290726815,
+      "win": 73,
+      "loss": 43
+    }
+  }
+}
