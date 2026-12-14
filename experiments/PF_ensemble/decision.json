@@ -1,0 +1,46 @@
+{
+  "experiment": "PF_minilm_fields",
+  "decision": "not_adopted",
+  "baseline": "R1",
+  "baseline_dev_R@10": 0.7426900584795322,
+  "best_dev_R@10": 0.7451963241436925,
+  "best_vs_R1": {
+    "diff": 0.002506265664160401,
+    "ci_lo": -0.005012531328320802,
+    "ci_hi": 0.010025062656641603,
+    "win": 13,
+    "loss": 10
+  },
+  "weight_cv": {
+    "R@10": 0.7326649958228906,
+    "H1_selected": [
+      0.25,
+      0.25,
+      1,
+      2
+    ],
+    "H2_selected": [
+      1,
+      0.25,
+      1,
+      0.5
+    ],
+    "vs_R1": {
+      "diff": -0.010025062656641603,
+      "ci_lo": -0.02172096908939014,
+      "ci_hi": 0.000835421888053467,
+      "win": 20,
+      "loss": 32
+    }
+  },
+  "reasons": [
+    "Only three additional development hits at best",
+    "Paired bootstrap confidence intervals include zero",
+    "Weight cross-validation underperforms R1",
+    "Additional test inference cost is not justified"
+  ],
+  "checkpoint_preserved": true,
+  "test_inference_performed": false,
+  "audit_evaluated": false,
+  "reconsider_if_new_ensemble_available": true
+}
