@@ -1,0 +1,277 @@
+{
+  "subset": "development",
+  "n": 1197,
+  "baseline": "R1",
+  "baseline_hits": 889,
+  "audit_evaluated": false,
+  "test_evaluated": false,
+  "failure_breakdown": {
+    "success": 889,
+    "rerank_failure": 188,
+    "retrieval_failure": 120
+  },
+  "component_complementarity": {
+    "individual_hits": {
+      "E31": 792,
+      "MiniLM": 829,
+      "Fusion": 850
+    },
+    "oracle_any_component": 964,
+    "all_components_hit": 679,
+    "all_components_miss": 233,
+    "ensemble_miss_but_component_hit": 75,
+    "ensemble_hit_but_all_components_miss": 0,
+    "rerank_failure_rescuable_by_component": 75
+  },
+  "review_supervision": {
+    "success": {
+      "n": 889,
+      "mean_individual_review_hits": 2.782902137232846,
+      "any_review_top10": 877,
+      "all_reviews_top10": 72,
+      "no_review_top10": 12,
+      "review_hit_count_histogram": [
+        12,
+        134,
+        225,
+        254,
+        192,
+        72
+      ]
+    },
+    "rerank_failure": {
+      "n": 188,
+      "mean_individual_review_hits": 0.8882978723404256,
+      "any_review_top10": 119,
+      "all_reviews_top10": 0,
+      "no_review_top10": 69,
+      "review_hit_count_histogram": [
+        69,
+        78,
+        35,
+        5,
+        1,
+        0
+      ]
+    }
+  },
+  "top10_score_margin": {
+    "E31": {
+      "success": {
+        "n": 889,
+        "mean": 1.5261695759543128,
+        "median": 1.3543692452794307,
+        "p10": -0.23141372769372276,
+        "p90": 3.679676521324895
+      },
+      "rerank_failure": {
+        "n": 188,
+        "mean": -0.7444049855800656,
+        "median": -0.7891457223152011,
+        "p10": -1.6935062908541918,
+        "p90": 0.4493487165148323
+      }
+    },
+    "MiniLM": {
+      "success": {
+        "n": 889,
+        "mean": 1.9148674655889428,
+        "median": 1.725977946140615,
+        "p10": 0.032625378113466164,
+        "p90": 4.198367228208645
+      },
+      "rerank_failure": {
+        "n": 188,
+        "mean": -0.8642821351352135,
+        "median": -0.8234384261628469,
+        "p10": -1.8232804390937474,
+        "p90": 0.11139008290255817
+      }
+    },
+    "Fusion": {
+      "success": {
+        "n": 889,
+        "mean": 2.240829004057117,
+        "median": 2.1629942937341653,
+        "p10": 0.21181605450515567,
+        "p90": 4.606770471360362
+      },
+      "rerank_failure": {
+        "n": 188,
+        "mean": -0.826901024168584,
+        "median": -0.8937602141390312,
+        "p10": -1.982399075167126,
+        "p90": 0.16422474932434006
+      }
+    },
+    "R1_ensemble": {
+      "success": {
+        "n": 889,
+        "mean": 10.599959296754964,
+        "median": 9.776884794272636,
+        "p10": 2.128091119422117,
+        "p90": 20.487839385224724
+      },
+      "rerank_failure": {
+        "n": 188,
+        "mean": -3.230743241090804,
+        "median": -2.712214371304192,
+        "p10": -6.264096450082472,
+        "p90": -0.5946563073204552
+      }
+    }
+  },
+  "product_confusion": {
+    "success": {
+      "queries": 889,
+      "title_jaccard": {
+        "n": 8890,
+        "mean": 0.1999671920628185,
+        "median": 0.16666666666666666,
+        "p10": 0.058823529411764705,
+        "p90": 0.38461538461538464
+      },
+      "same_store": {
+        "n": 8874,
+        "mean": 0.1002929907595222,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 1.0
+      },
+      "disjoint_numeric_tokens": {
+        "n": 4328,
+        "mean": 0.8301756007393716,
+        "median": 1.0,
+        "p10": 0.0,
+        "p90": 1.0
+      },
+      "same_known_category": {
+        "n": 4266,
+        "mean": 0.7161275199249882,
+        "median": 1.0,
+        "p10": 0.0,
+        "p90": 1.0
+      }
+    },
+    "rerank_failure": {
+      "queries": 188,
+      "title_jaccard": {
+        "n": 1880,
+        "mean": 0.21751514532060628,
+        "median": 0.2,
+        "p10": 0.06645161290322582,
+        "p90": 0.4
+      },
+      "same_store": {
+        "n": 1878,
+        "mean": 0.03301384451544196,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0
+      },
+      "disjoint_numeric_tokens": {
+        "n": 997,
+        "mean": 0.7883650952858575,
+        "median": 1.0,
+        "p10": 0.0,
+        "p90": 1.0
+      },
+      "same_known_category": {
+        "n": 923,
+        "mean": 0.8234019501625135,
+        "median": 1.0,
+        "p10": 0.0,
+        "p90": 1.0
+      }
+    }
+  },
+  "query_information": {
+    "success": {
+      "mean_review_length": {
+        "n": 889,
+        "mean": 37.06546681664791,
+        "median": 29.0,
+        "p10": 13.760000000000003,
+        "p90": 69.28000000000002
+      },
+      "unique_query_tokens": {
+        "n": 889,
+        "mean": 126.5275590551181,
+        "median": 105.0,
+        "p10": 51.80000000000001,
+        "p90": 225.20000000000005
+      },
+      "gold_title_token_coverage": {
+        "n": 889,
+        "mean": 0.4444613668275377,
+        "median": 0.42857142857142855,
+        "p10": 0.21677018633540376,
+        "p90": 0.7
+      }
+    },
+    "rerank_failure": {
+      "mean_review_length": {
+        "n": 188,
+        "mean": 30.93723404255319,
+        "median": 24.4,
+        "p10": 12.34,
+        "p90": 58.820000000000014
+      },
+      "unique_query_tokens": {
+        "n": 188,
+        "mean": 109.5372340425532,
+        "median": 89.5,
+        "p10": 47.4,
+        "p90": 193.3
+      },
+      "gold_title_token_coverage": {
+        "n": 188,
+        "mean": 0.314866595910284,
+        "median": 0.3021739130434783,
+        "p10": 0.14944444444444444,
+        "p90": 0.5
+      }
+    },
+    "retrieval_failure": {
+      "mean_review_length": {
+        "n": 120,
+        "mean": 31.793333333333333,
+        "median": 25.4,
+        "p10": 12.760000000000002,
+        "p90": 57.28000000000001
+      },
+      "unique_query_tokens": {
+        "n": 120,
+        "mean": 112.30833333333334,
+        "median": 96.0,
+        "p10": 50.0,
+        "p90": 191.9000000000001
+      },
+      "gold_title_token_coverage": {
+        "n": 120,
+        "mean": 0.27038079137094256,
+        "median": 0.23529411764705882,
+        "p10": 0.1111111111111111,
+        "p90": 0.45575757575757586
+      }
+    }
+  },
+  "category_heterogeneity": {
+    "total_categories": 500,
+    "categories_with_at_least_5_queries": 50,
+    "category_recall_distribution": {
+      "n": 50,
+      "mean": 0.7133333333333332,
+      "median": 0.6666666666666666,
+      "p10": 0.4916666666666667,
+      "p90": 0.925
+    },
+    "category_candidate_recall_distribution": {
+      "n": 50,
+      "mean": 0.88,
+      "median": 0.9166666666666666,
+      "p10": 0.6666666666666666,
+      "p90": 1.0
+    }
+  }
+}

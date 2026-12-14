@@ -1,0 +1,97 @@
+{
+  "seed": 42,
+  "training_negative_audit": {
+    "ce_pool": {
+      "queries_sampled": 2000,
+      "total_negatives": 20000,
+      "known_category_count": 9917,
+      "known_category_fraction": 0.49585,
+      "same_category_fraction_among_known": 0.6541292729656146,
+      "mean_title_jaccard": 0.1808739237294185,
+      "median_fusion_rank": 15.0,
+      "outside_top200_fraction": 0.0
+    },
+    "fus_pool": {
+      "queries_sampled": 2000,
+      "total_negatives": 20000,
+      "known_category_count": 8756,
+      "known_category_fraction": 0.4378,
+      "same_category_fraction_among_known": 0.6884422110552764,
+      "mean_title_jaccard": 0.17588941027736452,
+      "median_fusion_rank": 10.0,
+      "outside_top200_fraction": 0.0
+    },
+    "other_pool": {
+      "queries_sampled": 2000,
+      "total_negatives": 300000,
+      "known_category_count": 131043,
+      "known_category_fraction": 0.43681,
+      "same_category_fraction_among_known": 0.46119975885777953,
+      "mean_title_jaccard": 0.10892812715077847,
+      "median_fusion_rank": 96.0,
+      "outside_top200_fraction": 0.0
+    }
+  },
+  "review_signal_audit": {
+    "success": {
+      "n": 889,
+      "signals": {
+        "coverage": {
+          "mean_within_query_spearman": 0.4625538806168244,
+          "correlation_queries": 886,
+          "pooled_spearman": 0.4797626997980367,
+          "signal_selected_review_hit_rate": 0.8303524559430072,
+          "uniform_random_review_hit_rate": 0.5565804274465692,
+          "oracle_review_hit_rate": 0.9865016872890888
+        },
+        "lexical_margin": {
+          "mean_within_query_spearman": 0.27295878995747985,
+          "correlation_queries": 889,
+          "pooled_spearman": 0.31136777856761655,
+          "signal_selected_review_hit_rate": 0.7180352455943007,
+          "uniform_random_review_hit_rate": 0.5565804274465692,
+          "oracle_review_hit_rate": 0.9865016872890888
+        },
+        "length": {
+          "mean_within_query_spearman": 0.1557601815139262,
+          "correlation_queries": 889,
+          "pooled_spearman": 0.15683267578876497,
+          "signal_selected_review_hit_rate": 0.6692913385826772,
+          "uniform_random_review_hit_rate": 0.5565804274465692,
+          "oracle_review_hit_rate": 0.9865016872890888
+        }
+      }
+    },
+    "rerank_failure": {
+      "n": 188,
+      "signals": {
+        "coverage": {
+          "mean_within_query_spearman": -0.014400512591618942,
+          "correlation_queries": 185,
+          "pooled_spearman": -0.05842211701351957,
+          "signal_selected_review_hit_rate": 0.24379432624113473,
+          "uniform_random_review_hit_rate": 0.17765957446808514,
+          "oracle_review_hit_rate": 0.6329787234042553
+        },
+        "lexical_margin": {
+          "mean_within_query_spearman": 0.33873088076503366,
+          "correlation_queries": 188,
+          "pooled_spearman": 0.40872589369293527,
+          "signal_selected_review_hit_rate": 0.28900709219858156,
+          "uniform_random_review_hit_rate": 0.17765957446808514,
+          "oracle_review_hit_rate": 0.6329787234042553
+        },
+        "length": {
+          "mean_within_query_spearman": -0.11896947648917533,
+          "correlation_queries": 188,
+          "pooled_spearman": -0.2087558380394802,
+          "signal_selected_review_hit_rate": 0.17287234042553193,
+          "uniform_random_review_hit_rate": 0.17765957446808514,
+          "oracle_review_hit_rate": 0.6329787234042553
+        }
+      }
+    }
+  },
+  "audit_evaluated": false,
+  "test_evaluated": false
+}
