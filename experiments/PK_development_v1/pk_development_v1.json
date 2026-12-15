@@ -1,0 +1,93 @@
+{
+  "subset": "development",
+  "split_sha256": "2457428c5d9dd7f0f2084bc37325c3457c0fb20912d79fddcd4b708deb529031",
+  "seed": 42,
+  "weights": {
+    "E31": 1,
+    "MiniLM": 2,
+    "Fusion": 2
+  },
+  "results": {
+    "R1_K50": {
+      "R@10": 0.7426900584795322,
+      "hits": 889,
+      "mean_K": 50
+    },
+    "PK75_expanded": {
+      "R@10": 0.7451963241436925,
+      "hits": 892,
+      "diff": 0.002506265664160401,
+      "ci_lo": -0.002506265664160401,
+      "ci_hi": 0.007518796992481203,
+      "win": 7,
+      "loss": 4,
+      "recovered_from_outside50": 3,
+      "recovered_old_rerank_failures": 4,
+      "lost_old_successes": 4,
+      "mean_K": 75.0,
+      "extra_pairs_per_model": 149625
+    },
+    "PK75_anchored": {
+      "R@10": 0.7451963241436925,
+      "hits": 892,
+      "diff": 0.002506265664160401,
+      "ci_lo": 0.0,
+      "ci_hi": 0.005847953216374269,
+      "win": 3,
+      "loss": 0,
+      "recovered_from_outside50": 3,
+      "recovered_old_rerank_failures": 0,
+      "lost_old_successes": 0,
+      "mean_K": 75.0,
+      "extra_pairs_per_model": 149625
+    },
+    "PK100_expanded": {
+      "R@10": 0.7451963241436925,
+      "hits": 892,
+      "diff": 0.002506265664160401,
+      "ci_lo": -0.004177109440267335,
+      "ci_hi": 0.009189640768588136,
+      "win": 9,
+      "loss": 6,
+      "recovered_from_outside50": 5,
+      "recovered_old_rerank_failures": 4,
+      "lost_old_successes": 6,
+      "mean_K": 100.0,
+      "extra_pairs_per_model": 299250
+    },
+    "PK100_anchored": {
+      "R@10": 0.746031746031746,
+      "hits": 893,
+      "diff": 0.003341687552213868,
+      "ci_lo": 0.000835421888053467,
+      "ci_hi": 0.006704260651628958,
+      "win": 4,
+      "loss": 0,
+      "recovered_from_outside50": 4,
+      "recovered_old_rerank_failures": 0,
+      "lost_old_successes": 0,
+      "mean_K": 100.0,
+      "extra_pairs_per_model": 299250
+    },
+    "PK_adaptive": {
+      "R@10": 0.7435254803675856,
+      "hits": 890,
+      "diff": 0.000835421888053467,
+      "ci_lo": 0.0,
+      "ci_hi": 0.002506265664160401,
+      "win": 1,
+      "loss": 0,
+      "recovered_from_outside50": 1,
+      "recovered_old_rerank_failures": 0,
+      "lost_old_successes": 0,
+      "mean_K": 75.02088554720135,
+      "extra_pairs_per_model": 149750,
+      "confidence_signal": "ensemble_top10_boundary_gap",
+      "threshold": 0.25601741338905226,
+      "expanded_queries": 599,
+      "expanded_fraction": 0.5004177109440268
+    }
+  },
+  "audit_evaluated": false,
+  "test_evaluated": false
+}

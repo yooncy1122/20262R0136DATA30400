@@ -1,0 +1,20 @@
+{
+  "decision": "not_adopted",
+  "retained_baseline": "R1",
+  "best_variant": "PK100_anchored",
+  "best_development_R@10": 0.746031746031746,
+  "baseline_R@10": 0.7426900584795322,
+  "gain": 0.003341687552213868,
+  "reasons": [
+    "Positive but small development improvement",
+    "Only four additional successful queries",
+    "High additional inference cost",
+    "Practical improvement target not reached",
+    "Limited time before submission"
+  ],
+  "artifacts_preserved": true,
+  "further_pk_tuning": false,
+  "audit_evaluated": false,
+  "test_evaluated": false,
+  "next_experiment": "FHL_v1"
+}

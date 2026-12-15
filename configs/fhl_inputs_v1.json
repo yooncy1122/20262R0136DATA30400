@@ -1,0 +1,9 @@
+{
+  "r1_checkpoint_sha256": "d7b1b7628e03b72acaa853a8c541c1f61ad83790251991108686e9948f40638b",
+  "reference_files": {
+    "experiments/E16_fusion/run_holdout.npz": "33bd69eb64a4d0c72cd96b467c83c29edcda551f9aa7738ed78608aa153228ff",
+    "experiments/E16_rerank/ce_holdout.npy": "f462361598b8c5aec651b0e0eafa61205a38c1b3a4071bab8eb53754834bf080",
+    "experiments/R1_ft_minilm/ce_holdout.npy": "221e279eebd2045edf61f2a5f69384814cc141be1df40e1848d1dc3347da014a"
+  },
+  "seed": 42
+}

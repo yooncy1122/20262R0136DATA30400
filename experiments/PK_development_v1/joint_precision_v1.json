@@ -1,0 +1,24 @@
+{
+  "top50_old_vs_fresh": {
+    "MAE": 0.020574333180951362,
+    "RMSE": 0.02938883165322635,
+    "P99_abs_error": 0.09939160753603006,
+    "max_abs_error": 0.1693681160504772,
+    "pearson": 0.9999755684266286,
+    "mean_spearman": 0.9996653661464585,
+    "mean_top10_overlap": 0.9921875,
+    "exact_top10_set_match": 0.921875,
+    "top1_match": 1.0
+  },
+  "top100_hybrid_vs_fresh": {
+    "MAE": 0.011224901925634355,
+    "RMSE": 0.019906857325147617,
+    "P99_abs_error": 0.07822684071939404,
+    "max_abs_error": 0.19451857475287326,
+    "pearson": 0.9999891694786559,
+    "mean_spearman": 0.9999156165616561,
+    "mean_top10_overlap": 0.99375,
+    "exact_top10_set_match": 0.9375,
+    "top1_match": 0.984375
+  }
+}
