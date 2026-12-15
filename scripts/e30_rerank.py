@@ -73,6 +73,10 @@ def args():
     ap.add_argument("--K", type=int, default=50, help="다시 정렬할 후보 수")
     ap.add_argument("--eval_bs", type=int, default=128)
     ap.add_argument("--no_grad_ckpt", action="store_true")
+    ap.add_argument("--ema", type=float, default=0.0,
+                    help="temporal ensemble(6강): 가중치 EMA 감쇠율. 0이면 끔. 예: 0.999")
+    ap.add_argument("--cons_w", type=float, default=0.0,
+                    help="consistency regularization(6강): 리뷰 부분집합 두 개의 예측을 맞추는 loss 가중치. 0이면 끔")
     ap.add_argument("--seed", type=int, default=SEED)
     ap.add_argument("--ckpt_dir", default=os.environ.get("CKPT_DIR", str(PROJECT_DIR / "checkpoints")))
     ap.add_argument("--predict_test", action="store_true")
@@ -134,11 +138,11 @@ def main():
     r_hold = [review_list(t) for t in hold]
     print(f"candidates: {a.cand} top-{a.K} | ceiling R@{a.K} {float((F['gold_rank'] <= a.K).mean()):.4f}", flush=True)
 
-    def eval_holdout(model):
+    def eval_holdout(model, tag="last"):
         if a.per_review:
             per = score_candidates_per_review(model, tok, r_hold, F["top_idx"], D, a.K, a.max_len, a.d_words,
                                               a.eval_bs, device, amp)
-            np.save(out / "ce_holdout_reviews_last.npy", per.astype(np.float16))
+            np.save(out / f"ce_holdout_reviews_{tag}.npy", per.astype(np.float16))
             ce = per.mean(axis=2)
         else:
             ce = score_candidates(model, tok, q_hold, F["top_idx"], D, a.K, a.max_len, a.d_words, a.eval_bs, device, amp)
@@ -194,13 +198,23 @@ def main():
         print(f"init from cross-encoder {a.init_crossencoder}", flush=True)
     R_TR = a.train_reviews if a.per_review else 1
     print(f"input: {'리뷰별 (학습 ' + str(R_TR) + '개, 평가 5개 평균)' if a.per_review else '리뷰 5개 묶음'} | max_len {a.max_len}", flush=True)
+    ema_model = None
+    if a.ema > 0:
+        import copy
+        ema_model = copy.deepcopy(model).eval()
+        for q in ema_model.parameters():
+            q.requires_grad_(False)
+        print(f"temporal ensemble(EMA) 사용: decay {a.ema}", flush=True)
+    if a.cons_w > 0:
+        assert a.per_review and R_TR >= 2, "consistency는 --per_review이고 train_reviews >= 2일 때만"
+        print(f"consistency regularization 사용: beta {a.cons_w} (리뷰 {R_TR // 2}개 vs {R_TR - R_TR // 2}개)", flush=True)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.01)
     steps = len(tr) // a.q_per_step
     sched = get_linear_schedule_with_warmup(opt, int(steps * a.epochs * a.warmup), steps * a.epochs)
     rng = np.random.default_rng(a.seed)
     scaler = torch.cuda.amp.GradScaler(enabled=(amp == torch.float16))
     G = 1 + a.n_neg
-    history, best = [], {"R@10": -1}
+    history, best, gstep = [], {"R@10": -1}, 0
     if a.epochs == 0:   # R1-ZS: 학습 없이 지금 가중치 그대로 평가 (미리 학습된 ranking CE 진단용)
         t0 = time.time()
         ce, m = eval_holdout(model)
@@ -215,7 +229,7 @@ def main():
     for ep in range(1, a.epochs + 1):
         model.train()
         perm = rng.permutation(len(tr))
-        t0, losses = time.time(), []
+        t0, losses, cons_log = time.time(), [], []
         for s in range(steps):
             idx = perm[s * a.q_per_step:(s + 1) * a.q_per_step]
             qs, ds = [], []
@@ -232,26 +246,57 @@ def main():
                         qs.append(q); ds.append(D[r])
             enc = tokenize_pairs(tok, qs, ds, a.max_len, a.d_words, device)
             with torch.autocast(device_type="cuda", dtype=amp, enabled=amp is not None):
-                logits = model(**enc).view(len(idx), G, R_TR).mean(dim=2)   # 리뷰 점수 평균 = 후보 점수
+                per_logit = model(**enc).view(len(idx), G, R_TR)
+            logits = per_logit.mean(dim=2)                                  # 리뷰 점수 평균 = 후보 점수
             loss = torch.nn.functional.cross_entropy(logits, torch.zeros(len(idx), dtype=torch.long, device=device))
+            lc = 0.0
+            if a.cons_w > 0:        # 같은 query의 리뷰 부분집합 두 개가 같은 순위를 내도록 (추가 forward 없음)
+                h = R_TR // 2
+                la = torch.log_softmax(per_logit[:, :, :h].mean(dim=2).float(), dim=1)
+                lb = torch.log_softmax(per_logit[:, :, h:].mean(dim=2).float(), dim=1)
+                kl = torch.nn.functional.kl_div
+                cons = 0.5 * (kl(lb, la.detach(), log_target=True, reduction="batchmean")
+                              + kl(la, lb.detach(), log_target=True, reduction="batchmean"))
+                loss = loss + a.cons_w * cons
+                lc = float(cons.detach())
             opt.zero_grad(set_to_none=True)
             scaler.scale(loss).backward()          # fp16(Kaggle T4)일 때만 실제로 스케일링, bf16/fp32는 그대로
             scaler.unscale_(opt)
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             scaler.step(opt); scaler.update(); sched.step()
-            losses.append(loss.item())
+            if ema_model is not None:       # 초반에는 천천히 따라가도록 감쇠율을 키워 간다
+                gstep += 1
+                d = min(a.ema, (1 + gstep) / (10 + gstep))
+                with torch.no_grad():
+                    for pe, pm in zip(ema_model.parameters(), model.parameters()):
+                        pe.mul_(d).add_(pm.detach(), alpha=1 - d)
+                    for be, bm in zip(ema_model.buffers(), model.buffers()):
+                        be.copy_(bm)
+            losses.append(loss.item()); cons_log.append(lc)
             if (s + 1) % 100 == 0 or s + 1 == steps:
-                print(f"  ep{ep} step {s + 1}/{steps} loss {np.mean(losses[-100:]):.4f} ({time.time() - t0:.0f}s)", flush=True)
-        ce, m = eval_holdout(model)
-        history.append({"epoch": ep, "train_loss": float(np.mean(losses)), **m, "epoch_sec": round(time.time() - t0)})
-        print(f"[ep{ep}] loss {np.mean(losses):.4f} | holdout R@10 (reranker만) {m['R@10']:.4f} ({time.time() - t0:.0f}s)", flush=True)
+                extra = f" cons {np.mean(cons_log[-100:]):.4f}" if a.cons_w > 0 else ""
+                print(f"  ep{ep} step {s + 1}/{steps} loss {np.mean(losses[-100:]):.4f}{extra} ({time.time() - t0:.0f}s)", flush=True)
+        runs = [("student", model, *eval_holdout(model, "last"))]
+        if ema_model is not None:
+            runs.append(("ema", ema_model, *eval_holdout(ema_model, "ema")))
+        which, won, ce, m = max(runs, key=lambda r: r[3]["R@10"])
+        row = {"epoch": ep, "train_loss": float(np.mean(losses)), **m, "which": which,
+               "epoch_sec": round(time.time() - t0)}
+        if a.cons_w > 0:
+            row["cons_loss"] = float(np.mean(cons_log))
+        if ema_model is not None:
+            row["R@10_by"] = {k: v["R@10"] for k, _, _, v in runs}
+        history.append(row)
+        by = " | ".join(f"{k} {v['R@10']:.4f}" for k, _, _, v in runs) if ema_model is not None else f"{m['R@10']:.4f}"
+        print(f"[ep{ep}] loss {np.mean(losses):.4f} | holdout R@10 (reranker만) {by} ({time.time() - t0:.0f}s)", flush=True)
         torch.save(model.state_dict(), ckpt / "last.pt")
         if m["R@10"] > best["R@10"]:
-            best = {"epoch": ep, **m}
-            torch.save(model.state_dict(), ckpt / "best.pt")
+            best = {"epoch": ep, **m, "which": which}
+            torch.save(won.state_dict(), ckpt / "best.pt")
             np.save(out / "ce_holdout.npy", ce)
             if a.per_review:
-                os.replace(out / "ce_holdout_reviews_last.npy", out / "ce_holdout_reviews.npy")
+                os.replace(out / f"ce_holdout_reviews_{'ema' if which == 'ema' else 'last'}.npy",
+                           out / "ce_holdout_reviews.npy")
         with open(out / "history.json", "w", encoding="utf-8") as f:
             json.dump({"config": vars(a), "history": history, "best": best}, f, ensure_ascii=False, indent=2)
 
