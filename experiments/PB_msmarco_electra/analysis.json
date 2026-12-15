@@ -1,0 +1,311 @@
+{
+  "exp_id": "PB_msmarco_electra",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.407,
+    "R@10": 0.7439,
+    "R@50": 0.9053,
+    "R@100": 0.9529,
+    "R@200": 0.9779,
+    "MRR": 0.5208,
+    "rank_p50": 2.0,
+    "rank_p90": 47.600000000000136,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 1484,
+      "share": 0.7439
+    },
+    "near miss (11~50위)": {
+      "n": 322,
+      "share": 0.1614
+    },
+    "mid miss (51~200위)": {
+      "n": 145,
+      "share": 0.0727
+    },
+    "far miss (200위 밖)": {
+      "n": 44,
+      "share": 0.0221
+    }
+  },
+  "paired": {
+    "base": "E16_fusion",
+    "win": 124,
+    "loss": 34,
+    "net": 90
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.604,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.679,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 1.0,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.567,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.8,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.829,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.77,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.75,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.75,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.633,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.818,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.685,
+        "n": 499
+      },
+      "Q2": {
+        "R@10": 0.703,
+        "n": 499
+      },
+      "Q3": {
+        "R@10": 0.771,
+        "n": 498
+      },
+      "Q4 김": {
+        "R@10": 0.816,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.701,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.939,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.732,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.781,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.742,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.797,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.767,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.711,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 511,
+    "top1 같은 store 비율": 0.029,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.186,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.558,
+    "실패 query의 리뷰-정답 overlap 평균": 0.137,
+    "성공 query의 리뷰-정답 overlap 평균": 0.143
+  },
+  "tags": {
+    "변형 상품": 2,
+    "경쟁 상품 우세": 145,
+    "메타데이터 부족": 24,
+    "lexical 신호 약함": 82,
+    "단서 희석": 114,
+    "기타": 144
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR02068",
+      "rank": 6,
+      "tag": null,
+      "gold_id": "I38796",
+      "gold_title": "Cookie Press Kit - Plastic Cookie Gun Set with 12 Discs and 6 Icing Tips - by SveBake - 30% OFF on Mother's Da",
+      "gold_store": "SveBake",
+      "top1_id": "I06156",
+      "top1_title": "OXO Cookie Press with Storage Box, Clear",
+      "top1_store": "OXO",
+      "ov_gold": 0.112,
+      "ov_top1": 0.066
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15747",
+      "rank": 2,
+      "tag": null,
+      "gold_id": "I47316",
+      "gold_title": "Heavy Cheese Slicer Plane with Adjustable Roller",
+      "gold_store": "Symak",
+      "top1_id": "I03991",
+      "top1_title": "Cheese Slicer With Adjustable Thickness - Wire Cheese Slicer For Mozzarella Cheese, Cheddar Cheese, Gouda Chee",
+      "top1_store": "BOSKA",
+      "ov_gold": 0.11,
+      "ov_top1": 0.143
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08606",
+      "rank": 37,
+      "tag": "단서 희석",
+      "gold_id": "I28318",
+      "gold_title": "Konsait 50Pack Cake Stencil Templates Decoration, Reusable Cake Cookies Baking Painting Journal Mold Tools, De",
+      "gold_store": "Konsait",
+      "top1_id": "I49318",
+      "top1_title": "The Crafters Workshop Cookie Stencils for Decorating or Airbrush, Food Safe Reusable Templates for Cakes, Cupc",
+      "top1_store": "The Crafters Workshop",
+      "ov_gold": 0.191,
+      "ov_top1": 0.162
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08453",
+      "rank": 48,
+      "tag": "기타",
+      "gold_id": "I46456",
+      "gold_title": "iDesign York Metal Soap Saver, Holder Tray for Bathroom Counter, Shower, Kitchen, 4\" x 5.5\" x 1.5\", Brushed St",
+      "gold_store": "iDesign",
+      "top1_id": "I12434",
+      "top1_title": "White Enamel Soap Dish with Black Lettering",
+      "top1_store": "VIPSSCI",
+      "ov_gold": 0.165,
+      "ov_top1": 0.071
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR12077",
+      "rank": 1000000,
+      "tag": "lexical 신호 약함",
+      "gold_id": "I09129",
+      "gold_title": "Amazon Basics Wood Platform Bed - Rustic Finish - No Box Spring Needed - Strong Wood Slat Support, King",
+      "gold_store": "Amazon Basics",
+      "top1_id": "I11216",
+      "top1_title": "Casper Sleep Box Spring Foundation for California King Mattress",
+      "top1_store": "Casper",
+      "ov_gold": 0.054,
+      "ov_top1": 0.124
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR01735",
+      "rank": 1000000,
+      "tag": "단서 희석",
+      "gold_id": "I20157",
+      "gold_title": "Final Friday Nautical Shower Curtain Teal Sea Turtles Theme Fabric Beach Bathroom Blue Ocean Decor Sets with G",
+      "gold_store": "Final Friday",
+      "top1_id": "I04435",
+      "top1_title": "SD SDLIVING Aviation Blue Nautical Ocean Fabric Shower Curtain,Navy Shower Curtains for Bathroom,Printed Bathr",
+      "top1_store": "SD SDLIVING",
+      "ov_gold": 0.08,
+      "ov_top1": 0.14
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR02272",
+      "rank": 7,
+      "tag": null,
+      "gold_id": "I06211",
+      "gold_title": "XUFLY 4Pcs 11x11 Real Glass Wood Frame Black with 2x Mat Matted Fit Pictures Photo 8x8 4x4 Desktop Stand or Wa",
+      "gold_store": "XUFLY",
+      "top1_id": "I29896",
+      "top1_title": "Golden State Art, 12x16 Frame, Picture Frames for Wall Display 8x12 Photo/Poster, Picture Painting/Print, Wedd",
+      "top1_store": "Golden State Art",
+      "ov_gold": 0.133,
+      "ov_top1": 0.086
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR10192",
+      "rank": 8,
+      "tag": null,
+      "gold_id": "I40449",
+      "gold_title": "Corelle Coordinates by Reston Lloyd Chutney Acrylic Juice Glasses, 8-Ounce, Set of 6",
+      "gold_store": "Reston Lloyd",
+      "top1_id": "I18759",
+      "top1_title": "Youngever 9 Pack 9-ounce Plastic Drinking Tumblers, Plastic Glasses, Reusable Plastic Cups, Unbreakable Glasse",
+      "top1_store": "Youngever",
+      "ov_gold": 0.104,
+      "ov_top1": 0.188
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14087",
+      "rank": 12,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I25814",
+      "gold_title": "Annaklin Roll Up Dish Drying Rack for Sink Corner, Triangle Heavy Duty Heat Resistant Over The Sink Drying Rac",
+      "gold_store": "Annaklin",
+      "top1_id": "I49760",
+      "top1_title": "Roll Up Dish Drying Rack - Large Silicone Dish Drying Rack Over The Sink Kitchen (20.5\" x 13\") - Foldable Farm",
+      "top1_store": "di Oro Living",
+      "ov_gold": 0.188,
+      "ov_top1": 0.211
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR15648",
+      "rank": 12,
+      "tag": "메타데이터 부족",
+      "gold_id": "I31416",
+      "gold_title": "Blue Sky Furniture Bar Height Event Table 32\" #590449",
+      "gold_store": "Blue Sky Furniture",
+      "top1_id": "I47739",
+      "top1_title": "Ming's Mark TA-8103 35 X 25 X 27 Two Bench Aluminum Folding Table",
+      "top1_store": "Ming's Mark",
+      "ov_gold": 0.025,
+      "ov_top1": 0.008
+    }
+  ]
+}
