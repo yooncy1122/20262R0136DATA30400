@@ -1,0 +1,311 @@
+{
+  "exp_id": "LA_pairwise",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.3955,
+    "R@10": 0.7218,
+    "R@50": 0.9053,
+    "R@100": 0.9529,
+    "R@200": 0.9779,
+    "MRR": 0.5066,
+    "rank_p50": 2.0,
+    "rank_p90": 47.600000000000136,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 1440,
+      "share": 0.7218
+    },
+    "near miss (11~50위)": {
+      "n": 366,
+      "share": 0.1835
+    },
+    "mid miss (51~200위)": {
+      "n": 145,
+      "share": 0.0727
+    },
+    "far miss (200위 밖)": {
+      "n": 44,
+      "share": 0.0221
+    }
+  },
+  "paired": {
+    "base": "E16_fusion",
+    "win": 97,
+    "loss": 51,
+    "net": 46
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.604,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.536,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 1.0,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.553,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.767,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.795,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.749,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.75,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.75,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.571,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.836,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.663,
+        "n": 499
+      },
+      "Q2": {
+        "R@10": 0.685,
+        "n": 499
+      },
+      "Q3": {
+        "R@10": 0.755,
+        "n": 498
+      },
+      "Q4 김": {
+        "R@10": 0.784,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.677,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.922,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.708,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.765,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.72,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.772,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.746,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.687,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 555,
+    "top1 같은 store 비율": 0.023,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.183,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.589,
+    "실패 query의 리뷰-정답 overlap 평균": 0.137,
+    "성공 query의 리뷰-정답 overlap 평균": 0.144
+  },
+  "tags": {
+    "변형 상품": 0,
+    "경쟁 상품 우세": 168,
+    "메타데이터 부족": 29,
+    "lexical 신호 약함": 89,
+    "단서 희석": 119,
+    "기타": 150
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR02014",
+      "rank": 2,
+      "tag": null,
+      "gold_id": "I01448",
+      "gold_title": "Yx space Wooden Shirt Coat Hangers with Anti-Rust Chrome Hook 5 Pack, Smooth Natural Adult Hangers for Jacket,",
+      "gold_store": "Yx space",
+      "top1_id": "I47803",
+      "top1_title": "StorageWorks 20 Pack Wooden Coat Hanger, Heavy Duty Clothes Hangers, Wood Hangers for Shirts, Jackets, Pants, ",
+      "top1_store": "StorageWorks",
+      "ov_gold": 0.158,
+      "ov_top1": 0.138
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15778",
+      "rank": 2,
+      "tag": null,
+      "gold_id": "I23425",
+      "gold_title": "Ujoy Creative Skull Flowers Sculpture 8.1'' Human Head Skeleton Statue Collectible Halloween Decoration Home D",
+      "gold_store": "UJOY",
+      "top1_id": "I37334",
+      "top1_title": "Resin Human Skull Statues Halloween Decor Skeleton Outdoor Human Skull Model Golden Home Decoration",
+      "top1_store": "SEKKVY",
+      "ov_gold": 0.094,
+      "ov_top1": 0.109
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08769",
+      "rank": 22,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I35787",
+      "gold_title": "DURASPACE 28\" x 20\" Led Lighted Bathroom Mirror Dimmable Electric Vanity Mirror 6500K Touch Switch Memory Mirr",
+      "gold_store": "DURASPACE",
+      "top1_id": "I07257",
+      "top1_title": "Keonjinn LED Bathroom Mirror, 60 x 28 Inch Bathroom Mirror with Front Lights, Lighted Vanity Mirror,Wall Mount",
+      "top1_store": "Keonjinn",
+      "ov_gold": 0.155,
+      "ov_top1": 0.196
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08662",
+      "rank": 16,
+      "tag": "기타",
+      "gold_id": "I49677",
+      "gold_title": "Large Glass Water Pitcher, 68 Ounces / 2000 Milliliters Tea Kettle with Removable Stainless Steel Infuser Lid ",
+      "gold_store": "WParadise",
+      "top1_id": "I43387",
+      "top1_title": "Five Star 5.2 ph Stabilizer - 1 lbs - Lock Mash & Kettle Water at 5.2 pH",
+      "top1_store": "Five Star",
+      "ov_gold": 0.205,
+      "ov_top1": 0.128
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR12077",
+      "rank": 1000000,
+      "tag": "lexical 신호 약함",
+      "gold_id": "I09129",
+      "gold_title": "Amazon Basics Wood Platform Bed - Rustic Finish - No Box Spring Needed - Strong Wood Slat Support, King",
+      "gold_store": "Amazon Basics",
+      "top1_id": "I18508",
+      "top1_title": "Mantua Premium Platform Bed Base in Silver, Replaces Box Spring and Bed Frame",
+      "top1_store": "Mantua Manufacturing",
+      "ov_gold": 0.054,
+      "ov_top1": 0.101
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR01735",
+      "rank": 1000000,
+      "tag": "단서 희석",
+      "gold_id": "I20157",
+      "gold_title": "Final Friday Nautical Shower Curtain Teal Sea Turtles Theme Fabric Beach Bathroom Blue Ocean Decor Sets with G",
+      "gold_store": "Final Friday",
+      "top1_id": "I17127",
+      "top1_title": "Laura Ashley - Blue Scattered Butterflies PEVA Shower Curtain, Elegant Bathroom Décor, Measures 70\" x 72\", Wat",
+      "top1_store": "Laura Ashley",
+      "ov_gold": 0.08,
+      "ov_top1": 0.16
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR02141",
+      "rank": 8,
+      "tag": null,
+      "gold_id": "I31077",
+      "gold_title": "Replacement Vacuum Cleaner Accessories for 1 1/4 inch or 1 3/8 inch Mini Brush Kit for Home Air Vents Corner",
+      "gold_store": "Hotamb",
+      "top1_id": "I45640",
+      "top1_title": "Universal Vacuum Hose Adapter Kit Vac Reducer Attachment Flexible Rubber Vacuum Cleaner Hose Adapter Dust Coll",
+      "top1_store": "Mountain Trades",
+      "ov_gold": 0.19,
+      "ov_top1": 0.197
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR09965",
+      "rank": 8,
+      "tag": null,
+      "gold_id": "I19755",
+      "gold_title": "Discovery World Furniture Twin Over Full Stair Stepper Bed with Trundle in White Finish",
+      "gold_store": "Discovery World Furniture",
+      "top1_id": "I01615",
+      "top1_title": "Discovery World Furniture Mission Twin Over Full Staircase Bunk Bed with Trundle in Honey Finish",
+      "top1_store": "Discovery World Furniture",
+      "ov_gold": 0.092,
+      "ov_top1": 0.051
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14182",
+      "rank": 27,
+      "tag": "lexical 신호 약함",
+      "gold_id": "I02930",
+      "gold_title": "Umbra Beleaf Paper Towel Holder",
+      "gold_store": "Umbra",
+      "top1_id": "I08832",
+      "top1_title": "Zulay Stainless Steel Paper Towel Holder - Standing Paper Towel Holder Countertop Roll Dispenser for Standard ",
+      "top1_store": "Zulay Kitchen",
+      "ov_gold": 0.074,
+      "ov_top1": 0.191
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14849",
+      "rank": 24,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I42108",
+      "gold_title": "CHULUX Single Serve Coffee Maker,One Button Operation with Auto Shut-Off for Coffee and Tea with 5 to 12 Ounce",
+      "gold_store": "CHULUX",
+      "top1_id": "I38799",
+      "top1_title": "Mr. Coffee Single Serve 40 oz. Coffee Brewer, Black",
+      "top1_store": "Mr. Coffee",
+      "ov_gold": 0.093,
+      "ov_top1": 0.108
+    }
+  ]
+}

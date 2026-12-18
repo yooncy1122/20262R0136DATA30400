@@ -1,0 +1,311 @@
+{
+  "exp_id": "LA_pointwise",
+  "split": "holdout",
+  "metrics": {
+    "R@1": 0.3945,
+    "R@10": 0.7283,
+    "R@50": 0.9053,
+    "R@100": 0.9529,
+    "R@200": 0.9779,
+    "MRR": 0.508,
+    "rank_p50": 2.0,
+    "rank_p90": 47.0,
+    "n": 1995
+  },
+  "buckets": {
+    "hit (1~10위)": {
+      "n": 1453,
+      "share": 0.7283
+    },
+    "near miss (11~50위)": {
+      "n": 353,
+      "share": 0.1769
+    },
+    "mid miss (51~200위)": {
+      "n": 145,
+      "share": 0.0727
+    },
+    "far miss (200위 밖)": {
+      "n": 44,
+      "share": 0.0221
+    }
+  },
+  "paired": {
+    "base": "E16_fusion",
+    "win": 111,
+    "loss": 52,
+    "net": 59
+  },
+  "slices": {
+    "L1": {
+      "Bath": {
+        "R@10": 0.597,
+        "n": 134
+      },
+      "Bedding": {
+        "R@10": 0.536,
+        "n": 28
+      },
+      "Dinnerware & Serveware": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Event & Party Supplies": {
+        "R@10": 1.0,
+        "n": 6
+      },
+      "Furniture": {
+        "R@10": 0.549,
+        "n": 215
+      },
+      "Heating, Cooling & Air Quality": {
+        "R@10": 0.8,
+        "n": 30
+      },
+      "Home Décor Products": {
+        "R@10": 0.809,
+        "n": 298
+      },
+      "Kids' Home Store": {
+        "R@10": 1.0,
+        "n": 2
+      },
+      "Kitchen & Dining": {
+        "R@10": 0.757,
+        "n": 1164
+      },
+      "Pinzon by Amazon": {
+        "R@10": 0.75,
+        "n": 4
+      },
+      "Small Appliance Parts & Accessories": {
+        "R@10": 0.625,
+        "n": 8
+      },
+      "Storage & Organization": {
+        "R@10": 0.612,
+        "n": 49
+      },
+      "Vacuums & Floor Care": {
+        "R@10": 0.836,
+        "n": 55
+      }
+    },
+    "len_q": {
+      "Q1 짧음": {
+        "R@10": 0.665,
+        "n": 499
+      },
+      "Q2": {
+        "R@10": 0.695,
+        "n": 499
+      },
+      "Q3": {
+        "R@10": 0.757,
+        "n": 498
+      },
+      "Q4 김": {
+        "R@10": 0.796,
+        "n": 499
+      }
+    },
+    "store_mentioned": {
+      "False": {
+        "R@10": 0.682,
+        "n": 1634
+      },
+      "True": {
+        "R@10": 0.936,
+        "n": 361
+      }
+    },
+    "has_num_unit": {
+      "False": {
+        "R@10": 0.715,
+        "n": 1506
+      },
+      "True": {
+        "R@10": 0.769,
+        "n": 489
+      }
+    },
+    "in_variant_group": {
+      "False": {
+        "R@10": 0.727,
+        "n": 1916
+      },
+      "True": {
+        "R@10": 0.772,
+        "n": 79
+      }
+    },
+    "desc_empty": {
+      "False": {
+        "R@10": 0.754,
+        "n": 1175
+      },
+      "True": {
+        "R@10": 0.691,
+        "n": 820
+      }
+    }
+  },
+  "confuser": {
+    "n_fail": 542,
+    "top1 같은 store 비율": 0.028,
+    "top1-정답 title 유사도 평균(Jaccard)": 0.188,
+    "리뷰-top1 overlap > 리뷰-정답 overlap 비율": 0.583,
+    "실패 query의 리뷰-정답 overlap 평균": 0.139,
+    "성공 query의 리뷰-정답 overlap 평균": 0.143
+  },
+  "tags": {
+    "변형 상품": 2,
+    "경쟁 상품 우세": 162,
+    "메타데이터 부족": 27,
+    "lexical 신호 약함": 86,
+    "단서 희석": 111,
+    "기타": 154
+  },
+  "cases": [
+    {
+      "group": "성공",
+      "query_id": "TR02055",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I09329",
+      "gold_title": "iCustomRug Anti Fatigue Kitchen Mat with Durable textalene Surface, for Comfort While Standing in Kitchen, Bat",
+      "gold_store": "iCustomRug",
+      "top1_id": "I09329",
+      "top1_title": "iCustomRug Anti Fatigue Kitchen Mat with Durable textalene Surface, for Comfort While Standing in Kitchen, Bat",
+      "top1_store": "iCustomRug",
+      "ov_gold": 0.159,
+      "ov_top1": 0.159
+    },
+    {
+      "group": "성공",
+      "query_id": "TR15786",
+      "rank": 1,
+      "tag": null,
+      "gold_id": "I20071",
+      "gold_title": "Purtribe Water Bottle Cleaning Scrubbing Brush, Stainless Steel Bottle Brush, Compatible with Sport Bottles, T",
+      "gold_store": "Purtribe",
+      "top1_id": "I20071",
+      "top1_title": "Purtribe Water Bottle Cleaning Scrubbing Brush, Stainless Steel Bottle Brush, Compatible with Sport Bottles, T",
+      "top1_store": "Purtribe",
+      "ov_gold": 0.207,
+      "ov_top1": 0.207
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08357",
+      "rank": 16,
+      "tag": "기타",
+      "gold_id": "I05070",
+      "gold_title": "Bamboo Salt and Pepper Box, Divided Salt Cellar with Swivel Lid and Spoon, Salt Storage Box with Magnetic Lid ",
+      "gold_store": "EDENMS",
+      "top1_id": "I02509",
+      "top1_title": "Forked Up Art S01 Spoon Salt and Pepper Stand Table Topper",
+      "top1_store": "Forked Up Art",
+      "ov_gold": 0.27,
+      "ov_top1": 0.162
+    },
+    {
+      "group": "near miss",
+      "query_id": "TR08297",
+      "rank": 21,
+      "tag": "단서 희석",
+      "gold_id": "I02594",
+      "gold_title": "6 Pack Chef Fridge Magnet Refrigerator Magnets, Italian French Chef Figurine Statue Home Kitchen Restaurant De",
+      "gold_store": "fzbali",
+      "top1_id": "I05947",
+      "top1_title": "Feadem 10pcs Fridge Magnets Set, 3D Resin Magnet Refrigerator Stickers, Cute Food Shaped Magnets Home Refriger",
+      "top1_store": "Feadem",
+      "ov_gold": 0.102,
+      "ov_top1": 0.203
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR12077",
+      "rank": 1000000,
+      "tag": "lexical 신호 약함",
+      "gold_id": "I09129",
+      "gold_title": "Amazon Basics Wood Platform Bed - Rustic Finish - No Box Spring Needed - Strong Wood Slat Support, King",
+      "gold_store": "Amazon Basics",
+      "top1_id": "I05072",
+      "top1_title": "ANBLIZE Bed Frame Full Size with Heavy Duty Steel Slat,High Platform Metal Bed Frames,9-Leg Support 14 Inch Be",
+      "top1_store": "ANBLIZE",
+      "ov_gold": 0.054,
+      "ov_top1": 0.109
+    },
+    {
+      "group": "far miss",
+      "query_id": "TR01735",
+      "rank": 1000000,
+      "tag": "단서 희석",
+      "gold_id": "I20157",
+      "gold_title": "Final Friday Nautical Shower Curtain Teal Sea Turtles Theme Fabric Beach Bathroom Blue Ocean Decor Sets with G",
+      "gold_store": "Final Friday",
+      "top1_id": "I04435",
+      "top1_title": "SD SDLIVING Aviation Blue Nautical Ocean Fabric Shower Curtain,Navy Shower Curtains for Bathroom,Printed Bathr",
+      "top1_store": "SD SDLIVING",
+      "ov_gold": 0.08,
+      "ov_top1": 0.14
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR02268",
+      "rank": 8,
+      "tag": null,
+      "gold_id": "I34249",
+      "gold_title": "COTTON CRAFT - Wooden Decorative Serving Tray - Distressed silver finish - Size: 17 x 13 x 2.5 Inches - Intric",
+      "gold_store": "COTTON CRAFT",
+      "top1_id": "I20447",
+      "top1_title": "Deco 79 Teak Wood Handmade Live Edge Tray, 27\" x 6\" x 3\", Brown",
+      "top1_store": "Deco 79",
+      "ov_gold": 0.04,
+      "ov_top1": 0.089
+    },
+    {
+      "group": "새로 맞힘",
+      "query_id": "TR10785",
+      "rank": 5,
+      "tag": null,
+      "gold_id": "I11399",
+      "gold_title": "WaxonWare 11 Inch Ceramic Nonstick Frying Pan/Nonstick Skillet, Large Anti-Warp Non-Toxic PTFE PFOA Free Grani",
+      "gold_store": "WaxonWare",
+      "top1_id": "I27841",
+      "top1_title": "Made In Cookware - 12\" Non Stick Frying Pan (Graphite) - Made Without PFOA - 5 Ply Stainless Clad Nonstick - P",
+      "top1_store": "Made In",
+      "ov_gold": 0.158,
+      "ov_top1": 0.053
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR14581",
+      "rank": 12,
+      "tag": "기타",
+      "gold_id": "I33873",
+      "gold_title": "InterDesign Axis Kitchen Dish Drainer Rack for Drying Glasses, Silverware, Bowls, Plates - Satin/Clear",
+      "gold_store": "InterDesign",
+      "top1_id": "I18979",
+      "top1_title": "InterDesign Rain Kitchen Sink Suction Holder for Sponges, Scrubbers, Soap - Clear",
+      "top1_store": "InterDesign",
+      "ov_gold": 0.095,
+      "ov_top1": 0.076
+    },
+    {
+      "group": "새로 틀림",
+      "query_id": "TR15417",
+      "rank": 13,
+      "tag": "경쟁 상품 우세",
+      "gold_id": "I04213",
+      "gold_title": "MORCART Inspirational Magnets for Fridge Cute Butterfly Motivational Quote Refrigerator Magnets Decorative for",
+      "gold_store": "MORCART",
+      "top1_id": "I34587",
+      "top1_title": "Fridge Magnet, Push Pin Magnets for Whiteboard, 50 Pcs Refrigerator Magnets Fridge, Strong Magnets for whitebo",
+      "top1_store": "Sure Home",
+      "ov_gold": 0.13,
+      "ov_top1": 0.25
+    }
+  ]
+}
