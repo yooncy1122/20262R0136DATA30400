@@ -18,7 +18,7 @@ bash run_all.sh
 
 끝나면 `submissions/PA_electra_fields_combo3/2023150427_final.csv`가 만들어지고, 스크립트가 sha256을 출력한다. Kaggle에 제출한 파일과 같아야 한다.
 
-- 기대 sha256: `TODO-제출한 CSV의 해시를 여기에 적는다`
+- 기대 sha256: `96e562c17f49924d75fc3fd731c412638fc8bd9a825572c90410d244b501bdc4`
 
 이 모드는 저장소에 포함된 중간 산출물만 쓴다. GPU도, 외부 다운로드도 필요 없다.
 
