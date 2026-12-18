@@ -37,7 +37,8 @@ bash run_all.sh train       # 전체 학습부터. GPU 약 40시간
 
 두 모드 모두 checkpoint가 필요하다. 아래 링크에서 받아 `checkpoints/` 아래에 풀거나, 환경 변수 `CKPT_DIR`로 경로를 지정한다.
 
-- checkpoint 다운로드: `TODO-Google Drive 링크`
+- checkpoint 다운로드: https://drive.google.com/drive/folders/15n9xxjcTwMIfmErg2Y9jQXcAALHfBej8?usp=drive_link
+  (tar 5개 + `E16_fusion_run_test.npz`, 무결성 확인은 같은 폴더의 `SHA256SUMS.txt`로 `sha256sum -c SHA256SUMS.txt`)
 
 ```
 checkpoints/
