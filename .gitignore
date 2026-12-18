@@ -4,6 +4,8 @@ data/
 final_project.pdf
 submissions/
 experiments/**/run_test.npz
+# 1단계 후보는 제출 CSV 재현에 반드시 필요하므로 예외로 포함한다 (약 25MB)
+!experiments/E16_fusion/run_test.npz
 experiments/**/run_train.npz
 experiments/**/*_per_query.csv
 # 리뷰 원문이 포함된 로컬 전용 파일

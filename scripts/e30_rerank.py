@@ -75,6 +75,9 @@ def args():
     ap.add_argument("--no_grad_ckpt", action="store_true")
     ap.add_argument("--ema", type=float, default=0.0,
                     help="temporal ensemble(6강): 가중치 EMA 감쇠율. 0이면 끔. 예: 0.999")
+    ap.add_argument("--loss", default="listwise", choices=["listwise", "pairwise", "pointwise"],
+                    help="10강 learning to rank: listwise=softmax CE(정답 1 vs 오답 G-1), "
+                         "pairwise=RankNet logistic(정답-오답 쌍), pointwise=BCE(후보마다 관련/비관련)")
     ap.add_argument("--cons_w", type=float, default=0.0,
                     help="consistency regularization(6강): 리뷰 부분집합 두 개의 예측을 맞추는 loss 가중치. 0이면 끔")
     ap.add_argument("--seed", type=int, default=SEED)
@@ -248,7 +251,16 @@ def main():
             with torch.autocast(device_type="cuda", dtype=amp, enabled=amp is not None):
                 per_logit = model(**enc).view(len(idx), G, R_TR)
             logits = per_logit.mean(dim=2)                                  # 리뷰 점수 평균 = 후보 점수
-            loss = torch.nn.functional.cross_entropy(logits, torch.zeros(len(idx), dtype=torch.long, device=device))
+            lf = logits.float()
+            if a.loss == "listwise":
+                # 기존 실험과 수치가 똑같도록 원래 dtype 그대로 둔다
+                loss = torch.nn.functional.cross_entropy(logits, torch.zeros(len(idx), dtype=torch.long, device=device))
+            elif a.loss == "pairwise":     # 모든 (정답, 오답) 쌍에 log(1 + exp(s_neg - s_pos))
+                loss = torch.nn.functional.softplus(lf[:, 1:] - lf[:, :1]).mean()
+            else:                          # 후보마다 독립 이진 분류. 정답:오답 = 1:(G-1)이라 정답 쪽 가중
+                y = torch.zeros_like(lf); y[:, 0] = 1.0
+                loss = torch.nn.functional.binary_cross_entropy_with_logits(
+                    lf, y, pos_weight=torch.tensor(float(G - 1), device=device))
             lc = 0.0
             if a.cons_w > 0:        # 같은 query의 리뷰 부분집합 두 개가 같은 순위를 내도록 (추가 forward 없음)
                 h = R_TR // 2
