@@ -123,3 +123,12 @@ def search(Q: np.ndarray, D: np.ndarray, gold_rows=None, k: int = 200, chunk: in
             gs = S[np.arange(len(g)), g][:, None]
             ranks[s:s + chunk] = (S > gs).sum(axis=1) + 1
     return {"top_idx": top_idx, "top_scores": top_sc, "gold_rank": ranks}
+
+
+def catalog_fingerprint(catalog) -> str:
+    """Hash of item IDs and document texts, used to detect a changed catalog."""
+    import hashlib
+    h = hashlib.sha256()
+    for c, d in zip(catalog, doc_texts(catalog)):
+        h.update(c["item_id"].encode()); h.update(b"\t"); h.update(d.encode()); h.update(b"\n")
+    return h.hexdigest()[:16]

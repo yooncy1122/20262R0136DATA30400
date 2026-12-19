@@ -1,58 +1,52 @@
 # DATA304 Final Project - 2023150427 윤채영
 
-**Task.** Given five reviews of one product, return 10 distinct product IDs from a 50,000-item catalog, ranked by likelihood (metric: Recall@10).
+## 1. How to reproduce
 
----
+### 1.1 Verifying the submitted Kaggle file
 
-## 1. Reproducing the submitted predictions
+This mode does **not** run the models. It recombines the model scores stored in this repository for the original test set to regenerate the exact file submitted to Kaggle, so it applies only to the released `test_queries.json`. No GPU or checkpoint is needed.
 
-### 1.1 Quick reproduction of the submitted CSV (CPU, about 1 minute)
-
-This mode regenerates the exact file submitted to Kaggle from intermediate outputs stored in this repository. No GPU and no checkpoint download are needed.
+**Step 1. Get the code and data**
 
 ```bash
-# 1. Place project_release.zip (the course dataset) in the repository root.
-#    It is unpacked into data/ automatically on the first run.
-# 2. Install dependencies
+git clone https://github.com/yooncy1122/20262R0136DATA30400.git
+cd 20262R0136DATA30400
+# Place project_release.zip in the repository root.
+```
+
+**Step 2. Install dependencies**
+
+```bash
 pip install -r requirements.txt
-# 3. Run
+```
+
+**Step 3. Run**
+
+```bash
 bash run_all.sh
 ```
 
-Output: `submissions/PA_electra_fields_combo3/2023150427_final.csv`
+Output: `submissions/2023150427_final.csv` (identical to the file submitted to Kaggle).
 
-The script prints the SHA-256 of the output file. It must match the submitted file:
+### 1.2 Inference: predictions from the trained checkpoints
 
-```
-96e562c17f49924d75fc3fd731c412638fc8bd9a825572c90410d244b501bdc4
-```
+This mode runs the full inference pipeline (BM25, three bi-encoders, two cross-encoders, score fusion) on the test queries in `project_release.zip`. It works for any test set in the course data format.
 
-Files used by this mode (all included in the repository):
+**Steps 1 and 2.** Same as in Section 1.1 (clone the repository, place `project_release.zip` in the root, install dependencies).
 
-| File | Content |
-|---|---|
-| `experiments/E16_fusion/run_test.npz` | Stage-1 top-200 candidates and scores for each test query |
-| `experiments/{E16_rerank,R1_ft_minilm,PA_electra_fields}/ce_test.npy` | Cross-encoder scores for the top-50 candidates |
-| `experiments/PA_electra_fields_combo3/combo.json` | Final score-combination weights |
+**Step 3. Download the trained checkpoints into `checkpoints/`**
 
-### 1.2 Full reproduction (GPU)
-
-```bash
-bash run_all.sh inference   # recompute all test scores from the trained checkpoints (GPU, about 8 h)
-bash run_all.sh train       # retrain every model from the public checkpoints (GPU, about 40 h)
-```
-
-Both modes need the trained checkpoints, which are too large for GitHub.
+Download the five `.tar` files from the Google Drive folder below into a new folder `checkpoints/` in the repository root (if Google Drive delivers them as a `.zip`, unzip it there first), then extract them:
 
 **Checkpoint download:** https://drive.google.com/drive/folders/15n9xxjcTwMIfmErg2Y9jQXcAALHfBej8?usp=drive_link
 
-The folder contains five `.tar` files, `E16_fusion_run_test.npz`, and `SHA256SUMS.txt`. Verify and extract them as follows (or set the environment variable `CKPT_DIR` to another location):
-
 ```bash
-sha256sum -c SHA256SUMS.txt
-mkdir -p checkpoints
-for f in *.tar; do tar -xf "$f" -C checkpoints; done
+cd checkpoints
+for f in *.tar; do tar -xf "$f"; done
+cd ..
 ```
+
+The resulting layout must be:
 
 ```
 checkpoints/
@@ -63,9 +57,29 @@ checkpoints/
   PA_electra_fields/best.pt             ELECTRA cross-encoder
 ```
 
-The Contriever cross-encoder (`E16_rerank`) has weight 0 in the final combination, so its stored `ce_test.npy` is reused in `inference` mode. It is still retrained in `train` mode because it is used to build the hard-negative pools.
+To keep the checkpoints elsewhere, set the environment variable `CKPT_DIR` to that folder instead.
 
-Environment used: NVIDIA L4 (24 GB), CUDA 12, PyTorch 2.x, transformers >= 4.48. On GPUs without bf16 support, add `--amp fp16`.
+**Step 4. Run**
+
+```bash
+bash run_all.sh inference
+```
+
+Output: `submissions/2023150427_final.csv`
+
+Notes:
+- Runtime is about 8 hours on one NVIDIA L4 GPU, mostly for the cross-encoders, which must read every review–product pair jointly (19,858 queries × 50 candidates × 5 reviews ≈ 5M pairs per model).
+- `catalog_emb.npy` holds precomputed product embeddings for the original catalog. If the catalog differs, embeddings are recomputed automatically.
+- The Contriever cross-encoder (`E16_rerank`) has weight 0 in the final combination, so it is not needed for inference.
+- Environment used: NVIDIA L4 (24 GB), CUDA 12, PyTorch 2.x, transformers >= 4.48. On GPUs without bf16 support, add `--amp fp16`.
+
+### 1.3 Retraining from scratch
+
+```bash
+bash run_all.sh train
+```
+
+This retrains every model from the public pretrained checkpoints (about 40 GPU hours) and then runs Section 1.2. Intermediate models are written to `checkpoints/`.
 
 ---
 
@@ -103,12 +117,12 @@ Random seeds for `random`, `numpy`, `torch`, and `torch.cuda` are fixed as requi
 
 Not used (0 API calls), so there are no prompt/output files to submit.
 
-## 6. Public pretrained models
+## 6. Public pretrained models and compliance
 
-None of the checkpoints below was fine-tuned on Amazon product data.
+The final system uses the following publicly available checkpoints. According to their official model cards and training documentation, the task-specific fine-tuning they received before this project used MS MARCO, not Amazon product data. All further fine-tuning in this project uses only the provided training data.
 
-| Model | Role | Training data (evidence) |
-|---|---|---|
-| [`facebook/contriever-msmarco`](https://huggingface.co/facebook/contriever-msmarco) | Stage-1 bi-encoder | Fine-tuned version of the unsupervised Contriever model on MS MARCO; model card and Izacard et al., *Unsupervised Dense Information Retrieval with Contrastive Learning*, TMLR 2022 |
-| [`cross-encoder/ms-marco-MiniLM-L6-v2`](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2) | Stage-2 cross-encoder | Model card: trained on the MS MARCO Passage Ranking task; base model `microsoft/MiniLM-L12-H384-uncased` |
-| [`xpmir/cross-encoder-ELECTRA-DistillRankNET`](https://huggingface.co/xpmir/cross-encoder-ELECTRA-DistillRankNET) | Stage-2 cross-encoder | Model card: base `google/electra-base-discriminator`, training data MS MARCO Passage, loss DistillRankNET; Morand et al., arXiv:2603.03010 (distillation labels are RankZephyr rankings of MS MARCO passages). Eligibility confirmed with the TA. |
+| Model | Role | Training data and evidence |
+| --- | --- | --- |
+| [`facebook/contriever-msmarco`](https://huggingface.co/facebook/contriever-msmarco) | Stage-1 bi-encoder | Unsupervised contrastive pretraining on English Wikipedia and CCNet, followed by supervised fine-tuning on MS MARCO. See the [official repository](https://github.com/facebookresearch/contriever) and [Izacard et al., TMLR 2022](https://arxiv.org/abs/2112.09118), Appendix A.1–A.2. |
+| [`cross-encoder/ms-marco-MiniLM-L6-v2`](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2) | Stage-2 cross-encoder | Trained on the MS MARCO Passage Ranking task, as documented in its official model card. |
+| [`xpmir/cross-encoder-ELECTRA-DistillRankNET`](https://huggingface.co/xpmir/cross-encoder-ELECTRA-DistillRankNET) | Stage-2 cross-encoder | Base model `google/electra-base-discriminator`; training data MS MARCO Passage; objective DistillRankNET. [Morand et al. (2026), Sections 3.2 and 3.4.2](https://arxiv.org/html/2603.03010v1) specify that the distillation labels are RankZephyr rankings of the top 50 passages retrieved by ColBERTv2 for 10,000 MS MARCO queries. |

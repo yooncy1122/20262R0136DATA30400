@@ -56,12 +56,16 @@ def main():
     F = load_run(a.cand, a.split)
     qids = [str(q) for q in F["qids"]]
     names = a.ce.split(",")
-    ces = [np.load(EXP_DIR / c / f"ce_{a.split}.npy").astype(np.float64) for c in names]
-    K = ces[0].shape[1]
-    assert all(c.shape == (len(qids), K) for c in ces), [c.shape for c in ces]
-    assert all(np.isfinite(c).all() for c in ces)
-    zs = [zscore_rows(c) for c in ces]
     out = EXP_DIR / a.exp
+    # In test mode a component with weight 0 cannot change the ranking, so its scores are not
+    # loaded (this lets the pipeline run on a new test set without that model's checkpoint).
+    w_fixed = json.load(open(out / "combo.json"))["best"]["w"] if a.split == "test" else [1.0] * len(names)
+    ces = [np.load(EXP_DIR / c / f"ce_{a.split}.npy").astype(np.float64) if w != 0 else None
+           for c, w in zip(names, w_fixed)]
+    K = next(c.shape[1] for c in ces if c is not None)
+    assert all(c.shape == (len(qids), K) for c in ces if c is not None), [c.shape for c in ces if c is not None]
+    assert all(np.isfinite(c).all() for c in ces if c is not None)
+    zs = [zscore_rows(c) if c is not None else np.zeros((len(qids), K)) for c in ces]
     out.mkdir(parents=True, exist_ok=True)
 
     if a.split == "holdout":

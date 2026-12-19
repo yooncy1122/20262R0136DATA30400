@@ -24,10 +24,12 @@ from transformers import AutoTokenizer
 from src.biencoder import BiEncoder, encode
 from src.config import EXP_DIR, set_seed
 from src.data import load_all, load_splits
-from src.dense import doc_texts, norm_space
+from src.dense import catalog_fingerprint, doc_texts, norm_space
 from src.evaluate import load_run, save_run
 from src.fusion import fuse
 from src.review_query import VARIANTS, r10, run_variant, select_variant
+
+ORIGINAL_CATALOG_FP = "21b9f9cae53b7abb"
 from src.stats import paired_bootstrap
 
 MODELS = ["E13b_hn_e13a", "E13d_s7", "E13d_s13"]
@@ -78,7 +80,10 @@ def main():
         tok = AutoTokenizer.from_pretrained(cfg["model"])
         model = BiEncoder(cfg["model"]).to(device)
         model.load_state_dict(torch.load(Path(a.ckpt_dir) / m / "best.pt", map_location=device))
-        emb = Path(a.ckpt_dir) / m / "catalog_emb.npy"
+        # The released catalog_emb.npy was computed for the original catalog (see ORIGINAL_CATALOG_FP).
+        # For any other catalog, product embeddings are recomputed and cached under a new name.
+        fp = catalog_fingerprint(catalog)
+        emb = Path(a.ckpt_dir) / m / ("catalog_emb.npy" if fp == ORIGINAL_CATALOG_FP else f"catalog_emb_{fp}.npy")
         if emb.exists():
             D = np.load(emb).astype(np.float32)
         else:

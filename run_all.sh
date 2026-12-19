@@ -67,13 +67,14 @@ if [ "$MODE" = "train" ] || [ "$MODE" = "inference" ]; then
   echo "[추론] 2단계 reranker 점수 (test 전체, 약 5M쌍씩)"
   python3 scripts/e30_rerank.py --exp_id R1_ft_minilm      --predict_test --eval_bs 512
   python3 scripts/e30_rerank.py --exp_id PA_electra_fields --predict_test --eval_bs 128
-  # E16_rerank(E31)의 test 점수는 최종 가중치가 0이라 결과에 기여하지 않는다.
-  # 저장소에 포함된 experiments/E16_rerank/ce_test.npy를 그대로 쓴다.
+  # E16_rerank (E31) has weight 0 in the final combination, so combine_ce.py does not load its scores.
 fi
 
 echo "[결합] 최종 점수 = 0.25*z(MiniLM) + 1.0*z(ELECTRA) + 0.5*z(1단계)"
 python3 scripts/combine_ce.py --split test --cand "$CAND" --ce "$CES" --exp "$FINAL"
 
-OUT="submissions/$FINAL/$(python3 -c 'import sys;sys.path.insert(0,".");from src.submission import STUDENT_ID;print(STUDENT_ID)')_final.csv"
-echo "[완료] $OUT"
+SID="$(python3 -c 'import sys;sys.path.insert(0,".");from src.submission import STUDENT_ID;print(STUDENT_ID)')"
+cp "submissions/$FINAL/${SID}_final.csv" "submissions/${SID}_final.csv"
+OUT="submissions/${SID}_final.csv"
+echo "[done] $OUT"
 (sha256sum "$OUT" 2>/dev/null || shasum -a 256 "$OUT") | awk '{print "sha256:", $1}'
