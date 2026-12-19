@@ -17,7 +17,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.config import EXP_DIR
+from src.config import EXP_DIR, set_seed
 from src.data import load_all
 from src.evaluate import load_run, recall_table, save_run
 from src.rerank_utils import holdout_halves, zscore_rows
@@ -49,6 +49,7 @@ def main():
     ap.add_argument("--base", default="E16_rerank", help="holdout 비교 대상 run")
     ap.add_argument("--exp", default="R1_combo")
     a = ap.parse_args()
+    set_seed()   # 명세서의 seed 고정 (random, numpy, torch)
     catalog, train, test, _ = load_all()
     cat_ids = [c["item_id"] for c in catalog]
     id2row = {c: i for i, c in enumerate(cat_ids)}
