@@ -1,102 +1,114 @@
-# DATA304 Final Project — Which Product Are These Reviews About?
+# DATA304 Final Project - 2023150427 윤채영
 
-상품 하나에 대한 리뷰 5개가 주어지면 50,000개 catalog에서 그 상품을 찾아 **서로 다른 상품 ID 10개**를 순위대로 제출한다. 평가 지표는 Recall@10이다.
+**Task.** Given five reviews of one product, return 10 distinct product IDs from a 50,000-item catalog, ranked by likelihood (metric: Recall@10).
 
-- 최종 Kaggle public R@10: **0.78749**
-- 최종 모델: `PA_electra_fields_combo3`
-- 내부 holdout R@10: 0.7754 (2-fold 교차 평가 0.7714)
+---
 
-## 빠른 시작 — 제출 CSV 재현 (CPU, 약 1분)
+## 1. Reproducing the submitted predictions
+
+### 1.1 Quick reproduction of the submitted CSV (CPU, about 1 minute)
+
+This mode regenerates the exact file submitted to Kaggle from intermediate outputs stored in this repository. No GPU and no checkpoint download are needed.
 
 ```bash
-# 1. project_release.zip을 저장소 루트에 둔다 (첫 실행 때 data/ 아래로 자동으로 풀린다)
-# 2. 의존성 설치
+# 1. Place project_release.zip (the course dataset) in the repository root.
+#    It is unpacked into data/ automatically on the first run.
+# 2. Install dependencies
 pip install -r requirements.txt
-# 3. 실행
+# 3. Run
 bash run_all.sh
 ```
 
-끝나면 `submissions/PA_electra_fields_combo3/2023150427_final.csv`가 만들어지고, 스크립트가 sha256을 출력한다. Kaggle에 제출한 파일과 같아야 한다.
+Output: `submissions/PA_electra_fields_combo3/2023150427_final.csv`
 
-- 기대 sha256: `96e562c17f49924d75fc3fd731c412638fc8bd9a825572c90410d244b501bdc4`
+The script prints the SHA-256 of the output file. It must match the submitted file:
 
-이 모드는 저장소에 포함된 중간 산출물만 쓴다. GPU도, 외부 다운로드도 필요 없다.
-
-| 쓰는 파일 | 내용 |
-|---|---|
-| `experiments/E16_fusion/run_test.npz` | 1단계가 고른 test query별 상위 200개 후보와 점수 |
-| `experiments/{E16_rerank,R1_ft_minilm,PA_electra_fields}/ce_test.npy` | reranker 3개가 상위 50개 후보에 매긴 점수 |
-| `experiments/PA_electra_fields_combo3/combo.json` | holdout 2-fold 교차 평가로 고른 결합 가중치 |
-
-## 전체 재현
-
-```bash
-bash run_all.sh inference   # 학습된 checkpoint에서 추론부터. GPU 약 8시간
-bash run_all.sh train       # 전체 학습부터. GPU 약 40시간
+```
+96e562c17f49924d75fc3fd731c412638fc8bd9a825572c90410d244b501bdc4
 ```
 
-두 모드 모두 checkpoint가 필요하다. 아래 링크에서 받아 `checkpoints/` 아래에 풀거나, 환경 변수 `CKPT_DIR`로 경로를 지정한다.
+Files used by this mode (all included in the repository):
 
-- checkpoint 다운로드: https://drive.google.com/drive/folders/15n9xxjcTwMIfmErg2Y9jQXcAALHfBej8?usp=drive_link
-  (tar 5개 + `E16_fusion_run_test.npz`, 무결성 확인은 같은 폴더의 `SHA256SUMS.txt`로 `sha256sum -c SHA256SUMS.txt`)
+| File | Content |
+|---|---|
+| `experiments/E16_fusion/run_test.npz` | Stage-1 top-200 candidates and scores for each test query |
+| `experiments/{E16_rerank,R1_ft_minilm,PA_electra_fields}/ce_test.npy` | Cross-encoder scores for the top-50 candidates |
+| `experiments/PA_electra_fields_combo3/combo.json` | Final score-combination weights |
+
+### 1.2 Full reproduction (GPU)
+
+```bash
+bash run_all.sh inference   # recompute all test scores from the trained checkpoints (GPU, about 8 h)
+bash run_all.sh train       # retrain every model from the public checkpoints (GPU, about 40 h)
+```
+
+Both modes need the trained checkpoints, which are too large for GitHub.
+
+**Checkpoint download:** https://drive.google.com/drive/folders/15n9xxjcTwMIfmErg2Y9jQXcAALHfBej8?usp=drive_link
+
+The folder contains five `.tar` files, `E16_fusion_run_test.npz`, and `SHA256SUMS.txt`. Verify and extract them as follows (or set the environment variable `CKPT_DIR` to another location):
+
+```bash
+sha256sum -c SHA256SUMS.txt
+mkdir -p checkpoints
+for f in *.tar; do tar -xf "$f" -C checkpoints; done
+```
 
 ```
 checkpoints/
   E16_s42/best.pt, catalog_emb.npy      bi-encoder (seed 42)
   E16_s7/best.pt,  catalog_emb.npy      bi-encoder (seed 7)
   E16_s13/best.pt, catalog_emb.npy      bi-encoder (seed 13)
-  R1_ft_minilm/best.pt                  reranker (MiniLM-L6)
-  PA_electra_fields/best.pt             reranker (ELECTRA-base)
+  R1_ft_minilm/best.pt                  MiniLM cross-encoder
+  PA_electra_fields/best.pt             ELECTRA cross-encoder
 ```
 
-`E16_rerank`(E31)의 test 점수는 최종 결합에서 가중치가 0이므로 결과에 기여하지 않는다. 저장소에 포함된 `ce_test.npy`를 그대로 쓴다. 이 모델은 학습용 hard negative pool을 만드는 데 쓰였고, `train` 모드에서 다시 학습된다.
+The Contriever cross-encoder (`E16_rerank`) has weight 0 in the final combination, so its stored `ce_test.npy` is reused in `inference` mode. It is still retrained in `train` mode because it is used to build the hard-negative pools.
 
-실행 환경은 NVIDIA L4 24GB, CUDA 12, PyTorch 2.x, transformers 4.48 이상이다. bf16을 쓸 수 없는 GPU에서는 `--amp fp16`을 붙인다.
+Environment used: NVIDIA L4 (24 GB), CUDA 12, PyTorch 2.x, transformers >= 4.48. On GPUs without bf16 support, add `--amp fp16`.
 
-## 방법 개요
+---
 
-```
-리뷰 5개 ─┬─ BM25 (k1 4.0, b 1.0, title ×3, store ×2)         ─┐
-          └─ Bi-encoder ×3 (contriever-msmarco 미세조정)        ├─ query별 z-score 합 → 상위 200
-               점수 = cos(리뷰 concat) + 1.0 × mean(리뷰별 cos) ─┘
-                                   │ 상위 50
-                                   ▼
-          리뷰별 cross-encoder: [리뷰 r + 상품] 을 5번 채점해 평균
-                                   │
-                                   ▼
-          최종 = 0.25·z(MiniLM) + 1.0·z(ELECTRA) + 0.5·z(1단계)  →  상위 10개 제출
-```
+## 2. Method overview
 
-자세한 설계 근거와 ablation은 보고서를 참고한다.
+![Overall framework](docs/figure1_framework.png)
 
-## 저장소 구조
+- **Stage 1 (hybrid retrieval):** BM25 over the four product fields and three fine-tuned Contriever bi-encoders (different seeds) each return their top 200 products; their z-normalized scores are summed.
+- **Stage 2 (per-review reranking):** each of the top 50 candidates is paired with each of the five original reviews and scored by two cross-encoders (ELECTRA with field-aware product input, MiniLM with the first 120 words); the five review scores are averaged.
+- **Stage 3 (score fusion):** final score = 1.0 z(ELECTRA) + 0.25 z(MiniLM) + 0.5 z(stage 1); the top 10 are submitted.
 
-| 경로 | 내용 |
+Design rationale, ablations, and analysis are in the report.
+
+---
+
+## 3. Repository structure
+
+| Path | Content |
 |---|---|
-| `src/` | 공통 모듈 (config, data, splits, bm25, dense, biencoder, crossencoder, fusion, rerank_utils, evaluate, stats, submission) |
-| `scripts/` | 실행 스크립트 |
-| `experiments/<실험ID>/` | 실험별 지표, 저장된 run, reranker 점수, 결합 설정 |
-| `aws/`, `kaggle/` | 학습을 돌린 노트북 (SageMaker, Kaggle) |
-| `eda/` | 데이터 탐색 노트북과 그림 |
-| `run_all.sh` | 재현 스크립트 |
+| `run_all.sh` | Reproduction script (default / `inference` / `train`) |
+| `src/` | Shared modules (config, data, splits, bm25, dense, biencoder, crossencoder, fusion, rerank_utils, evaluate, stats, submission) |
+| `scripts/` | Entry-point scripts for each step |
+| `experiments/<exp_id>/` | Metrics, saved runs, cross-encoder scores, and combination settings per experiment |
+| `aws/`, `kaggle/` | Notebooks used for GPU training (SageMaker, Kaggle) |
+| `eda/` | Exploratory data analysis |
+| `docs/` | Figures used in this README |
 
-## 재현성에 대하여
+---
 
-- seed는 명세서가 요구한 대로 `random`, `numpy`, `torch`, `torch.cuda`를 모두 고정한다 (`src/config.py`의 `set_seed`, 기본값 42). 모든 실행 스크립트가 시작할 때 호출한다.
-- holdout은 train의 10%인 1,995개이고, 리프 카테고리로 층화해 seed 42로 나눈다 (`data/splits/train_splits.csv`).
-- 결합 가중치는 holdout을 반으로 나눈 2-fold 교차 평가로 골랐다.
-- 저장된 reranker 점수로 최종 run이 행 단위까지 재현됨을 확인했다.
+## 4. Reproducibility
 
-## 외부 LLM API 사용
+Random seeds for `random`, `numpy`, `torch`, and `torch.cuda` are fixed as required by the specification (`set_seed` in `src/config.py`, default 42), and every script calls it at start-up.
 
-**사용하지 않았다.** 외부 LLM API 호출 횟수는 0회이므로 제출할 prompt/output 파일이 없다. 리뷰 텍스트를 외부 서비스로 보낸 적도 없다.
+## 5. External LLM API usage
 
-## 사용한 공개 사전학습 모델
+Not used (0 API calls), so there are no prompt/output files to submit.
 
-Amazon 상품 데이터로 downstream 학습된 checkpoint는 쓰지 않았다. 각 모델의 학습 데이터를 model card와 원 논문에서 확인했다.
+## 6. Public pretrained models
 
-| 모델 | 사전학습 | 이후 학습 |
+None of the checkpoints below was fine-tuned on Amazon product data.
+
+| Model | Role | Training data (evidence) |
 |---|---|---|
-| `facebook/contriever-msmarco` | 일반 웹·문서 코퍼스 | MS MARCO |
-| `cross-encoder/ms-marco-MiniLM-L6-v2` | Wikipedia, BookCorpus, OpenWebText2, CC-News, Stories | MS MARCO passage ranking |
-| `xpmir/cross-encoder-ELECTRA-DistillRankNET` | `google/electra-base-discriminator` (자기지도 학습) | MS MARCO passage ranking만 사용 (Morand et al., arXiv 2603.03010) |
+| [`facebook/contriever-msmarco`](https://huggingface.co/facebook/contriever-msmarco) | Stage-1 bi-encoder | Fine-tuned version of the unsupervised Contriever model on MS MARCO; model card and Izacard et al., *Unsupervised Dense Information Retrieval with Contrastive Learning*, TMLR 2022 |
+| [`cross-encoder/ms-marco-MiniLM-L6-v2`](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2) | Stage-2 cross-encoder | Model card: trained on the MS MARCO Passage Ranking task; base model `microsoft/MiniLM-L12-H384-uncased` |
+| [`xpmir/cross-encoder-ELECTRA-DistillRankNET`](https://huggingface.co/xpmir/cross-encoder-ELECTRA-DistillRankNET) | Stage-2 cross-encoder | Model card: base `google/electra-base-discriminator`, training data MS MARCO Passage, loss DistillRankNET; Morand et al., arXiv:2603.03010 (distillation labels are RankZephyr rankings of MS MARCO passages). Eligibility confirmed with the TA. |
