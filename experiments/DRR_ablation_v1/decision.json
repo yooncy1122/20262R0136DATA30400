@@ -1,0 +1,269 @@
+{
+  "experiment": "DRR_v1",
+  "decision": "not_adopted",
+  "selected_baseline": "R1",
+  "selection_metric": "Recall@10",
+  "controlled_pure_metrics": {
+    "R1": {
+      "n": 1197,
+      "R@1": 0.36257309941520466,
+      "R@10": 0.6925647451963242,
+      "hits_at_10": 829,
+      "MRR@50": 0.4714875731302666
+    },
+    "control": {
+      "n": 1197,
+      "R@1": 0.3492063492063492,
+      "R@10": 0.6867167919799498,
+      "hits_at_10": 822,
+      "MRR@50": 0.46184331637453874
+    },
+    "uniform": {
+      "n": 1197,
+      "R@1": 0.34502923976608185,
+      "R@10": 0.6850459482038429,
+      "hits_at_10": 820,
+      "MRR@50": 0.4588403566908719
+    },
+    "information": {
+      "n": 1197,
+      "R@1": 0.35254803675856305,
+      "R@10": 0.6858813700918964,
+      "hits_at_10": 821,
+      "MRR@50": 0.46270946138863706
+    }
+  },
+  "fixed_ensemble_metrics": {
+    "R1": {
+      "n": 1197,
+      "R@1": 0.4118629908103592,
+      "R@10": 0.7426900584795322,
+      "hits_at_10": 889,
+      "MRR@50": 0.5231750585088107
+    },
+    "control": {
+      "n": 1197,
+      "R@1": 0.41604010025062654,
+      "R@10": 0.7368421052631579,
+      "hits_at_10": 882,
+      "MRR@50": 0.5233345760358189
+    },
+    "uniform": {
+      "n": 1197,
+      "R@1": 0.41604010025062654,
+      "R@10": 0.7385129490392648,
+      "hits_at_10": 884,
+      "MRR@50": 0.5231261783638286
+    },
+    "information": {
+      "n": 1197,
+      "R@1": 0.4152046783625731,
+      "R@10": 0.7368421052631579,
+      "hits_at_10": 882,
+      "MRR@50": 0.5222714043564859
+    }
+  },
+  "paired_comparisons": {
+    "pure": {
+      "uniform_vs_control": {
+        "diff": -0.001670843776106934,
+        "ci_lo": -0.010025062656641603,
+        "ci_hi": 0.006683375104427736,
+        "win": 12,
+        "loss": 14
+      },
+      "information_vs_control": {
+        "diff": -0.000835421888053467,
+        "ci_lo": -0.010025062656641603,
+        "ci_hi": 0.007518796992481203,
+        "win": 13,
+        "loss": 14
+      },
+      "information_vs_uniform": {
+        "diff": 0.000835421888053467,
+        "ci_lo": -0.003341687552213868,
+        "ci_hi": 0.004177109440267335,
+        "win": 3,
+        "loss": 2
+      },
+      "control_vs_R1": {
+        "diff": -0.005847953216374269,
+        "ci_lo": -0.01921470342522974,
+        "ci_hi": 0.00835421888053467,
+        "win": 30,
+        "loss": 37
+      },
+      "uniform_vs_R1": {
+        "diff": -0.007518796992481203,
+        "ci_lo": -0.020885547201336674,
+        "ci_hi": 0.005847953216374269,
+        "win": 27,
+        "loss": 36
+      },
+      "information_vs_R1": {
+        "diff": -0.006683375104427736,
+        "ci_lo": -0.01921470342522974,
+        "ci_hi": 0.005847953216374269,
+        "win": 26,
+        "loss": 34
+      }
+    },
+    "ensemble": {
+      "uniform_vs_control": {
+        "diff": 0.001670843776106934,
+        "ci_lo": -0.002506265664160401,
+        "ci_hi": 0.005847953216374269,
+        "win": 4,
+        "loss": 2
+      },
+      "information_vs_control": {
+        "diff": 0.0,
+        "ci_lo": -0.003341687552213868,
+        "ci_hi": 0.003341687552213868,
+        "win": 2,
+        "loss": 2
+      },
+      "information_vs_uniform": {
+        "diff": -0.001670843776106934,
+        "ci_lo": -0.004177109440267335,
+        "ci_hi": 0.0,
+        "win": 0,
+        "loss": 2
+      },
+      "control_vs_R1": {
+        "diff": -0.005847953216374269,
+        "ci_lo": -0.015037593984962405,
+        "ci_hi": 0.002506265664160401,
+        "win": 10,
+        "loss": 17
+      },
+      "uniform_vs_R1": {
+        "diff": -0.004177109440267335,
+        "ci_lo": -0.012531328320802004,
+        "ci_hi": 0.003341687552213868,
+        "win": 10,
+        "loss": 15
+      },
+      "information_vs_R1": {
+        "diff": -0.005847953216374269,
+        "ci_lo": -0.014202172096908938,
+        "ci_hi": 0.001670843776106934,
+        "win": 9,
+        "loss": 16
+      }
+    }
+  },
+  "failure_recovery": {
+    "control": {
+      "recovered_A": 6,
+      "recovered_B": 4,
+      "recovered_total": 10,
+      "lost_old_successes": 17,
+      "group_metrics": {
+        "old_success": {
+          "n": 889,
+          "R@1": 0.5601799775028121,
+          "R@10": 0.9808773903262092,
+          "hits_at_10": 872,
+          "MRR@50": 0.6935959303788324
+        },
+        "old_failure_A": {
+          "n": 119,
+          "R@1": 0.0,
+          "R@10": 0.05042016806722689,
+          "hits_at_10": 6,
+          "MRR@50": 0.05799319593959547
+        },
+        "old_failure_B": {
+          "n": 69,
+          "R@1": 0.0,
+          "R@10": 0.057971014492753624,
+          "hits_at_10": 4,
+          "MRR@50": 0.04236978393161322
+        }
+      }
+    },
+    "uniform": {
+      "recovered_A": 6,
+      "recovered_B": 4,
+      "recovered_total": 10,
+      "lost_old_successes": 15,
+      "group_metrics": {
+        "old_success": {
+          "n": 889,
+          "R@1": 0.5601799775028121,
+          "R@10": 0.983127109111361,
+          "hits_at_10": 874,
+          "MRR@50": 0.6932119280544476
+        },
+        "old_failure_A": {
+          "n": 119,
+          "R@1": 0.0,
+          "R@10": 0.05042016806722689,
+          "hits_at_10": 6,
+          "MRR@50": 0.05911245044988502
+        },
+        "old_failure_B": {
+          "n": 69,
+          "R@1": 0.0,
+          "R@10": 0.057971014492753624,
+          "hits_at_10": 4,
+          "MRR@50": 0.04177173706612285
+        }
+      }
+    },
+    "information": {
+      "recovered_A": 5,
+      "recovered_B": 4,
+      "recovered_total": 9,
+      "lost_old_successes": 16,
+      "group_metrics": {
+        "old_success": {
+          "n": 889,
+          "R@1": 0.5590551181102362,
+          "R@10": 0.9820022497187851,
+          "hits_at_10": 873,
+          "MRR@50": 0.6920792290449208
+        },
+        "old_failure_A": {
+          "n": 119,
+          "R@1": 0.0,
+          "R@10": 0.04201680672268908,
+          "hits_at_10": 5,
+          "MRR@50": 0.058848425597700406
+        },
+        "old_failure_B": {
+          "n": 69,
+          "R@1": 0.0,
+          "R@10": 0.057971014492753624,
+          "hits_at_10": 4,
+          "MRR@50": 0.04199237315438553
+        }
+      }
+    }
+  },
+  "findings": [
+    "Review-level supervision partially improves individual review retrieval performance.",
+    "Individual review improvements do not translate into query-level Recall@10 gains.",
+    "Discriminative reweighting does not outperform uniform supervision in the fixed ensemble.",
+    "No DRR variant improves the existing R1 ensemble.",
+    "Additional training overhead is negligible."
+  ],
+  "limitations": [
+    "Single training seed",
+    "Single epoch controlled comparison",
+    "Lexical margin is a noisy supervision proxy",
+    "Gradient conflict is hypothesized but not measured",
+    "Historical R1 uses different training conditions"
+  ],
+  "checkpoint_preserved": true,
+  "additional_training_planned": false,
+  "test_inference_performed": false,
+  "audit_evaluated": false,
+  "future_work": [
+    "Multi-view ranking supervision",
+    "Confidence-aware consistency regularization",
+    "Gradient conflict analysis",
+    "Learned review aggregation"
+  ]
+}
